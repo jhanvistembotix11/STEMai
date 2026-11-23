@@ -1,0 +1,58 @@
+# =============================================================================
+# STEMbotix AI Backend — Python Requirements
+# Python >= 3.10 required (str | None and list[str] syntax used in source)
+# =============================================================================
+requests
+# ── Web framework ─────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+gunicorn==23.0.0
+python-multipart==0.0.12          # required for UploadFile (voice endpoint)
+
+# ── Async HTTP client ─────────────────────────────────────────────────────────
+httpx==0.28.1
+
+# ── Config / environment ──────────────────────────────────────────────────────
+python-dotenv==1.0.1
+
+# ── Data validation ───────────────────────────────────────────────────────────
+pydantic==2.10.3
+pydantic-settings==2.7.0
+
+
+# ── Auth ─────────────────────────────────────────────────────────────────────
+itsdangerous==2.2.0               # URLSafeTimedSerializer for JWT-style tokens
+
+# ── Voice output ──────────────────────────────────────────────────────────────
+edge-tts==6.1.12                  # TTS — uses Microsoft Edge TTS (no API key needed)
+
+# ── Feature extras ────────────────────────────────────────────────────────────
+# All three are imported lazily, so the app starts and serves chat without
+# them — but they are installed by default because the features are live.
+# To skip them on a small VPS, comment them out; the app degrades gracefully.
+#
+#   playwright + pyvirtualdisplay  Blockzie browser control
+#                                  needs: apt install xvfb x11-utils
+#                                         venv/bin/playwright install chromium
+#                                  ~110 MB pip + ~150 MB browser
+#
+#   faster-whisper                 Voice input (speech to text)
+#                                  needs: apt install ffmpeg
+#                                  ~200 MB pip, plus the model weights, which
+#                                  download on FIRST USE (~500 MB for "small").
+#                                  Set WHISPER_MODEL=base in .env to shrink it,
+#                                  and pre-warm at deploy time so the first
+#                                  voice message does not time out.
+playwright==1.49.0
+pyvirtualdisplay==3.0
+faster-whisper==1.1.0
+
+# ── Standard async support ────────────────────────────────────────────────────
+anyio==4.6.2
+
+# =============================================================================
+# SYSTEM PACKAGES (apt — NOT pip), only for the optional features above:
+#   ffmpeg, xvfb, x11-utils, chromium-browser
+#   apt install -y ffmpeg xvfb x11-utils chromium-browser
+#   venv/bin/playwright install chromium
+# =============================================================================

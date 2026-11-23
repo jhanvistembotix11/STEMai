@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="{{ url_for('static', filename='auth_interceptor.js') }}"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#2C2872" />
+  <title>STEMbotix AI Teacher</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='stembot.png') }}"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}">
+  <style>
+    /* ============================================================
+       STEMbotix AI Teacher — styles.
+       Colours, type, spacing, radius and shadow all come from
+       static/tokens.css (the UI SOP). The aliases below map this
+       page's older variable names onto those tokens, so there is
+       still exactly one place a value is defined.
+    ============================================================ */
+    :root {
+      --stem-orange:var(--orange-600);
+      --stem-orange-light:var(--orange-400);
+      --stem-navy:var(--blue-900);
+      --stem-navy-light:var(--blue-800);
+      --stem-navy-dark:var(--blue-950);
+
+      --bg-primary:var(--blue-bg);
+      --bg-secondary:var(--white);
+      --bg-chat:var(--white);
+      --bg-sidebar:var(--white);
+
+      --text-primary:var(--headline);
+      --text-secondary:var(--grey);
+      --text-muted:var(--grey-light);
+
+      --border-light:var(--border-light-token);
+      --border-medium:var(--border-dark);
+
+      --shadow-sm:var(--shadow-card);
+      --shadow-md:var(--shadow-card);
+      --shadow-lg:var(--shadow-raised);
+
+      --radius-sm:var(--r-sm);  --radius-md:var(--r-md);
+      --radius-lg:var(--r-lg);  --radius-xl:var(--r-lg);
+      --radius-full:var(--r-full);
+
+      --font-display:var(--font);
+      --font-body:var(--font);
+
+      --tf:var(--t-fast);
+      --tn:var(--t-base);
+      --tb:var(--t-base);
+
+      --sidebar-w:220px;
+    }
+
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+    html {
+      font-size:16px;
+      scroll-behavior:smooth;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    body {
+      font-family:var(--font-body);
+      background:var(--bg-primary);
+      color:var(--text-primary);
+      min-height:100vh;
+      overflow:hidden;   /* prevent body scroll — inner areas scroll */
+      line-height:1.5;
+    }
+
+    /* ── BACKGROUNDS ── */
+
+    /* ── PARTICLES ── */
+
+    /* ── CONFETTI ── */
+
+    /* ════════════════════════════════════
+       SIGN IN / SIGN UP
+       A page of its own on the same dot-grid canvas as the chat, not an
+       overlay on an empty app. One panel, content left-aligned.
+    ════════════════════════════════════ */
+    .auth-modal {
+      position:fixed;inset:0;z-index:10000;
+      display:block;overflow-y:auto;overscroll-behavior:contain;
+      background-color:var(--blue-bg);
+      background-image:radial-gradient(var(--blue-100) 1px, transparent 1px);
+      background-size:24px 24px;
+    }
+    .auth-modal.hidden{display:none;}
+
+    .auth-container{display:flex;width:100%;min-height:100%;padding:var(--s-40) var(--s-16);}
+
+    .auth-card {
+      width:100%;max-width:440px;margin:auto;   /* auto margins centre it and collapse when it overflows */
+      padding:var(--s-40) var(--s-32);
+      background:var(--white);
+      border:1px solid var(--border-light-token);border-radius:var(--r-lg);
+      box-shadow:var(--shadow-card);
+      color:var(--headline);
+    }
+    .auth-logo{display:block;height:32px;width:auto;margin-bottom:var(--s-32);}
+    /* Short laptop screens: keep sign-up's button above the fold. */
+    @media (max-height:800px){
+      .auth-container{padding-block:var(--s-16);}
+      .auth-card{padding:var(--s-24) var(--s-32);}
+      .auth-logo{margin-bottom:var(--s-20);}
+      .auth-form{gap:var(--s-16);}
+    }
+
+    .auth-form{display:flex;flex-direction:column;gap:var(--s-20);}
+    .auth-form.hidden{display:none;}
+
+    .form-title{font:var(--h3);color:var(--primary);}
+    .form-subtitle{font:var(--b3-reg);color:var(--grey);margin-top:calc(var(--s-12) * -1);}
+
+    .form-group{display:flex;flex-direction:column;gap:var(--s-8);border:none;}
+    .form-label{font:var(--b3);color:var(--headline);}
+    .form-help{font:var(--b4-reg);color:var(--grey-light);}
+    .form-input {
+      height:48px;padding:0 var(--s-16);
+      background:var(--white);
+      border:1px solid var(--border-light-token);border-radius:var(--r-md);
+      font:var(--b2-reg);color:var(--headline);
+      transition:border-color var(--t-fast), box-shadow var(--t-fast);
+    }
+    .form-input:hover{border-color:var(--border-dark);}
+    .form-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--blue-100);}
+    .form-input::placeholder{color:var(--grey-light);}
+
+    /* Role choice: native radios in full-width rows; the whole row is the hit area. */
+    .role-options{display:flex;flex-direction:column;gap:var(--s-8);}
+    .role-option{
+      display:flex;align-items:flex-start;gap:var(--s-12);
+      padding:var(--s-12) var(--s-16);
+      border:1px solid var(--border-light-token);border-radius:var(--r-md);
+      cursor:pointer;transition:border-color var(--t-fast), background var(--t-fast);
+    }
+    .role-option:hover{border-color:var(--border-dark);}
+    .role-option:has(input:checked){border-color:var(--primary);background:var(--blue-50);}
+    .role-option input{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--primary);cursor:pointer;}
+    .role-option input:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+    .role-option-text{display:flex;flex-direction:column;gap:4px;}
+    .role-option-title{font:var(--b3);color:var(--headline);}
+    .role-option-desc{font:var(--b4-reg);color:var(--grey);}
+
+    .form-button {
+      height:48px;padding:0 var(--s-24);
+      background:var(--primary);border:none;border-radius:var(--r-md);
+      color:var(--white);font:var(--b2);
+      cursor:pointer;transition:background var(--t-fast);
+    }
+    .form-button:hover{background:var(--primary-hover);}
+    .form-button:active{background:var(--primary-active);}
+    .form-button:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+    .form-button:disabled{background:var(--primary-disabled);cursor:not-allowed;}
+
+    /* Settings: the own-key dialog (native <dialog>: focus trap, Esc and backdrop come with it). */
+    .key-dialog{
+      width:min(440px, calc(100vw - 32px));padding:var(--s-24);
+      border:none;border-radius:var(--r-lg);background:var(--white);box-shadow:var(--shadow-raised);
+    }
+    .key-dialog::backdrop{background:rgba(15,23,42,.45);}
+    .key-actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--s-16);}
+    .key-actions #keyRemove{margin-right:auto;}
+    .key-actions #keyRemove[hidden]{display:none;}
+    /* Under a kit program: Blockzie's Connect window again, for when it was closed. */
+    .connect-kit-btn{
+      display:inline-flex;align-items:center;gap:var(--s-8);margin-top:var(--s-12);white-space:nowrap;
+      height:36px;padding:0 var(--s-16);
+      background:var(--white);border:1px solid var(--primary);border-radius:var(--r-md);
+      color:var(--primary);font:var(--b3);cursor:pointer;transition:background var(--t-fast);
+    }
+    .connect-kit-btn:hover{background:var(--blue-50);}
+    .connect-kit-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+
+    .form-switch{font:var(--b3-reg);color:var(--grey);}
+    .form-link-btn{
+      background:none;border:none;padding:0;
+      font:var(--b3);color:var(--primary);cursor:pointer;
+      transition:color var(--t-fast);
+    }
+    .form-link-btn:hover{color:var(--hover);}
+    .form-link-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+
+    /* Shown under the form by showAuthError(). */
+    .auth-error{
+      display:none;padding:var(--s-12) var(--s-16);
+      background:var(--error-bg);border:1px solid var(--error);border-radius:var(--r-md);
+      font:var(--b3-reg);color:var(--error);
+    }
+    .auth-error.show{display:block;}
+
+    /* ════════════════════════════════════
+       APP SHELL  — sidebar | main-content
+    ════════════════════════════════════ */
+    .app-shell {
+      position:relative;z-index:1;
+      display:flex;
+      width:100%;height:100dvh;
+      overflow:hidden;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width:var(--sidebar-w);flex-shrink:0;
+      height:100%;
+      background:var(--white);
+      border-right:1px solid var(--border-light-token);
+      display:flex;flex-direction:column;
+      padding:var(--s-16) var(--s-12);
+      z-index:10;
+      overflow-y:auto;overflow-x:hidden;
+    }
+
+    .sidebar-logo {
+      display:flex;align-items:center;
+      padding:var(--s-8) var(--s-12) var(--s-24);
+      flex-shrink:0;
+    }
+    .sidebar-logo-img{height:32px;width:auto;object-fit:contain;display:block;}
+
+    .sidebar-nav{display:flex;flex-direction:column;gap:var(--s-8);flex:1;}
+    .sidebar-section-title{
+      font:var(--b4);color:var(--grey-light);
+      padding:var(--s-16) var(--s-12) 0;
+    }
+    .sidebar-divider{display:none;}
+
+    .sidebar-item {
+      display:flex;align-items:center;gap:var(--s-12);
+      padding:var(--s-8) var(--s-12);border-radius:var(--r-md);
+      cursor:pointer;transition:background var(--t-fast), color var(--t-fast);
+      text-decoration:none;color:var(--grey);
+      font:var(--b3);
+      border:none;
+      background:none;width:100%;text-align:left;
+    }
+    .sidebar-item i{width:16px;text-align:center;font-size:14px;flex-shrink:0;color:var(--icon);transition:color var(--t-fast);}
+    .sidebar-item:hover{background:var(--blue-bg);color:var(--hover);}
+    .sidebar-item:hover i{color:var(--hover);}
+    .sidebar-item:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+    .sidebar-item.active{background:var(--blue-50);color:var(--primary);}
+    .sidebar-item.active i{color:var(--primary);}
+
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      flex:1;min-width:0;
+      display:flex;flex-direction:column;
+      height:100%;overflow:hidden;
+    }
+
+    /* ── APP WRAPPER: the chat is the page, not a card on it ── */
+    .app-wrapper {
+      display:flex;flex-direction:column;
+      flex:1;min-height:0;
+      overflow:hidden;
+    }
+
+
+    /* ── CHAT CONTAINER ── */
+    .chat-container{flex:1;min-height:0;display:flex;flex-direction:column;}
+
+    .chat-wrapper {
+      flex:1;min-height:0;
+      display:flex;flex-direction:column;
+      background:var(--blue-bg);
+      overflow:hidden;
+    }
+
+    /* The reading column: messages and composer share one centred width. */
+    .messages-area, .input-section { padding-inline:max(var(--s-24), calc((100% - 760px) / 2)); }
+
+    /* ── CHAT HEADER ── primary blue (SOP 2.1), white type */
+    .chat-header {
+      position:relative;
+      display:flex;align-items:center;gap:var(--s-12);
+      min-height:56px;padding:var(--s-8) var(--s-12) var(--s-8) var(--s-24);
+      background:var(--primary);
+      flex-shrink:0;
+    }
+    .chat-title{font:var(--b1);color:var(--white);}
+    .header-actions{display:flex;align-items:center;gap:var(--s-8);margin-left:auto;}
+
+    /* What this account gets from a build request. The accent dot is the chip's marker (SOP 2.4). */
+    .mode-chip{
+      display:inline-flex;align-items:center;gap:var(--s-8);
+      padding:4px var(--s-12);border-radius:var(--r-pill);
+      font:var(--b4);white-space:nowrap;
+      background:rgba(255,255,255,.12);color:var(--white);border:1px solid rgba(255,255,255,.24);
+    }
+    .mode-chip::before{content:"";width:8px;height:8px;border-radius:var(--r-full);background:var(--accent);}
+    .mode-chip[hidden]{display:none;}
+
+    /* Icon buttons on the blue header: ghost squares, labelled by their tooltip and aria-label. */
+    .icon-btn{
+      display:flex;align-items:center;justify-content:center;
+      width:40px;height:40px;padding:0;
+      border:none;border-radius:var(--r-md);background:none;
+      color:var(--white);cursor:pointer;
+      transition:background var(--t-fast), color var(--t-fast);
+    }
+    .icon-btn i{font-size:16px;}
+    .icon-btn:hover{background:rgba(255,255,255,.12);color:var(--orange-400);}
+    .icon-btn:active,.icon-btn[aria-expanded="true"]{background:rgba(255,255,255,.2);}
+    .icon-btn:focus-visible{outline:2px solid var(--white);outline-offset:2px;}
+    /* The header is at the top of the page, so its tooltips open below. */
+    .chat-header [data-tooltip]::after{bottom:auto;top:calc(100% + 8px);}
+    .icon-btn[aria-expanded="true"]::after{display:none;}   /* the open panel is its own label */
+
+    /* Saved chats */
+    .history-panel{
+      position:absolute;top:calc(100% + 8px);right:var(--s-12);z-index:50;
+      width:min(360px, calc(100% - var(--s-24)));max-height:60vh;overflow-y:auto;
+      background:var(--white);border:1px solid var(--border-light-token);border-radius:var(--r-lg);
+      box-shadow:var(--shadow-overlay);padding:var(--s-8);
+    }
+    .history-panel[hidden]{display:none;}
+    .history-head{font:var(--b3);color:var(--headline);padding:var(--s-8) var(--s-12);}
+    .history-list{list-style:none;}
+    .history-row{display:flex;align-items:center;border-radius:var(--r-md);transition:background var(--t-fast);}
+    .history-row:hover{background:var(--blue-bg);}
+    .history-row.current{background:var(--blue-50);}
+    .history-open{
+      flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;
+      padding:var(--s-8) var(--s-12);border:none;background:none;text-align:left;cursor:pointer;
+    }
+    .history-title{font:var(--b3-reg);color:var(--headline);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .history-when{font:var(--b4-reg);color:var(--grey-light);}
+    .history-open:hover .history-title{color:var(--hover);}
+    .history-open:focus-visible,.history-del:focus-visible{outline:2px solid var(--primary);outline-offset:-2px;}
+    .history-del{
+      width:40px;height:40px;flex-shrink:0;border:none;border-radius:var(--r-md);background:none;
+      color:var(--icon);cursor:pointer;opacity:0;transition:opacity var(--t-fast), color var(--t-fast);
+    }
+    .history-row:hover .history-del,.history-del:focus-visible{opacity:1;}
+    .history-del:hover{color:var(--hover);}
+    .history-empty{font:var(--b3-reg);color:var(--grey);padding:var(--s-8) var(--s-12) var(--s-12);}
+
+    /* Tertiary button (SOP 5): no fill, no border, primary label; hovers orange. */
+    .text-button{
+      display:inline-flex;align-items:center;gap:var(--s-8);
+      padding:var(--s-8) var(--s-12);
+      border:none;border-radius:var(--r-md);background:none;
+      color:var(--primary);font:var(--b3);cursor:pointer;white-space:nowrap;
+      transition:color var(--t-fast), background var(--t-fast);
+    }
+    .text-button:hover{color:var(--hover);background:var(--orange-50);}
+    .text-button:active{background:var(--orange-100);}
+    .text-button:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+    .text-button:disabled{color:var(--grey-light);background:none;cursor:not-allowed;}
+
+    /* ── MESSAGES AREA ──
+       The conversation sits on the same dot grid as Blockzie's workspace, so the
+       chat and the editor beside it read as one tool. */
+    .messages-area {
+      flex:1;min-height:0;
+      overflow-y:auto;
+      padding-block:var(--s-32);
+      scroll-behavior:smooth;
+      background-color:var(--blue-bg);
+      background-image:radial-gradient(var(--blue-100) 1px, transparent 1px);
+      background-size:24px 24px;
+      background-attachment:local;
+    }
+    .messages-area::-webkit-scrollbar{width:8px;}
+    .messages-area::-webkit-scrollbar-track{background:transparent;}
+    .messages-area::-webkit-scrollbar-thumb{background:var(--border-light-token);border-radius:var(--r-pill);}
+
+    /* ── WELCOME ── */
+    .welcome-content{padding:var(--s-48) 0 var(--s-32);}
+    /* STEMbot, the STEMbotix mascot, greets on an empty chat. */
+    .welcome-bot{
+      display:block;width:96px;height:96px;margin-bottom:var(--s-24);
+      border-radius:var(--r-full);object-fit:cover;object-position:center top;
+      background:var(--white);border:1px solid var(--border-light-token);box-shadow:var(--shadow-card);
+    }
+    .welcome-title{font:var(--h3);color:var(--primary);margin-bottom:var(--s-12);}
+    .welcome-desc{font:var(--b2-reg);color:var(--grey);max-width:60ch;margin-bottom:var(--s-32);}
+
+    /* Starter prompts: one list, each row tagged with what it will do. */
+    .starters{
+      list-style:none;
+      background:var(--white);
+      border:1px solid var(--border-light-token);border-radius:var(--r-lg);
+      overflow:hidden;
+    }
+    .starters li + li{border-top:1px solid var(--border-light-token);}
+    .starter{
+      display:flex;align-items:center;gap:var(--s-16);width:100%;
+      padding:var(--s-12) var(--s-16);
+      border:none;background:none;text-align:left;cursor:pointer;
+      font:var(--b3-reg);color:var(--headline);
+      transition:background var(--t-fast), color var(--t-fast);
+    }
+    .starter i{width:16px;text-align:center;color:var(--icon);transition:color var(--t-fast);}
+    .starter-text{flex:1;min-width:0;}
+    .starter-kind{font:var(--b4-reg);color:var(--grey-light);white-space:nowrap;}
+    .starter:hover{background:var(--orange-50);color:var(--hover);}
+    .starter:hover i{color:var(--hover);}
+    .starter:focus-visible{outline:2px solid var(--primary);outline-offset:-2px;}
+
+    .message-bubble p{margin:0 0 var(--s-8);}
+    .message-bubble p:last-child{margin-bottom:0;}
+    .code-block{
+      margin:var(--s-8) 0;padding:var(--s-12);
+      background:var(--card);color:var(--headline);
+      border:1px solid var(--border-light-token);
+      border-radius:var(--r-md);overflow-x:auto;
+    }
+    .code-block code{
+      font-family:var(--font-code);
+      font-size:12px;line-height:20px;white-space:pre;
+    }
+
+    /* ── CHAT MESSAGES ── */
+    .chat-message{display:flex;margin-bottom:var(--s-24);}
+    .chat-message.user{justify-content:flex-end;}
+    .message-bubble{font:var(--b2-reg);color:var(--headline);word-wrap:break-word;min-width:0;}
+    .chat-message.user .message-bubble{
+      max-width:80%;padding:var(--s-12) var(--s-16);
+      background:var(--blue-50);border-radius:var(--r-lg);
+      white-space:pre-wrap;
+    }
+    /* Replies sit on a white sheet so they read cleanly over the grid. */
+    .chat-message.bot .message-bubble{
+      max-width:100%;padding:var(--s-16) var(--s-20);
+      background:var(--white);border:1px solid var(--border-light-token);border-radius:var(--r-lg);
+    }
+    .message-photo{
+      display:block;max-width:240px;max-height:180px;object-fit:cover;
+      border-radius:var(--r-md);border:1px solid var(--border-light-token);
+    }
+    .message-photo + span{display:block;margin-top:var(--s-8);}
+
+    /* Typing dots */
+    .typing-dots{display:flex;gap:var(--s-8);align-items:center;height:24px;}
+    .typing-dots span{width:8px;height:8px;border-radius:var(--r-full);background:var(--primary);opacity:.3;animation:tBounce 1.4s ease-in-out infinite;}
+    .typing-dots span:nth-child(2){animation-delay:.2s;}
+    .typing-dots span:nth-child(3){animation-delay:.4s;}
+    @keyframes tBounce{0%,60%,100%{opacity:.3;}30%{opacity:1;}}
+
+    /* ── COMPOSER ── */
+    .input-section{padding-block:0 var(--s-16);flex-shrink:0;}
+    .composer{
+      display:flex;flex-direction:column;gap:var(--s-8);
+      padding:var(--s-8);
+      background:var(--white);
+      border:1px solid var(--border-light-token);
+      border-radius:var(--r-lg);
+      transition:border-color var(--t-fast),box-shadow var(--t-fast);
+    }
+    .composer:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--blue-100);}
+
+    .image-preview{position:relative;display:inline-flex;align-self:flex-start;margin:var(--s-8) 0 0 var(--s-8);}
+    .image-preview.hidden{display:none!important;}
+    .preview-image{width:56px;height:56px;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--border-light-token);}
+    .remove-image{
+      position:absolute;top:-8px;right:-8px;width:24px;height:24px;
+      border:1px solid var(--border-light-token);border-radius:var(--r-full);
+      background:var(--white);color:var(--grey);
+      cursor:pointer;display:flex;align-items:center;justify-content:center;
+      font-size:12px;transition:color var(--t-fast), border-color var(--t-fast);
+    }
+    .remove-image:hover{color:var(--hover);border-color:var(--hover);}
+
+    .input-container{display:flex;align-items:center;gap:var(--s-8);}
+    .message-input{
+      flex:1;min-width:0;border:none;outline:none;background:transparent;
+      font:var(--b2-reg);color:var(--headline);padding:var(--s-8) 0;
+      resize:none;max-height:160px;overflow-y:auto;   /* grows with the text (app.js fitInput) */
+    }
+    .message-input::placeholder{color:var(--grey-light);}
+
+    /* Icon-only controls: ghost 40px squares; the tooltip names them. */
+    .action-button{
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+      width:40px;height:40px;padding:0;
+      border:none;border-radius:var(--r-md);
+      background:none;color:var(--grey);
+      cursor:pointer;transition:background var(--t-fast), color var(--t-fast);
+    }
+    .action-button i{font-size:16px;}
+    .action-button:hover{background:var(--card);color:var(--hover);}
+    .action-button:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+    .voice-btn.recording{color:var(--error);background:var(--error-bg);}
+    .inline-audio.active{color:var(--primary);}
+    .audio-icon{display:flex;}
+    .audio-icon.hidden{display:none!important;}
+
+    .language-select{
+      flex-shrink:0;height:40px;padding:0 var(--s-8);
+      border:1px solid var(--border-light-token);border-radius:var(--r-md);
+      background:var(--white);color:var(--grey);font:var(--b3);cursor:pointer;
+      transition:border-color var(--t-fast), color var(--t-fast);
+    }
+    .language-select:hover{border-color:var(--hover);color:var(--hover);}
+    .language-select:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+
+    .send-button{
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+      width:40px;height:40px;padding:0;
+      border:none;border-radius:var(--r-md);
+      background:var(--primary);color:var(--white);
+      cursor:pointer;transition:background var(--t-fast);
+    }
+    .send-button i{font-size:16px;}
+    .send-button:hover{background:var(--primary-hover);}
+    .send-button:active{background:var(--primary-active);}
+    .send-button:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+    .send-button:disabled{background:var(--primary-disabled);cursor:not-allowed;}
+
+    /* In the narrow Blockzie chat column the text gets a row of its own, the controls sit under it. */
+    #blockzie-split-panel .messages-area, #blockzie-split-panel .input-section{padding-inline:var(--s-16);}
+    #blockzie-split-panel .mode-chip{display:none;}
+    #blockzie-split-panel .input-container{flex-wrap:wrap;}
+    #blockzie-split-panel .message-input{flex-basis:100%;order:-1;padding-inline:var(--s-8);}
+    /* A small basis so the row never wraps; it grows into the room left, up to its usual size. */
+    #blockzie-split-panel .language-select{min-width:0;flex:1 1 64px;max-width:120px;margin-left:auto;}
+
+    /* Tools menu: kept for its element ids only, never shown. */
+    .tools-menu-hidden{display:none!important;}
+
+    /* ── UTILITY ── */
+    .hidden{display:none!important;}
+    ::selection{background:#FFF8ED;}
+    [data-tooltip]{position:relative;}
+    [data-tooltip]::after{
+      content:attr(data-tooltip);position:absolute;
+      bottom:calc(100% + 8px);left:50%;
+      transform:translateX(-50%) scale(.9);
+      padding:6px 10px;background:var(--headline);color:var(--white);
+      font:var(--b4);
+      border-radius:var(--r-sm);white-space:nowrap;opacity:0;pointer-events:none;
+      transition:opacity var(--t-fast);z-index:999;
+    }
+    [data-tooltip]:hover::after,
+    [data-tooltip]:focus-visible::after{opacity:1;transform:translateX(-50%);}
+
+    /* Dashboard redirect btn */
+    .dashboard-redirect-btn{
+      display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:13px 26px;
+      background:var(--primary);
+      color:#fff;border-radius:var(--radius-full);font-family:var(--font-body);
+      font-size:14px;font-weight:700;text-decoration:none;
+      box-shadow:var(--shadow-raised);transition:all var(--tb);position:relative;overflow:hidden;
+    }
+    .dashboard-redirect-btn::before{content:'';position:absolute;inset:0;background:var(--accent);opacity:0;transition:opacity var(--tn);}
+    .dashboard-redirect-btn:hover{background:var(--primary-hover);}
+    .dashboard-redirect-btn:hover::before{opacity:1;}
+    .dashboard-redirect-btn .btn-content{position:relative;z-index:1;display:flex;align-items:center;gap:10px;}
+    .dashboard-redirect-btn .btn-icon-wrap{width:30px;height:30px;background:rgba(255,255,255,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;}
+
+    /* ════════════════════════════════════════
+       BLOCKZIE SPLIT-VIEW
+       The chat keeps a reading width; Blockzie takes the rest. Blockzie lays
+       itself out for a wide window, so app.js (fitBlockzie) gives the frame
+       that width and scales it down to the space there is: the whole editor
+       stays visible instead of scrolling sideways.
+    ════════════════════════════════════════ */
+    #blockzie-split-panel{
+      display:none;position:fixed;inset:0;z-index:5000;
+      flex-direction:row;background:var(--blue-bg);
+    }
+    #blockzie-split-panel.active{display:flex!important;}
+    #blockzie-chat-half{
+      width:clamp(320px, 28vw, 440px);min-width:320px;max-width:60%;height:100%;
+      overflow:hidden;
+      display:flex;flex-direction:column;position:relative;
+    }
+    #blockzie-divider{
+      width:8px;background:var(--border-light-token);cursor:col-resize;
+      flex-shrink:0;transition:background var(--t-fast);position:relative;z-index:2;
+    }
+    #blockzie-divider:hover,#blockzie-divider.dragging{background:var(--hover);}
+    /* While dragging, the frame must not swallow the mouse. */
+    #blockzie-split-panel.resizing #blockzie-iframe{pointer-events:none;}
+    #blockzie-iframe-half{flex:1;min-width:0;height:100%;position:relative;background:var(--white);display:flex;flex-direction:column;overflow:hidden;}
+    #blockzie-topbar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-16);padding:var(--s-8) var(--s-16);border-bottom:1px solid var(--border-light-token);flex-shrink:0;}
+    #blockzie-topbar-title{font:var(--b3);color:var(--headline);}
+    #blockzie-frame-box{flex:1;min-height:0;position:relative;overflow:hidden;}
+    #blockzie-iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:block;transform-origin:0 0;}
+    /* When blockzie split is active, the app-wrapper moves inside chat-half */
+    #blockzie-split-panel .app-wrapper{flex:1;min-height:0;}
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:1279px){ :root{--sidebar-w:200px;} }
+    @media (min-width:1536px){ :root{--sidebar-w:248px;} }
+    @media (max-width:639px){
+      .sidebar{display:none;}
+      .messages-area, .input-section{padding-inline:var(--s-16);}
+      .language-select{max-width:96px;}
+    }
+    .sidebar{width:var(--sidebar-w);}
+
+    /* Blockzie on a phone: one pane at a time */
+    @media (max-width:600px){
+      #blockzie-chat-half{width:100%!important;}
+      #blockzie-divider{display:none;}
+      #blockzie-iframe-half{display:none;}
+      #blockzie-split-panel.mobile-iframe #blockzie-chat-half{display:none;}
+      #blockzie-split-panel.mobile-iframe #blockzie-iframe-half{display:flex;flex-direction:column;width:100%;}
+    }
+
+    @media (pointer:coarse){
+      .action-button,.send-button,.language-select{min-width:44px;min-height:44px;}
+      .starter{min-height:44px;}
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-iteration-count:1!important;transition-duration:.01ms!important;}
+    }
+
+    
+
+    /* ── Programming Lab sidebar item ── */
+    .sidebar-item-lab {
+      background: var(--blue-50);
+      border-color: #EEF2FF !important;
+      color: #2C2872 !important;
+      position: relative;
+    }
+    .sidebar-item-lab i { color: #2C2872 !important; }
+    .sidebar-item-lab:hover {
+      background: var(--blue-100) !important;
+      border-color: #EEF2FF !important;
+      color: #F97316 !important;
+      box-shadow:var(--shadow-raised);
+    }
+    .lab-new-badge {
+      margin-left: auto;
+      font-size:12px;
+      font-weight:700;
+      padding: 2px 6px;
+      border-radius:var(--r-lg);
+      background: var(--primary);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ── USER PROFILE SECTION (sidebar bottom) ── */
+    .sidebar-user-section {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--border-light);
+      flex-shrink: 0;
+      display: none; /* shown by JS when authenticated */
+    }
+    .sidebar-user-section.visible {
+      display: block;
+    }
+    .user-profile-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: var(--radius-md);
+      background: var(--blue-50);
+      border: 1.5px solid var(--border-light);
+      margin-bottom: 8px;
+      transition: all var(--tf);
+    }
+    .user-profile-card:hover {
+      border-color: #EEF2FF;
+      box-shadow: var(--shadow-sm);
+    }
+    .user-avatar-circle {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight:700;
+      font-size:14px;
+      flex-shrink: 0;
+      box-shadow:var(--shadow-card);
+    }
+    .user-profile-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .user-profile-email {
+      font-size:12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .user-profile-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size:12px;
+      font-weight:700;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      width: fit-content;
+    }
+    .user-profile-role.role-teacher {
+      background: var(--orange-50);
+      color: var(--stem-orange);
+      border: 1px solid var(--orange-200);
+    }
+    .user-profile-role.role-student {
+      background: var(--blue-50);
+      color:var(--primary);
+      border: 1px solid #EEF2FF;
+    }
+    .user-profile-role i {
+      font-size:12px;
+    }
+    .sidebar-logout-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light-token);
+      background: var(--white);
+      color: var(--text-secondary);
+      font: var(--b3);
+      cursor: pointer;
+      transition: border-color var(--t-fast), color var(--t-fast);
+    }
+    .sidebar-logout-btn i {
+      font-size:14px;
+    }
+    .sidebar-logout-btn:hover {
+      border-color: #F97316;
+      color: #F97316;
+    }
+    .sidebar-logout-btn:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+
+
+    
+
+  </style>
+</head>
+<body>
+
+  <!-- Blockzie split-view panel (PRESERVED FULLY) -->
+  <div id="blockzie-split-panel">
+    <div id="blockzie-chat-half">
+      <!-- app-wrapper is moved here by JS when split opens -->
+    </div>
+    <div id="blockzie-divider" title="Drag to resize panels"></div>
+    <div id="blockzie-iframe-half">
+      <div id="blockzie-topbar">
+        <span id="blockzie-topbar-title">Blockzie</span>
+        <button class="text-button" id="blockzie-close-btn" type="button">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          <span>Close</span>
+        </button>
+      </div>
+      <div id="blockzie-frame-box">
+        <iframe
+          id="blockzie-iframe"
+          src="about:blank"
+          allow="fullscreen; clipboard-read; clipboard-write"
+          title="Blockzie">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS: the person's own OpenRouter key (app.js, "Your own OpenRouter key") -->
+  <dialog class="key-dialog" id="keyDialog" aria-labelledby="keyDialogTitle">
+    <div class="auth-form">
+      <h2 class="form-title" id="keyDialogTitle">Settings</h2>
+      <p class="form-subtitle" id="keyNote">Optional: your own OpenRouter API key. When it is set, STEMai's AI uses it first and switches to STEMai's keys if it fails.</p>
+      <div class="form-group">
+        <label for="keyInput" class="form-label">OpenRouter API key</label>
+        <input type="password" id="keyInput" class="form-input" placeholder="sk-or-…" autocomplete="off" spellcheck="false">
+        <span class="form-help">Kept in this browser only, never saved on STEMai's server. Get a free key at openrouter.ai/keys.</span>
+      </div>
+      <div class="auth-error" id="keyError" role="alert"></div>
+      <div class="key-actions">
+        <button class="form-link-btn" id="keyRemove" type="button">Remove my key</button>
+        <button class="form-link-btn" id="keyCancel" type="button">Cancel</button>
+        <button class="form-button" id="keySave" type="button">Save</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- SIGN IN / SIGN UP (ids are used by app.js) -->
+  <div class="auth-modal hidden" id="authModal">
+    <div class="auth-container">
+      <main class="auth-card">
+        <img src="static/logo.png" alt="STEMbotix" class="auth-logo" />
+
+        <!-- Sign in -->
+        <div class="auth-form" id="loginForm">
+          <h1 class="form-title">Sign in</h1>
+
+          <div class="form-group">
+            <label for="loginEmail" class="form-label">Email</label>
+            <input type="email" id="loginEmail" class="form-input" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <input type="password" id="loginPassword" class="form-input" autocomplete="current-password" required>
+          </div>
+
+          <button class="form-button" id="loginBtn" type="button">Sign in</button>
+          <div class="auth-error" id="loginError" role="alert"></div>
+
+          <p class="form-switch">New to STEMbotix? <button class="form-link-btn" id="switchToRegisterBtn" type="button">Create an account</button></p>
+        </div>
+
+        <!-- Create account -->
+        <div class="auth-form hidden" id="registerForm">
+          <h1 class="form-title">Create your account</h1>
+          <p class="form-subtitle">Choose how you will use STEMbotix. It sets what the chat does when you describe a project.</p>
+
+          <fieldset class="form-group">
+            <legend class="form-label">I am a</legend>
+            <div class="role-options">
+              <label class="role-option">
+                <input type="radio" id="roleStudent" name="role" value="student" checked>
+                <span class="role-option-text">
+                  <span class="role-option-title">Student</span>
+                  <span class="role-option-desc">Ask questions and get step-by-step guides to build projects yourself in Blockzie.</span>
+                </span>
+              </label>
+              <label class="role-option">
+                <input type="radio" id="roleTeacher" name="role" value="teacher">
+                <span class="role-option-text">
+                  <span class="role-option-title">Teacher</span>
+                  <span class="role-option-desc">Describe a project and its blocks are built in Blockzie for you, ready to show the class.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="registerEmail" class="form-label">Email</label>
+            <input type="email" id="registerEmail" class="form-input" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword" class="form-label">Password</label>
+            <input type="password" id="registerPassword" class="form-input" autocomplete="new-password" aria-describedby="registerPasswordHelp" required>
+            <span class="form-help" id="registerPasswordHelp">At least 6 characters.</span>
+          </div>
+
+          <button class="form-button" id="registerBtn" type="button">Create account</button>
+          <div class="auth-error" id="registerError" role="alert"></div>
+
+          <p class="form-switch">Already have an account? <button class="form-link-btn" id="switchToLoginBtn" type="button">Sign in</button></p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div class="app-shell">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="mainSidebar">
+      <div class="sidebar-logo">
+        <img src="static/logo.png" alt="STEMbotix" class="sidebar-logo-img" />
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-item active" type="button">
+          <i class="fa-solid fa-comments"></i>
+          <span>AI Chat</span>
+        </button>
+
+        <div class="sidebar-section-title">Tools</div>
+
+        <button class="sidebar-item" id="blockzieSideBtn" type="button">
+          <i class="fa-solid fa-puzzle-piece"></i>
+          <span>Blockzie</span>
+        </button>
+
+        <a href="/ide" target="_blank" rel="noopener noreferrer" class="sidebar-item">
+          <i class="fa-solid fa-microchip"></i>
+          <span>Firmware Studio</span>
+        </a>
+
+        <a href="/esp32-simulator" target="_blank" rel="noopener noreferrer" class="sidebar-item">
+          <i class="fa-solid fa-memory"></i>
+          <span>ESP32 Simulator</span>
+        </a>
+
+        <a href="/dashboard" target="_blank" rel="noopener noreferrer" class="sidebar-item">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>AI & Robotics Dashboard</span>
+        </a>
+
+        <a href="/programming-lab" target="_blank" rel="noopener noreferrer" class="sidebar-item ">
+          <i class="fa-solid fa-flask-vial"></i>
+          <span>Programming Lab</span>
+          
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-title">Desktop agent</div>
+
+        <a href="https://drive.google.com/uc?export=download&confirm=t&id=1gzZEAML1atzDHpuYbMehFQ3r-YLVXfo1"
+           target="_blank" rel="noopener noreferrer" class="sidebar-item">
+          <i class="fa-brands fa-windows"></i>
+          <span>Windows .exe</span>
+        </a>
+
+        <a href="https://drive.google.com/uc?export=download&confirm=t&id=1rHbsf-7lSkHIA0eSt-IZnF1HS2vnGJOH"
+           target="_blank" rel="noopener noreferrer" class="sidebar-item">
+          <i class="fa-brands fa-apple"></i>
+          <span>macOS .dmg</span>
+        </a>
+      </nav>
+
+      <!-- User profile & logout -->
+      <div class="sidebar-user-section" id="sidebarUserSection">
+        <div class="user-profile-card">
+          <div class="user-avatar-circle" id="userAvatarInitial">?</div>
+          <div class="user-profile-info">
+            <span class="user-profile-email" id="userProfileEmail">&mdash;</span>
+            <span class="user-profile-role" id="userProfileRole">
+              <i class="fa-solid fa-circle-user"></i>
+              <span>&mdash;</span>
+            </span>
+          </div>
+        </div>
+        <button class="sidebar-logout-btn" id="logoutBtn" type="button">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content" id="mainContent">
+
+      <!-- APP WRAPPER (moved in/out of blockzie panel by JS) -->
+      <div class="app-wrapper" id="mainAppWrapper">
+
+        <!-- Chat Container -->
+        <main class="chat-container">
+          <div class="chat-wrapper">
+
+            <!-- Chat Header -->
+            <div class="chat-header">
+              <span class="chat-title">Chat</span>
+              <span class="mode-chip" id="modeChip" hidden></span>
+              <div class="header-actions">
+                <button class="icon-btn" id="historyBtn" type="button" aria-label="Chat history"
+                        aria-expanded="false" aria-controls="historyPanel" data-tooltip="Chat history">
+                  <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                </button>
+                <button class="icon-btn" id="clearChat" type="button" aria-label="New chat" data-tooltip="New chat">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+                <button class="icon-btn" id="settingsBtn" type="button" aria-label="Settings" data-tooltip="Settings">
+                  <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                </button>
+              </div>
+              <!-- Saved chats, filled by app.js (renderHistory) -->
+              <div class="history-panel" id="historyPanel" role="dialog" aria-label="Chat history" hidden>
+                <div class="history-head">Your chats</div>
+                <ul class="history-list" id="historyList"></ul>
+              </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="messages-area" id="messagesContainer">
+              <div class="welcome-content" id="welcomeContent">
+                <img class="welcome-bot" src="{{ url_for('static', filename='stembot.png') }}" alt="STEMbot"
+                     width="96" height="96" onerror="this.remove()">
+                <h1 class="welcome-title" id="welcomeTitle">What do you want to build today?</h1>
+                <p class="welcome-desc" id="welcomeDesc">Ask about Arduino, robotics, circuits or code, or add a photo of your project.</p>
+                <!-- Starter prompts for this role, filled in by app.js (showWelcome) -->
+                <ul class="starters" id="starterList" aria-label="Starter prompts"></ul>
+              </div><!-- /welcomeContent -->
+            </div><!-- /messagesContainer -->
+
+            <!-- Input Section -->
+            <div class="input-section">
+              <div class="composer">
+                <div class="image-preview hidden" id="imagePreview">
+                  <img src="" alt="Photo to send" id="previewImg" class="preview-image">
+                  <button class="remove-image" id="removeImgBtn" type="button" aria-label="Remove photo"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
+
+                <div class="input-container">
+                  <button class="action-button photo-btn" id="photoBtn" type="button"
+                          data-tooltip="Add a photo" aria-label="Add a photo">
+                    <i class="fa-solid fa-image" aria-hidden="true"></i>
+                    <input type="file" id="photoInput" accept="image/*" hidden>
+                  </button>
+
+                  <textarea class="message-input" id="messageInput" rows="1"
+                    placeholder="Ask anything about STEM" aria-label="Message"
+                    autocomplete="off"></textarea>
+
+                  <!-- Tools menu: not shown; #blockzieBtn is clicked by the sidebar's Blockzie item -->
+                  <div class="tools-menu tools-menu-hidden" id="toolsMenu">
+                    <button class="action-button tools-btn" id="toolsMenuBtn" type="button" tabindex="-1" aria-hidden="true"></button>
+                    <div class="tools-dropdown" id="toolsDropdown">
+                      <button class="tools-dropdown-item blockzie-item" id="blockzieBtn" type="button"></button>
+                      <a href="/ide" target="_blank" rel="noopener noreferrer" class="tools-dropdown-item" id="firmwareBtn"></a>
+                      <a href="/esp32-simulator" target="_blank" rel="noopener noreferrer" class="tools-dropdown-item" id="esp32SimBtn"></a>
+                    </div>
+                  </div>
+
+                  <select class="language-select" id="languageSelect" aria-label="Reply language" data-tooltip="Reply language">
+                    <option value="en-IN">English</option>
+                    <option value="hi-IN">Hindi</option>
+                    <option value="ta-IN">Tamil</option>
+                    <option value="te-IN">Telugu</option>
+                    <option value="mr-IN">Marathi</option>
+                    <option value="gu-IN">Gujarati</option>
+                    <option value="bn-IN">Bengali</option>
+                    <option value="es-ES">Spanish</option>
+                    <option value="fr-FR">French</option>
+                    <option value="de-DE">German</option>
+                    <option value="zh-CN">Chinese</option>
+                    <option value="ja-JP">Japanese</option>
+                  </select>
+
+                  <button class="action-button inline-audio active" id="audioToggle" type="button"
+                          data-tooltip="Spoken replies: on" aria-label="Spoken replies: on" aria-pressed="true">
+                    <span class="audio-icon audio-on"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></span>
+                    <span class="audio-icon audio-off hidden"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></span>
+                  </button>
+
+                  <button class="action-button voice-btn" id="voiceBtn" type="button"
+                          data-tooltip="Record a voice message" aria-label="Record a voice message">
+                    <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                  </button>
+
+                  <button class="send-button" id="sendBtn" type="button"
+                          data-tooltip="Send" aria-label="Send message">
+                    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /chat-wrapper -->
+        </main>
+
+
+      </div><!-- /app-wrapper #mainAppWrapper -->
+    </div><!-- /main-content #mainContent -->
+  </div><!-- /app-shell -->
+
+  <!-- Bridge: sidebar Blockzie btn → hidden #blockzieBtn -->
+  <script>
+    document.getElementById('blockzieSideBtn')?.addEventListener('click', function(e){
+      e.preventDefault();
+      document.getElementById('blockzieBtn')?.click();
+    });
+  </script>
+
+  <!-- NLP Intent Detection — must load BEFORE app.js -->
+  <script src="{{ url_for('static', filename='nlp_blockzie_intent.js') }}"></script>
+  <script>window.BLOCKZIE_BUILDER_URL = "{{ url_for('static', filename='blockzie-builder.js') }}";</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

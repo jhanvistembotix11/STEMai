@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Blockzie not installed</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 32px;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: #FAFBFF; color: #0F172B; text-align: center;
+    }
+    .card { max-width: 460px; }
+    .icon { font-size: 40px; margin-bottom: 16px; }
+    h1 { font-size: 1.2rem; margin: 0 0 12px; }
+    p { color: #535865; font-size: .9rem; line-height: 1.6; margin: 0 0 10px; }
+    code {
+      display: block; margin-top: 14px; padding: 10px 12px;
+      background: #F7F7F7; border-radius: 8px;
+      font-size: .78rem; color: var(--primary); word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon">🧩</div>
+    <h1>Blockzie isn't installed on this server</h1>
+    <p>The block editor is a separate build that isn't part of this repository,
+       so a fresh clone doesn't have it. Chat and the other tools work normally.</p>
+    <p>Copy the built Blockzie bundle to:</p>
+    <code>{{ path }}</code>
+  </main>
+</body>
+</html>

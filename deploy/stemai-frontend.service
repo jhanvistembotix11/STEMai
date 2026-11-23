@@ -1,0 +1,42 @@
+# Flask page server + API proxy (gunicorn). Install:
+#   sudo cp deploy/stemai-frontend.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now stemai-frontend
+#   journalctl -u stemai-frontend -f
+#
+# This is the service nginx proxies to. Adjust User and paths to match your box.
+
+[Unit]
+Description=STEMbotix AI frontend (Flask + gunicorn)
+After=network.target stemai-backend.service
+Wants=stemai-backend.service
+
+[Service]
+Type=simple
+User=blockzie
+WorkingDirectory=/home/blockzie/STEMai/STEMai-frontend
+# gthread, not the default sync worker: this service spends its time waiting
+# on the backend's LLM calls (up to LLM_BUDGET_SECONDS each). With 4 sync
+# workers, 4 concurrent chats would block every other request site-wide.
+# 4 x 8 threads = 32 in-flight requests at the same CPU cost.
+# --timeout must exceed nginx's proxy_read_timeout (120s), or gunicorn kills
+# the worker mid-answer and the user sees a truncated reply.
+ExecStart=/home/blockzie/STEMai/STEMai-frontend/venv/bin/gunicorn \
+    --bind 127.0.0.1:3000 \
+    --worker-class gthread \
+    --workers 4 \
+    --threads 8 \
+    --timeout 180 \
+    --graceful-timeout 30 \
+    --access-logfile - \
+    --error-logfile - \
+    app:app
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=15
+NoNewPrivileges=true
+ProtectSystem=full
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

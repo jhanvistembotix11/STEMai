@@ -1,0 +1,8102 @@
+{
+ "argument_reporter_string_number": {
+  "label": null,
+  "uses": 548,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "VALUE"
+  ]
+ },
+ "data_setvariableto": {
+  "label": "set %1 to %2",
+  "uses": 524,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-031",
+   "ai-ai-projects-035",
+   "ai-ai-projects-042",
+   "ai-ai-projects-050",
+   "ai-ai-projects-053",
+   "ai-ai-projects-056",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-060",
+   "ai-ai-projects-061",
+   "ai-ai-projects-063",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-066",
+   "ai-ai-projects-067",
+   "ai-ai-projects-068",
+   "ai-ai-projects-070",
+   "ai-ai-projects-072",
+   "ai-ai-projects-073",
+   "ai-demo-001",
+   "ai-demo-002",
+   "ai-demo-007",
+   "ai-demo-009",
+   "ai-master-code-by-mayank-001",
+   "ai-master-code-by-mayank-002",
+   "ai-master-code-by-mayank-003",
+   "ai-master-code-by-mayank-004",
+   "ai-master-code-by-mayank-005",
+   "ai-master-code-by-mayank-006",
+   "ai-master-code-by-mayank-007",
+   "arduino-uno-003",
+   "arduino-uno-012",
+   "kit-mayank-001",
+   "kit-mayank-002",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-015",
+   "kit-mayank-017",
+   "kit-mayank-020",
+   "kit-mayank-022",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VALUE": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "VARIABLE"
+  ]
+ },
+ "operator_add": {
+  "label": "%1 + %2",
+  "uses": 248,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "ai-ai-projects-063",
+   "ai-demo-006",
+   "kit-mayank-009",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NUM1": {
+    "prim": 4
+   },
+   "NUM2": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "data_itemoflist": {
+  "label": "item %1 of %2",
+  "uses": 232,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "INDEX": {
+    "prim": 7
+   }
+  },
+  "fields": [
+   "LIST"
+  ]
+ },
+ "operator_multiply": {
+  "label": "%1 * %2",
+  "uses": 229,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "kit-mayank-017",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NUM1": {
+    "prim": 4
+   },
+   "NUM2": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "data_changevariableby": {
+  "label": "change %1 by %2",
+  "uses": 228,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-031",
+   "ai-ai-projects-035",
+   "ai-ai-projects-042",
+   "ai-ai-projects-043",
+   "ai-ai-projects-050",
+   "ai-ai-projects-053",
+   "ai-ai-projects-056",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-063",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-066",
+   "ai-ai-projects-067",
+   "ai-ai-projects-068",
+   "ai-ai-projects-070",
+   "ai-ai-projects-072",
+   "ai-demo-002",
+   "ai-master-code-by-mayank-002",
+   "ai-master-code-by-mayank-003",
+   "ai-master-code-by-mayank-004",
+   "ai-master-code-by-mayank-005",
+   "ai-master-code-by-mayank-006",
+   "ai-master-code-by-mayank-007",
+   "kit-mayank-009",
+   "kit-mayank-017",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VALUE": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "VARIABLE"
+  ]
+ },
+ "operator_subtract": {
+  "label": "%1 - %2",
+  "uses": 220,
+  "projects": [
+   "ai-ai-projects-009",
+   "ai-ai-projects-010",
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "ai-demo-001",
+   "ai-demo-006",
+   "kit-mayank-009",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NUM1": {
+    "prim": 4
+   },
+   "NUM2": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "control_if": {
+  "label": "if %1 then",
+  "uses": 206,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-031",
+   "ai-ai-projects-032",
+   "ai-ai-projects-033",
+   "ai-ai-projects-034",
+   "ai-ai-projects-035",
+   "ai-ai-projects-039",
+   "ai-ai-projects-041",
+   "ai-ai-projects-042",
+   "ai-ai-projects-043",
+   "ai-ai-projects-044",
+   "ai-ai-projects-045",
+   "ai-ai-projects-049",
+   "ai-ai-projects-053",
+   "ai-ai-projects-056",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059",
+   "ai-ai-projects-061",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-070",
+   "ai-ai-projects-071",
+   "ai-ai-projects-072",
+   "ai-ai-projects-073",
+   "ai-demo-001",
+   "ai-demo-002",
+   "ai-demo-003",
+   "ai-master-code-by-mayank-002",
+   "ai-master-code-by-mayank-004",
+   "ai-master-code-by-mayank-008",
+   "arduino-uno-003",
+   "arduino-uno-006",
+   "kit-mayank-010",
+   "kit-mayank-014",
+   "kit-mayank-017",
+   "kit-mayank-022",
+   "kit-mayank-024",
+   "kit-mayank-030",
+   "kit-mayank-031"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "CONDITION": "bool",
+   "SUBSTACK": "stack"
+  },
+  "fields": []
+ },
+ "arduino_pin_menu_level": {
+  "label": null,
+  "uses": 193,
+  "projects": [
+   "ai-ai-projects-013",
+   "ai-demo-003",
+   "ai-demo-009",
+   "arduino-uno-001",
+   "arduino-uno-002",
+   "arduino-uno-003",
+   "arduino-uno-009",
+   "arduino-uno-012",
+   "kit-mayank-001",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-005",
+   "kit-mayank-006",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-010",
+   "kit-mayank-014",
+   "kit-mayank-015",
+   "kit-mayank-018",
+   "kit-mayank-019",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "level"
+  ]
+ },
+ "arduino_pin_setDigitalOutput": {
+  "label": "set digital pin [PIN] out [LEVEL]",
+  "uses": 193,
+  "projects": [
+   "ai-ai-projects-013",
+   "ai-demo-003",
+   "ai-demo-009",
+   "arduino-uno-001",
+   "arduino-uno-002",
+   "arduino-uno-003",
+   "arduino-uno-009",
+   "arduino-uno-012",
+   "kit-mayank-001",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-005",
+   "kit-mayank-006",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-010",
+   "kit-mayank-014",
+   "kit-mayank-015",
+   "kit-mayank-018",
+   "kit-mayank-019",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "LEVEL": {
+    "menu": "arduino_pin_menu_level",
+    "field": "level"
+   }
+  },
+  "fields": [
+   "PIN"
+  ]
+ },
+ "event_whenflagclicked": {
+  "label": "when %1 clicked",
+  "uses": 186,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-002",
+   "ai-ai-projects-003",
+   "ai-ai-projects-004",
+   "ai-ai-projects-005",
+   "ai-ai-projects-006",
+   "ai-ai-projects-009",
+   "ai-ai-projects-010",
+   "ai-ai-projects-011",
+   "ai-ai-projects-012",
+   "ai-ai-projects-013",
+   "ai-ai-projects-014",
+   "ai-ai-projects-016",
+   "ai-ai-projects-017",
+   "ai-ai-projects-018",
+   "ai-ai-projects-019",
+   "ai-ai-projects-020",
+   "ai-ai-projects-021",
+   "ai-ai-projects-022",
+   "ai-ai-projects-023",
+   "ai-ai-projects-025",
+   "ai-ai-projects-026",
+   "ai-ai-projects-031",
+   "ai-ai-projects-032",
+   "ai-ai-projects-033",
+   "ai-ai-projects-034",
+   "ai-ai-projects-035",
+   "ai-ai-projects-036",
+   "ai-ai-projects-037",
+   "ai-ai-projects-038",
+   "ai-ai-projects-039",
+   "ai-ai-projects-040",
+   "ai-ai-projects-041",
+   "ai-ai-projects-042",
+   "ai-ai-projects-043",
+   "ai-ai-projects-044",
+   "ai-ai-projects-045",
+   "ai-ai-projects-047",
+   "ai-ai-projects-048",
+   "ai-ai-projects-049",
+   "ai-ai-projects-050",
+   "ai-ai-projects-051",
+   "ai-ai-projects-053",
+   "ai-ai-projects-056",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059",
+   "ai-ai-projects-060",
+   "ai-ai-projects-061",
+   "ai-ai-projects-062",
+   "ai-ai-projects-063",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-066",
+   "ai-ai-projects-067",
+   "ai-ai-projects-068",
+   "ai-ai-projects-069",
+   "ai-ai-projects-070",
+   "ai-ai-projects-071",
+   "ai-ai-projects-072",
+   "ai-ai-projects-073",
+   "ai-demo-001",
+   "ai-demo-002",
+   "ai-demo-003",
+   "ai-demo-005",
+   "ai-demo-006",
+   "ai-demo-007",
+   "ai-ml-005",
+   "ai-ml-009",
+   "ai-ml-014",
+   "ai-master-code-by-mayank-001",
+   "ai-master-code-by-mayank-002",
+   "ai-master-code-by-mayank-003",
+   "ai-master-code-by-mayank-004",
+   "ai-master-code-by-mayank-005",
+   "ai-master-code-by-mayank-006",
+   "ai-master-code-by-mayank-007",
+   "ai-master-code-by-mayank-008",
+   "arduino-uno-001",
+   "kit-mayank-006",
+   "kit-mayank-010",
+   "kit-mayank-014",
+   "kit-mayank-017",
+   "kit-mayank-024",
+   "kit-mayank-027",
+   "kit-mayank-028",
+   "kit-mayank-029",
+   "kit-mayank-030",
+   "kit-mayank-031",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "operator_join": {
+  "label": "join %1 %2",
+  "uses": 182,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-017",
+   "ai-ai-projects-021",
+   "ai-ai-projects-022",
+   "ai-ai-projects-049",
+   "ai-ai-projects-061",
+   "ai-ai-projects-063",
+   "ai-ai-projects-066",
+   "ai-ai-projects-067",
+   "ai-ai-projects-068",
+   "ai-demo-009",
+   "ai-master-code-by-mayank-003",
+   "ai-master-code-by-mayank-004",
+   "ai-master-code-by-mayank-005",
+   "ai-master-code-by-mayank-006",
+   "ai-master-code-by-mayank-007",
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-002",
+   "kit-mayank-004",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-015",
+   "kit-mayank-017",
+   "kit-mayank-022"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "STRING1": {
+    "prim": 10
+   },
+   "STRING2": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "operator_equals": {
+  "label": "%1 = %2",
+  "uses": 181,
+  "projects": [
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-032",
+   "ai-ai-projects-033",
+   "ai-ai-projects-035",
+   "ai-ai-projects-044",
+   "ai-ai-projects-053",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-063",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-070",
+   "ai-ai-projects-073",
+   "ai-master-code-by-mayank-007",
+   "arduino-uno-003",
+   "arduino-uno-012",
+   "kit-mayank-005",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-015",
+   "kit-mayank-017",
+   "kit-mayank-018",
+   "kit-mayank-022",
+   "kit-mayank-024",
+   "kit-mayank-031"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OPERAND1": {
+    "prim": 10
+   },
+   "OPERAND2": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "control_forever": {
+  "label": "forever",
+  "uses": 177,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-002",
+   "ai-ai-projects-003",
+   "ai-ai-projects-004",
+   "ai-ai-projects-005",
+   "ai-ai-projects-006",
+   "ai-ai-projects-009",
+   "ai-ai-projects-010",
+   "ai-ai-projects-011",
+   "ai-ai-projects-012",
+   "ai-ai-projects-013",
+   "ai-ai-projects-014",
+   "ai-ai-projects-016",
+   "ai-ai-projects-017",
+   "ai-ai-projects-018",
+   "ai-ai-projects-019",
+   "ai-ai-projects-020",
+   "ai-ai-projects-023",
+   "ai-ai-projects-025",
+   "ai-ai-projects-026",
+   "ai-ai-projects-031",
+   "ai-ai-projects-032",
+   "ai-ai-projects-033",
+   "ai-ai-projects-034",
+   "ai-ai-projects-035",
+   "ai-ai-projects-036",
+   "ai-ai-projects-037",
+   "ai-ai-projects-038",
+   "ai-ai-projects-039",
+   "ai-ai-projects-040",
+   "ai-ai-projects-041",
+   "ai-ai-projects-042",
+   "ai-ai-projects-043",
+   "ai-ai-projects-045",
+   "ai-ai-projects-047",
+   "ai-ai-projects-048",
+   "ai-ai-projects-049",
+   "ai-ai-projects-050",
+   "ai-ai-projects-051",
+   "ai-ai-projects-053",
+   "ai-ai-projects-056",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059",
+   "ai-ai-projects-060",
+   "ai-ai-projects-061",
+   "ai-ai-projects-062",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-069",
+   "ai-ai-projects-070",
+   "ai-ai-projects-071",
+   "ai-ai-projects-072",
+   "ai-ai-projects-073",
+   "ai-demo-001",
+   "ai-demo-002",
+   "ai-demo-003",
+   "ai-demo-005",
+   "ai-demo-006",
+   "ai-demo-007",
+   "ai-demo-009",
+   "ai-ml-005",
+   "ai-master-code-by-mayank-001",
+   "ai-master-code-by-mayank-002",
+   "ai-master-code-by-mayank-004",
+   "ai-master-code-by-mayank-005",
+   "arduino-uno-001",
+   "arduino-uno-002",
+   "arduino-uno-003",
+   "arduino-uno-005",
+   "arduino-uno-006",
+   "arduino-uno-009",
+   "arduino-uno-011",
+   "arduino-uno-012",
+   "kit-mayank-001",
+   "kit-mayank-002",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-005",
+   "kit-mayank-006",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-010",
+   "kit-mayank-014",
+   "kit-mayank-015",
+   "kit-mayank-017",
+   "kit-mayank-018",
+   "kit-mayank-019",
+   "kit-mayank-020",
+   "kit-mayank-022",
+   "kit-mayank-024",
+   "kit-mayank-027",
+   "kit-mayank-028",
+   "kit-mayank-029",
+   "kit-mayank-030",
+   "kit-mayank-031",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "SUBSTACK": "stack"
+  },
+  "fields": []
+ },
+ "control_if_else": {
+  "label": null,
+  "uses": 158,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-006",
+   "ai-ai-projects-013",
+   "ai-ai-projects-017",
+   "ai-ai-projects-020",
+   "ai-ai-projects-038",
+   "ai-ai-projects-040",
+   "ai-ai-projects-043",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-demo-001",
+   "ai-demo-006",
+   "ai-demo-007",
+   "ai-demo-009",
+   "ai-master-code-by-mayank-001",
+   "ai-master-code-by-mayank-002",
+   "ai-master-code-by-mayank-003",
+   "ai-master-code-by-mayank-004",
+   "ai-master-code-by-mayank-005",
+   "ai-master-code-by-mayank-006",
+   "ai-master-code-by-mayank-007",
+   "arduino-uno-003",
+   "arduino-uno-006",
+   "arduino-uno-012",
+   "kit-mayank-001",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-005",
+   "kit-mayank-006",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-014",
+   "kit-mayank-015",
+   "kit-mayank-017",
+   "kit-mayank-018",
+   "kit-mayank-019",
+   "kit-mayank-020",
+   "kit-mayank-031",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "CONDITION": "bool",
+   "SUBSTACK": "stack",
+   "SUBSTACK2": "stack"
+  },
+  "fields": []
+ },
+ "control_repeat": {
+  "label": "repeat %1",
+  "uses": 122,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-050",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-067",
+   "ai-ai-projects-069",
+   "ai-ai-projects-073",
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-017",
+   "kit-mayank-028",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TIMES": {
+    "prim": 6
+   },
+   "SUBSTACK": "stack"
+  },
+  "fields": []
+ },
+ "control_wait": {
+  "label": "wait %1 seconds",
+  "uses": 119,
+  "projects": [
+   "ai-ai-projects-012",
+   "ai-ai-projects-017",
+   "ai-ai-projects-025",
+   "ai-ai-projects-033",
+   "ai-ai-projects-034",
+   "ai-ai-projects-035",
+   "ai-ai-projects-037",
+   "ai-ai-projects-042",
+   "ai-ai-projects-043",
+   "ai-ai-projects-045",
+   "ai-ai-projects-050",
+   "ai-ai-projects-053",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059",
+   "ai-ai-projects-061",
+   "ai-ai-projects-062",
+   "ai-ai-projects-063",
+   "ai-ai-projects-070",
+   "ai-ai-projects-072",
+   "ai-ai-projects-073",
+   "ai-demo-001",
+   "ai-demo-002",
+   "ai-demo-003",
+   "ai-demo-009",
+   "ai-ml-009",
+   "ai-master-code-by-mayank-008",
+   "arduino-uno-001",
+   "arduino-uno-002",
+   "arduino-uno-003",
+   "arduino-uno-005",
+   "arduino-uno-006",
+   "arduino-uno-009",
+   "arduino-uno-011",
+   "kit-mayank-001",
+   "kit-mayank-002",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-006",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-010",
+   "kit-mayank-015",
+   "kit-mayank-017",
+   "kit-mayank-019",
+   "kit-mayank-020",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "DURATION": {
+    "prim": 5
+   }
+  },
+  "fields": []
+ },
+ "motion_gotoxy": {
+  "label": "go to x: %1 y: %2",
+  "uses": 119,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-003",
+   "ai-ai-projects-004",
+   "ai-ai-projects-005",
+   "ai-ai-projects-006",
+   "ai-ai-projects-009",
+   "ai-ai-projects-010",
+   "ai-ai-projects-011",
+   "ai-ai-projects-012",
+   "ai-ai-projects-013",
+   "ai-ai-projects-014",
+   "ai-ai-projects-016",
+   "ai-ai-projects-017",
+   "ai-ai-projects-018",
+   "ai-ai-projects-019",
+   "ai-ai-projects-021",
+   "ai-ai-projects-022",
+   "ai-ai-projects-023",
+   "ai-ai-projects-026",
+   "ai-ai-projects-031",
+   "ai-ai-projects-034",
+   "ai-ai-projects-035",
+   "ai-ai-projects-036",
+   "ai-ai-projects-039",
+   "ai-ai-projects-042",
+   "ai-ai-projects-043",
+   "ai-ai-projects-045",
+   "ai-ai-projects-050",
+   "ai-ai-projects-053",
+   "ai-ai-projects-056",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059",
+   "ai-ai-projects-061",
+   "ai-ai-projects-067",
+   "ai-ai-projects-069",
+   "ai-ai-projects-070",
+   "ai-ai-projects-072",
+   "ai-ai-projects-073",
+   "ai-demo-001",
+   "ai-demo-002",
+   "ai-demo-005",
+   "ai-master-code-by-mayank-001",
+   "ai-master-code-by-mayank-005",
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-010",
+   "kit-mayank-017",
+   "kit-mayank-024",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "X": {
+    "prim": 4
+   },
+   "Y": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "operator_divide": {
+  "label": "%1 / %2",
+  "uses": 115,
+  "projects": [
+   "ai-ai-projects-009",
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NUM1": {
+    "prim": 4
+   },
+   "NUM2": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "looks_sayforsecs": {
+  "label": "say %1 for %2 seconds",
+  "uses": 97,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-020",
+   "ai-ai-projects-021",
+   "ai-ai-projects-022",
+   "ai-ai-projects-026",
+   "ai-ai-projects-035",
+   "ai-ai-projects-036",
+   "ai-ai-projects-038",
+   "ai-ai-projects-043",
+   "ai-ai-projects-044",
+   "ai-ai-projects-049",
+   "ai-ai-projects-051",
+   "ai-ai-projects-059",
+   "ai-ai-projects-060",
+   "ai-ai-projects-062",
+   "ai-ai-projects-063",
+   "ai-ai-projects-064",
+   "ai-ai-projects-066",
+   "ai-ai-projects-067",
+   "ai-ai-projects-068",
+   "ai-ai-projects-071",
+   "ai-master-code-by-mayank-001",
+   "ai-master-code-by-mayank-002",
+   "ai-master-code-by-mayank-003",
+   "ai-master-code-by-mayank-004",
+   "ai-master-code-by-mayank-005",
+   "ai-master-code-by-mayank-006",
+   "ai-master-code-by-mayank-007",
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-029",
+   "kit-mayank-031",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "MESSAGE": {
+    "prim": 10
+   },
+   "SECS": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "data_replaceitemoflist": {
+  "label": "replace item %1 of %2 with %3",
+  "uses": 95,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "INDEX": {
+    "prim": 7
+   },
+   "ITEM": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "LIST"
+  ]
+ },
+ "operator_letter_of": {
+  "label": null,
+  "uses": 92,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "LETTER": {
+    "prim": 6
+   },
+   "STRING": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "procedures_call": {
+  "label": null,
+  "uses": 86,
+  "projects": [
+   "ai-ai-projects-061",
+   "arduino-uno-003",
+   "arduino-uno-006",
+   "kit-mayank-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TMeIonRl/m5ohe4aj1#-": {
+    "prim": 10
+   },
+   "lc-j0cP8EMxjNYe2|khz": {
+    "prim": 10
+   },
+   "VNh%}JYzSsRTl?0-s;}C": {
+    "prim": 10
+   },
+   "sEx_e!K~RLTAy42zP@DX": {
+    "prim": 10
+   },
+   "Qc!|]:FQGlDo)]SrWHVN": {
+    "prim": 10
+   },
+   "9u53XR4O@|MA9nEFs04r": {
+    "prim": 10
+   },
+   "DY/sr~p!b!Y}R^dzA4P9": {
+    "prim": 10
+   },
+   "E,zQ#I-7FN~o@FI`6h/B": {
+    "prim": 10
+   },
+   "2jiVQ%IAnzFZJR#Y[h`m": {
+    "prim": 10
+   },
+   "f=prT@KU!q8KX}qk~CMB": {
+    "prim": 10
+   },
+   "5I5|*/Ajp~4rwbzYgrhe": {
+    "prim": 10
+   },
+   "e8HuaMnj-|H{3a,wx)Db": {
+    "prim": 10
+   },
+   "%PLuGu|C;Ymxx]9;f2`$": "bool",
+   "?jK}}mIC8F}|@cg:qJag": {
+    "prim": 10
+   },
+   "BNux~}7heO3a@Z*m+jnU": {
+    "prim": 10
+   },
+   "$=#SsOL`pG=EmGni4G1a": {
+    "prim": 10
+   },
+   "|oOYpkPD}pod(s3}Aw|K": {
+    "prim": 10
+   },
+   ",v=r;{:9y$5fw5wRL~U5": {
+    "prim": 10
+   },
+   "{/ar%TO?PJQO|v^bPXhI": {
+    "prim": 10
+   },
+   ".MApC~6L!|DsD/_S66S)": {
+    "prim": 10
+   },
+   "l1FOLm4JCREG#mO-vn92": {
+    "prim": 10
+   },
+   "Rj(r}zoD=sBQUNZ$/^:4": {
+    "prim": 10
+   },
+   "rDxcQYsnF3KO~NK{~Ksc": {
+    "prim": 10
+   },
+   "wN{wF9H(^:zUl4[u2n56": {
+    "prim": 10
+   },
+   "AD^RiywnOp`]$F`I4z=O": {
+    "prim": 10
+   },
+   "Mydo*s,-a_+L7t88tN80": {
+    "prim": 10
+   },
+   "?]Vv:gG!o|ODOz.r;,97": {
+    "prim": 10
+   },
+   "De)YKJ_gdwe7sKt6)}`.": {
+    "prim": 10
+   },
+   "tWli[ft*I;IIZ/1Nmmz/": {
+    "prim": 10
+   },
+   "5=*nOK2QD%3%PmqCv|-`": {
+    "prim": 10
+   },
+   "ltDtEi+]D~,|7K`^%,DP": {
+    "prim": 10
+   },
+   "cJqhnMbFH|!=E^`w%;fY": {
+    "prim": 10
+   },
+   "^+W0W%1A%GB{c%+/*GjG": {
+    "prim": 10
+   },
+   "cWPd|ra=,,XcRoiLy}wF": {
+    "prim": 10
+   },
+   "jm}bd:`^W/92ONddk+_X": {
+    "prim": 10
+   },
+   "P5K[Q2){s4t[E~-qHGac": {
+    "prim": 10
+   },
+   "v4c|2ya%juHlQg+hC8}l": {
+    "prim": 10
+   },
+   "XK+WjiH[d5%*j~z(R]Z.": {
+    "prim": 10
+   },
+   "G!0`8]^gq;kWBrD~mh9V": {
+    "prim": 10
+   },
+   "/e*VETRmei1lmESgpacp": {
+    "prim": 10
+   },
+   "IkGhck}E^Yj~Dv+q]rzX": {
+    "prim": 10
+   },
+   "+j{@8SUZHoc#INsUf9`G": {
+    "prim": 10
+   },
+   "dZd+*qZ5gY^yvR4qE=R+": {
+    "prim": 10
+   },
+   ")c/:%8bm-/)0t=2V-d=4": {
+    "prim": 10
+   },
+   "@1VCkn_Gsk:]ZmpY40F)": {
+    "prim": 10
+   },
+   "Z4CrKY3BV_y*t23^N|K}": {
+    "prim": 10
+   },
+   "ENHGC[uTjxr.t+Of]iAV": {
+    "prim": 10
+   },
+   "7SFR`,P*KU}1gr7=xghH": {
+    "prim": 10
+   },
+   "pK8RL4$6aehsVh+}2cNU": {
+    "prim": 10
+   },
+   "gJo)LT${z-@rq:+Q038r": {
+    "prim": 10
+   },
+   "sXk%r%T:Qh2UkHBFnfk-": {
+    "prim": 10
+   },
+   "U5__Pl9O{H|wkb=IXU[M": {
+    "prim": 10
+   },
+   "AIFLmuE010mpau,`^]Jw": {
+    "prim": 10
+   },
+   "5*=D,:Xl,2,ED~aKg:su": {
+    "prim": 10
+   },
+   "mH@U1LN{?e%%cjeyk}kB": {
+    "prim": 10
+   },
+   ".IcfsPaXtyq?U!6yX[;c": {
+    "prim": 10
+   },
+   "(C.7l0%*Zm[x|.VbZ54=": {
+    "prim": 10
+   },
+   "Uuf]Bm0Kf;W6??oQg{w.": {
+    "prim": 10
+   },
+   "Xka+Pl`h!QctB::mHYz6": {
+    "prim": 10
+   },
+   "j#IuBMW5zJ2fZ]NS9QUj": {
+    "prim": 10
+   },
+   "mYv;J.m3EI$)pt[LWLhW": {
+    "prim": 10
+   },
+   "$rEVyi|Ca!UsZAxcd/9E": {
+    "prim": 10
+   },
+   "tOy7]Y1g8mlRAqk/EHUY": {
+    "prim": 10
+   },
+   "fKEQKyv|}yx7yXm}`cNr": {
+    "prim": 10
+   },
+   "e%b0_Tdp_iy84Fw/{.ln": {
+    "prim": 10
+   },
+   "]b%I#R1+LK_Ty=HW(+Sj": {
+    "prim": 10
+   },
+   "Hv?hf:[E8.2=:.V,jmIm": {
+    "prim": 10
+   },
+   "HN2,N@1w8@3QE+|q2q!t": {
+    "prim": 10
+   },
+   "Y*Uu5jqoAy{4,m(%EO`4": {
+    "prim": 10
+   },
+   "{4k*aqX.DRPr%CNCZhcC": {
+    "prim": 10
+   },
+   "le|hcK)j#aU3r%{yrx2y": {
+    "prim": 10
+   },
+   "j3O_IQmx!6@r_u^NADLo": {
+    "prim": 10
+   },
+   "Ln81zI|(g3zTs`XYnZKi": {
+    "prim": 10
+   },
+   ":TB/Po@N`~/0HFQ.7,I#": {
+    "prim": 10
+   },
+   "JmX~E^V9^E2r/MsinBd,": {
+    "prim": 10
+   },
+   "`(PGqui*%kk]mj7wGpl*": {
+    "prim": 10
+   },
+   "aZ[g+GiW%fL9hLY!qYNJ": {
+    "prim": 10
+   },
+   "Zy-7sxxJD]9HHX_AnCDL": {
+    "prim": 10
+   },
+   "grsS0.KZ@IM!2HUWz}vh": {
+    "prim": 10
+   },
+   "uymb*CiJA#F[Ef5KmP[_": {
+    "prim": 10
+   },
+   "~DEW6thcJ,xX[=do4d;{": {
+    "prim": 10
+   },
+   "ylTT}laa3J])6=Afe:Z(": {
+    "prim": 10
+   },
+   "n^{wP^-N{99hU{FcM$dg": {
+    "prim": 10
+   },
+   "*Ni+07Rg@:e5bbc^q_7x": {
+    "prim": 10
+   },
+   "jq#ODN@h}!uD|Fq;4{Yu": {
+    "prim": 10
+   },
+   "b]V!~=+!!-#+zf_rm]]$": {
+    "prim": 10
+   },
+   "31yQMnrP(4b7(Q-#du1}": {
+    "prim": 10
+   },
+   "w%dEUk8Os)VDyZ^:lXF!": {
+    "prim": 10
+   },
+   "K)?P!9-b`:}V@[s/AmyH": {
+    "prim": 10
+   },
+   ".M_vn:|U7(o%Y?_`{pdR": {
+    "prim": 10
+   },
+   "Rswx?I|%V?Zl8FF}a}O]": {
+    "prim": 10
+   },
+   "pYiD6GPd;8P:bmN4s3v.": {
+    "prim": 10
+   },
+   "|:L,:tx{whz.zcdy0LSt": {
+    "prim": 10
+   },
+   "[S61}E3URKzLRw=F!_yx": {
+    "prim": 10
+   },
+   "2bK=0tYYDG*`%yxx:E:d": {
+    "prim": 10
+   },
+   "k2Xs[JtnjdgaUSJ052m3": {
+    "prim": 10
+   },
+   ",RZ_I.0}:8nVN5^#*dSv": "bool",
+   "0B,I*,8Uz2#$,+fz*l+V": {
+    "prim": 10
+   },
+   "hR3#B@_/_*r|]j*b@U+M": {
+    "prim": 10
+   },
+   "q_lP8vp[-z,fDj:C!tT%": {
+    "prim": 10
+   },
+   "~%`uAs-ML1M_$2j_dL)_": {
+    "prim": 10
+   },
+   "}@@s;Ig}-TvdX7KlPooB": {
+    "prim": 10
+   },
+   "Y@~K7.EKYmeu?R(g#X`[": {
+    "prim": 10
+   },
+   ",n(F2qnspm!@8po]Y2M:": {
+    "prim": 10
+   },
+   "qVy{}d+iUSr=3vmQ)a[9": {
+    "prim": 10
+   },
+   "s$Qlz9HpSQf?;PnCH+{(": {
+    "prim": 10
+   },
+   "MD_o-aXzRui|,tphRPW8": {
+    "prim": 10
+   },
+   "k7WUp[6w;|}4cK99*`I@": {
+    "prim": 10
+   },
+   "he(!9_C7Fc1V@9;2Uy6!": {
+    "prim": 10
+   },
+   "dIUSwW6.KhUdw8NI6qgo": {
+    "prim": 10
+   },
+   "X7Dv-atyH[rLRQpBV+ho": {
+    "prim": 10
+   },
+   "plISp9a1Nvp;M_{`:{?.": {
+    "prim": 10
+   },
+   ".9Z0(gT@VR#(Ce1b[:HU": {
+    "prim": 10
+   },
+   "~|(y.+LwCKU|qubzU@,+": {
+    "prim": 10
+   },
+   "L5[=#RuT4rY|9Z00UW@R": {
+    "prim": 10
+   },
+   "*$Un$=mAf7D1[yxUWQ3:": {
+    "prim": 10
+   },
+   "Y`s0fM}3~+X$RQOC9e~m": {
+    "prim": 10
+   },
+   "cd~yXF0aY,k|Ky9k+4(H": {
+    "prim": 10
+   },
+   "Z/tB?vK~*)1w|Q~t.~8s": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "looks_costume": {
+  "label": null,
+  "uses": 83,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-032",
+   "ai-ai-projects-034",
+   "ai-ai-projects-035",
+   "ai-ai-projects-036",
+   "ai-ai-projects-038",
+   "ai-ai-projects-047",
+   "ai-ai-projects-057",
+   "ai-ai-projects-061",
+   "ai-ai-projects-068",
+   "ai-ai-projects-071",
+   "ai-demo-007",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "COSTUME"
+  ]
+ },
+ "looks_switchcostumeto": {
+  "label": "switch costume to %1",
+  "uses": 83,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-032",
+   "ai-ai-projects-034",
+   "ai-ai-projects-035",
+   "ai-ai-projects-036",
+   "ai-ai-projects-038",
+   "ai-ai-projects-047",
+   "ai-ai-projects-057",
+   "ai-ai-projects-061",
+   "ai-ai-projects-068",
+   "ai-ai-projects-071",
+   "ai-demo-007",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "COSTUME": {
+    "menu": "looks_costume",
+    "field": "COSTUME"
+   }
+  },
+  "fields": []
+ },
+ "operator_gt": {
+  "label": "%1 > %2",
+  "uses": 82,
+  "projects": [
+   "ai-ai-projects-013",
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-035",
+   "ai-ai-projects-038",
+   "ai-ai-projects-040",
+   "ai-ai-projects-041",
+   "ai-ai-projects-043",
+   "ai-ai-projects-053",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-068",
+   "ai-ai-projects-070",
+   "ai-demo-001",
+   "ai-master-code-by-mayank-004",
+   "ai-master-code-by-mayank-005",
+   "arduino-uno-003",
+   "arduino-uno-006",
+   "kit-mayank-001",
+   "kit-mayank-009",
+   "kit-mayank-015",
+   "kit-mayank-017",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OPERAND1": {
+    "prim": 10
+   },
+   "OPERAND2": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "data_addtolist": {
+  "label": "add %1 to %2",
+  "uses": 81,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "ITEM": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "LIST"
+  ]
+ },
+ "event_whenbroadcastreceived": {
+  "label": "when I receive %1",
+  "uses": 75,
+  "projects": [
+   "ai-ai-projects-039",
+   "ai-ai-projects-043",
+   "ai-ai-projects-057",
+   "ai-ai-projects-061",
+   "ai-ai-projects-062",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-073",
+   "ai-demo-002",
+   "kit-mayank-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "BROADCAST_OPTION"
+  ]
+ },
+ "data_lengthoflist": {
+  "label": "length of %1",
+  "uses": 71,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "LIST"
+  ]
+ },
+ "looks_hide": {
+  "label": "hide",
+  "uses": 63,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-006",
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-034",
+   "ai-ai-projects-035",
+   "ai-ai-projects-038",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-062",
+   "ai-ai-projects-063",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-073",
+   "ai-demo-002",
+   "ai-demo-006",
+   "kit-mayank-006",
+   "kit-mayank-014",
+   "kit-mayank-017",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "procedures_definition": {
+  "label": "define %1",
+  "uses": 62,
+  "projects": [
+   "ai-ai-projects-061",
+   "arduino-uno-003",
+   "arduino-uno-006",
+   "kit-mayank-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "custom_block": {
+    "menu": "procedures_prototype",
+    "field": "custom_block"
+   }
+  },
+  "fields": []
+ },
+ "procedures_prototype": {
+  "label": null,
+  "uses": 62,
+  "projects": [
+   "ai-ai-projects-061",
+   "arduino-uno-003",
+   "arduino-uno-006",
+   "kit-mayank-006"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {
+   "VNh%}JYzSsRTl?0-s;}C": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "lc-j0cP8EMxjNYe2|khz": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "TMeIonRl/m5ohe4aj1#-": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "sEx_e!K~RLTAy42zP@DX": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Qc!|]:FQGlDo)]SrWHVN": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "9u53XR4O@|MA9nEFs04r": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "DY/sr~p!b!Y}R^dzA4P9": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "5I5|*/Ajp~4rwbzYgrhe": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "e8HuaMnj-|H{3a,wx)Db": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "%PLuGu|C;Ymxx]9;f2`$": {
+    "menu": "argument_reporter_boolean",
+    "field": "VALUE"
+   },
+   "E,zQ#I-7FN~o@FI`6h/B": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "2jiVQ%IAnzFZJR#Y[h`m": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "f=prT@KU!q8KX}qk~CMB": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "?jK}}mIC8F}|@cg:qJag": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "BNux~}7heO3a@Z*m+jnU": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "$=#SsOL`pG=EmGni4G1a": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "|oOYpkPD}pod(s3}Aw|K": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   ",v=r;{:9y$5fw5wRL~U5": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "{/ar%TO?PJQO|v^bPXhI": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "~DEW6thcJ,xX[=do4d;{": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "ylTT}laa3J])6=Afe:Z(": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "n^{wP^-N{99hU{FcM$dg": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "*Ni+07Rg@:e5bbc^q_7x": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "jq#ODN@h}!uD|Fq;4{Yu": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "5*=D,:Xl,2,ED~aKg:su": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "mH@U1LN{?e%%cjeyk}kB": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "q_lP8vp[-z,fDj:C!tT%": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "{4k*aqX.DRPr%CNCZhcC": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "le|hcK)j#aU3r%{yrx2y": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "j3O_IQmx!6@r_u^NADLo": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Ln81zI|(g3zTs`XYnZKi": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   ":TB/Po@N`~/0HFQ.7,I#": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "JmX~E^V9^E2r/MsinBd,": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "`(PGqui*%kk]mj7wGpl*": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "~%`uAs-ML1M_$2j_dL)_": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "}@@s;Ig}-TvdX7KlPooB": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Y@~K7.EKYmeu?R(g#X`[": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   ",n(F2qnspm!@8po]Y2M:": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "IkGhck}E^Yj~Dv+q]rzX": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "+j{@8SUZHoc#INsUf9`G": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "dZd+*qZ5gY^yvR4qE=R+": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   ")c/:%8bm-/)0t=2V-d=4": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "XK+WjiH[d5%*j~z(R]Z.": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "G!0`8]^gq;kWBrD~mh9V": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "/e*VETRmei1lmESgpacp": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "@1VCkn_Gsk:]ZmpY40F)": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Z4CrKY3BV_y*t23^N|K}": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "ENHGC[uTjxr.t+Of]iAV": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "7SFR`,P*KU}1gr7=xghH": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "pK8RL4$6aehsVh+}2cNU": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "gJo)LT${z-@rq:+Q038r": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "sXk%r%T:Qh2UkHBFnfk-": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "U5__Pl9O{H|wkb=IXU[M": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "AIFLmuE010mpau,`^]Jw": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "5=*nOK2QD%3%PmqCv|-`": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "ltDtEi+]D~,|7K`^%,DP": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "cJqhnMbFH|!=E^`w%;fY": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   ".MApC~6L!|DsD/_S66S)": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "l1FOLm4JCREG#mO-vn92": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Rj(r}zoD=sBQUNZ$/^:4": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "rDxcQYsnF3KO~NK{~Ksc": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "wN{wF9H(^:zUl4[u2n56": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "AD^RiywnOp`]$F`I4z=O": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Mydo*s,-a_+L7t88tN80": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "?]Vv:gG!o|ODOz.r;,97": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "De)YKJ_gdwe7sKt6)}`.": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "tWli[ft*I;IIZ/1Nmmz/": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "^+W0W%1A%GB{c%+/*GjG": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "cWPd|ra=,,XcRoiLy}wF": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "jm}bd:`^W/92ONddk+_X": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "P5K[Q2){s4t[E~-qHGac": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "v4c|2ya%juHlQg+hC8}l": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "vcLj/}L:_eK7h:PGg*|Z": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   ".IcfsPaXtyq?U!6yX[;c": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "qVy{}d+iUSr=3vmQ)a[9": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "s$Qlz9HpSQf?;PnCH+{(": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "MD_o-aXzRui|,tphRPW8": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "k7WUp[6w;|}4cK99*`I@": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "he(!9_C7Fc1V@9;2Uy6!": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "dIUSwW6.KhUdw8NI6qgo": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "X7Dv-atyH[rLRQpBV+ho": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "plISp9a1Nvp;M_{`:{?.": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   ".9Z0(gT@VR#(Ce1b[:HU": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "~|(y.+LwCKU|qubzU@,+": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "L5[=#RuT4rY|9Z00UW@R": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "(C.7l0%*Zm[x|.VbZ54=": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Uuf]Bm0Kf;W6??oQg{w.": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Xka+Pl`h!QctB::mHYz6": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "j#IuBMW5zJ2fZ]NS9QUj": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "mYv;J.m3EI$)pt[LWLhW": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "$rEVyi|Ca!UsZAxcd/9E": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "tOy7]Y1g8mlRAqk/EHUY": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "fKEQKyv|}yx7yXm}`cNr": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "e%b0_Tdp_iy84Fw/{.ln": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "]b%I#R1+LK_Ty=HW(+Sj": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Hv?hf:[E8.2=:.V,jmIm": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "HN2,N@1w8@3QE+|q2q!t": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Y*Uu5jqoAy{4,m(%EO`4": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "aZ[g+GiW%fL9hLY!qYNJ": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Zy-7sxxJD]9HHX_AnCDL": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "grsS0.KZ@IM!2HUWz}vh": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "uymb*CiJA#F[Ef5KmP[_": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "#n7d/!W4XmvxSgLHi+N;": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Z:R(U,${zl~k/ca3]~}$": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Q:sg%)SP(a@{Mda2HiDL": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "lqNPHB}/pis*4;_/rs6a": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "57*Q3Sug.%G-x/d5[7uF": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "j`FHv.cy_#h?GV:srp*y": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "-5}g(zhQm!;olOndN07p": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "`fcx5$*kBKaK*E~RFv-@": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "GaqD?oBvsADdWhyRl/%+": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "tTS#Iy]+9A,}yex,3v#7": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Q_[Kgz$,:6`3til^7u2p": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "e%+sAVS[^M@!+9BS!kyi": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "6g,9Lbj(vnl~$E[08nU5": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "T=|nM,Xa)alxg_Oe:Z]`": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "b]V!~=+!!-#+zf_rm]]$": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "31yQMnrP(4b7(Q-#du1}": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "w%dEUk8Os)VDyZ^:lXF!": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "K)?P!9-b`:}V@[s/AmyH": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   ".M_vn:|U7(o%Y?_`{pdR": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Rswx?I|%V?Zl8FF}a}O]": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "pYiD6GPd;8P:bmN4s3v.": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "|:L,:tx{whz.zcdy0LSt": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "[S61}E3URKzLRw=F!_yx": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "2bK=0tYYDG*`%yxx:E:d": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "k2Xs[JtnjdgaUSJ052m3": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   ",RZ_I.0}:8nVN5^#*dSv": {
+    "menu": "argument_reporter_boolean",
+    "field": "VALUE"
+   },
+   "0B,I*,8Uz2#$,+fz*l+V": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "hR3#B@_/_*r|]j*b@U+M": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "FJS@%)(PhSl.8YGhAW;8": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "@)48h8/7hHC08kQ3Q$E.": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "YJEKwq{tBvB6)m)]ANp.": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "2!0f9~ZG*uGArK1%ArV0": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "O4,|_{;cA3#mFAspPXO0": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "1+|)YGsC+M9pg1y7dt8q": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "*$Un$=mAf7D1[yxUWQ3:": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "cd~yXF0aY,k|Ky9k+4(H": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Y`s0fM}3~+X$RQOC9e~m": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   },
+   "Z/tB?vK~*)1w|Q~t.~8s": {
+    "menu": "argument_reporter_string_number",
+    "field": "VALUE"
+   }
+  },
+  "fields": []
+ },
+ "arduino_pin_setPinMode": {
+  "label": "set pin [PIN] mode [MODE]",
+  "uses": 60,
+  "projects": [
+   "ai-ai-projects-013",
+   "ai-demo-003",
+   "ai-demo-009",
+   "arduino-uno-001",
+   "arduino-uno-002",
+   "arduino-uno-003",
+   "arduino-uno-009",
+   "arduino-uno-012",
+   "kit-mayank-001",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-005",
+   "kit-mayank-006",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-010",
+   "kit-mayank-014",
+   "kit-mayank-015",
+   "kit-mayank-018",
+   "kit-mayank-019",
+   "kit-mayank-020",
+   "kit-mayank-022",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "MODE",
+   "PIN"
+  ]
+ },
+ "looks_show": {
+  "label": "show",
+  "uses": 60,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-006",
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-034",
+   "ai-ai-projects-035",
+   "ai-ai-projects-038",
+   "ai-ai-projects-053",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-062",
+   "ai-ai-projects-063",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-070",
+   "ai-ai-projects-072",
+   "ai-ai-projects-073",
+   "ai-demo-002",
+   "ai-demo-006",
+   "kit-mayank-006",
+   "kit-mayank-010",
+   "kit-mayank-014",
+   "kit-mayank-017",
+   "kit-mayank-024",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "data_deletealloflist": {
+  "label": "delete all of %1",
+  "uses": 53,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "LIST"
+  ]
+ },
+ "sensing_touchingobject": {
+  "label": "touching %1?",
+  "uses": 47,
+  "projects": [
+   "ai-ai-projects-031",
+   "ai-ai-projects-034",
+   "ai-ai-projects-039",
+   "ai-ai-projects-043",
+   "ai-ai-projects-050",
+   "ai-ai-projects-053",
+   "ai-ai-projects-056",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059",
+   "ai-ai-projects-061",
+   "ai-ai-projects-069",
+   "ai-ai-projects-070",
+   "ai-ai-projects-072",
+   "ai-demo-002",
+   "kit-mayank-010",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TOUCHINGOBJECTMENU": {
+    "menu": "sensing_touchingobjectmenu",
+    "field": "TOUCHINGOBJECTMENU"
+   }
+  },
+  "fields": []
+ },
+ "sensing_touchingobjectmenu": {
+  "label": null,
+  "uses": 47,
+  "projects": [
+   "ai-ai-projects-031",
+   "ai-ai-projects-034",
+   "ai-ai-projects-039",
+   "ai-ai-projects-043",
+   "ai-ai-projects-050",
+   "ai-ai-projects-053",
+   "ai-ai-projects-056",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059",
+   "ai-ai-projects-061",
+   "ai-ai-projects-069",
+   "ai-ai-projects-070",
+   "ai-ai-projects-072",
+   "ai-demo-002",
+   "kit-mayank-010",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "TOUCHINGOBJECTMENU"
+  ]
+ },
+ "operator_lt": {
+  "label": "%1 < %2",
+  "uses": 45,
+  "projects": [
+   "ai-ai-projects-035",
+   "ai-ai-projects-043",
+   "ai-ai-projects-061",
+   "ai-ai-projects-066",
+   "ai-demo-001",
+   "ai-demo-009",
+   "arduino-uno-003",
+   "arduino-uno-006",
+   "kit-mayank-003",
+   "kit-mayank-009",
+   "kit-mayank-015",
+   "kit-mayank-019",
+   "kit-mayank-020",
+   "kit-mayank-022"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OPERAND1": {
+    "prim": 10
+   },
+   "OPERAND2": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "control_stop": {
+  "label": "stop",
+  "uses": 39,
+  "projects": [
+   "ai-ai-projects-031",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-ai-projects-050",
+   "ai-ai-projects-053",
+   "ai-ai-projects-056",
+   "ai-ai-projects-061",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-069",
+   "ai-ai-projects-070",
+   "ai-ai-projects-073",
+   "ai-demo-002",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "STOP_OPTION"
+  ]
+ },
+ "sound_sounds_menu": {
+  "label": null,
+  "uses": 35,
+  "projects": [
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-034",
+   "ai-ai-projects-038",
+   "ai-ai-projects-039",
+   "ai-ai-projects-056",
+   "ai-ai-projects-059",
+   "ai-ai-projects-069",
+   "ai-ai-projects-071",
+   "ai-ai-projects-073",
+   "ai-ml-009",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "SOUND_MENU"
+  ]
+ },
+ "event_broadcast": {
+  "label": "broadcast %1",
+  "uses": 34,
+  "projects": [
+   "ai-ai-projects-039",
+   "ai-ai-projects-043",
+   "ai-ai-projects-057",
+   "ai-ai-projects-061",
+   "ai-ai-projects-062",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-073",
+   "ai-demo-002",
+   "kit-mayank-006",
+   "kit-mayank-010"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "BROADCAST_INPUT": {
+    "prim": 11
+   }
+  },
+  "fields": []
+ },
+ "looks_setsizeto": {
+  "label": "set size to %1 %",
+  "uses": 33,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-009",
+   "ai-ai-projects-010",
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-031",
+   "ai-ai-projects-034",
+   "ai-ai-projects-035",
+   "ai-ai-projects-038",
+   "ai-ai-projects-040",
+   "ai-ai-projects-053",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-063",
+   "ai-ai-projects-067",
+   "ai-ai-projects-070",
+   "ai-demo-005",
+   "kit-mayank-017",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "SIZE": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "operator_mathop": {
+  "label": "%1 of %2",
+  "uses": 33,
+  "projects": [
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-demo-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NUM": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "OPERATOR"
+  ]
+ },
+ "arduino_pin_esp32SetPwmOutput": {
+  "label": "set pwm pin [PIN] use channel [CH] out [OUT]",
+  "uses": 32,
+  "projects": [
+   "kit-mayank-022"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OUT": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "CH",
+   "PIN"
+  ]
+ },
+ "operator_and": {
+  "label": "%1 and %2",
+  "uses": 31,
+  "projects": [
+   "ai-ai-projects-035",
+   "ai-ai-projects-057",
+   "ai-ai-projects-061",
+   "ai-ai-projects-073",
+   "ai-master-code-by-mayank-006",
+   "kit-mayank-015",
+   "kit-mayank-022"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OPERAND1": "bool",
+   "OPERAND2": "bool"
+  },
+  "fields": []
+ },
+ "text2speech_speakAndWait": {
+  "label": "speak [WORDS]",
+  "uses": 31,
+  "projects": [
+   "ai-ai-projects-035",
+   "ai-ai-projects-036",
+   "ai-ai-projects-049",
+   "ai-ai-projects-051",
+   "ai-ai-projects-062",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ml-014",
+   "kit-mayank-029"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "WORDS": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "posenet_getPositionHand": {
+  "label": "[POSITION] position of [PART] of [FINGER]",
+  "uses": 30,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-038",
+   "ai-ai-projects-039",
+   "ai-ai-projects-053",
+   "ai-ai-projects-072",
+   "ai-demo-001",
+   "ai-demo-002",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PART": {
+    "menu": "posenet_menu_partsHand",
+    "field": "partsHand"
+   },
+   "FINGER": {
+    "menu": "posenet_menu_finger",
+    "field": "finger"
+   }
+  },
+  "fields": [
+   "POSITION"
+  ]
+ },
+ "posenet_menu_finger": {
+  "label": null,
+  "uses": 30,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-038",
+   "ai-ai-projects-039",
+   "ai-ai-projects-053",
+   "ai-ai-projects-072",
+   "ai-demo-001",
+   "ai-demo-002",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "finger"
+  ]
+ },
+ "posenet_menu_partsHand": {
+  "label": null,
+  "uses": 30,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-038",
+   "ai-ai-projects-039",
+   "ai-ai-projects-053",
+   "ai-ai-projects-072",
+   "ai-demo-001",
+   "ai-demo-002",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "partsHand"
+  ]
+ },
+ "faceDetection_menu_faceNumber": {
+  "label": null,
+  "uses": 29,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-019",
+   "ai-ai-projects-071",
+   "ai-demo-007",
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "faceNumber"
+  ]
+ },
+ "motion_changeyby": {
+  "label": "change y by %1",
+  "uses": 29,
+  "projects": [
+   "ai-ai-projects-014",
+   "ai-ai-projects-026",
+   "ai-ai-projects-033",
+   "ai-ai-projects-034",
+   "ai-ai-projects-037",
+   "ai-ai-projects-043",
+   "ai-ai-projects-044",
+   "ai-ai-projects-050",
+   "ai-ai-projects-053",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-069",
+   "ai-ai-projects-070",
+   "kit-mayank-024",
+   "kit-mayank-028"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "DY": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "operator_round": {
+  "label": "round %1",
+  "uses": 29,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NUM": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "Scratch3Speech2TextBlocks_whenIHearHat": {
+  "label": "when I hear [PHRASE]",
+  "uses": 26,
+  "projects": [
+   "ai-ai-projects-026",
+   "ai-ai-projects-047",
+   "ai-ai-projects-048",
+   "ai-ai-projects-050",
+   "ai-ai-projects-051",
+   "kit-mayank-027",
+   "kit-mayank-028",
+   "kit-mayank-029"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PHRASE": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "arduino_serial_multiSerialPrint": {
+  "label": "serial [NO] print [VALUE] [EOL]",
+  "uses": 25,
+  "projects": [
+   "kit-mayank-001",
+   "kit-mayank-002",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-005",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-015",
+   "kit-mayank-022"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VALUE": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "EOL",
+   "NO"
+  ]
+ },
+ "operator_random": {
+  "label": "pick random %1 to %2",
+  "uses": 25,
+  "projects": [
+   "ai-ai-projects-014",
+   "ai-ai-projects-031",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-ai-projects-053",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-070",
+   "ai-ai-projects-072",
+   "kit-mayank-024",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FROM": {
+    "prim": 4
+   },
+   "TO": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "control_repeat_until": {
+  "label": null,
+  "uses": 24,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-035",
+   "ai-ai-projects-043",
+   "ai-ai-projects-053",
+   "ai-ai-projects-061",
+   "ai-ai-projects-063",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-070",
+   "kit-mayank-017",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "CONDITION": "bool",
+   "SUBSTACK": "stack"
+  },
+  "fields": []
+ },
+ "posenet_toggleStageVideoFeed": {
+  "label": "turn [VIDEO_STATE] video on stage with [TRANSPARENCY] % transparency",
+  "uses": 24,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-003",
+   "ai-ai-projects-009",
+   "ai-ai-projects-010",
+   "ai-ai-projects-038",
+   "ai-ai-projects-039",
+   "ai-ai-projects-053",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059",
+   "ai-ai-projects-072",
+   "ai-ai-projects-073",
+   "ai-demo-001",
+   "ai-demo-002",
+   "ai-demo-006",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "VIDEO_STATE"
+  ]
+ },
+ "sound_playuntildone": {
+  "label": "play sound %1 until done",
+  "uses": 24,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-038",
+   "ai-ai-projects-039",
+   "ai-ai-projects-056",
+   "ai-ai-projects-071",
+   "ai-ai-projects-073",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "SOUND_MENU": {
+    "menu": "sound_sounds_menu",
+    "field": "SOUND_MENU"
+   }
+  },
+  "fields": []
+ },
+ "operator_not": {
+  "label": "not %1",
+  "uses": 23,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "ai-master-code-by-mayank-007",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OPERAND": "bool"
+  },
+  "fields": []
+ },
+ "looks_costumenumbername": {
+  "label": "costume %1",
+  "uses": 22,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "NUMBER_NAME"
+  ]
+ },
+ "operator_length": {
+  "label": "length of %1",
+  "uses": 22,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "STRING": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "arduino_serial_serialPrint": {
+  "label": "serial print [VALUE] [EOL]",
+  "uses": 21,
+  "projects": [
+   "ai-demo-009",
+   "arduino-uno-003",
+   "arduino-uno-006",
+   "arduino-uno-011",
+   "arduino-uno-012",
+   "kit-mayank-020"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VALUE": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "EOL"
+  ]
+ },
+ "Scratch3Speech2TextBlocks_listenAndWait": {
+  "label": "listen and wait",
+  "uses": 20,
+  "projects": [
+   "ai-ai-projects-026",
+   "ai-ai-projects-047",
+   "ai-ai-projects-048",
+   "ai-ai-projects-049",
+   "ai-ai-projects-050",
+   "ai-ai-projects-051",
+   "kit-mayank-027",
+   "kit-mayank-028",
+   "kit-mayank-029"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "looks_nextcostume": {
+  "label": "next costume",
+  "uses": 20,
+  "projects": [
+   "ai-ai-projects-012",
+   "ai-ai-projects-020",
+   "ai-ai-projects-025",
+   "ai-ai-projects-037",
+   "ai-ai-projects-047",
+   "ai-ai-projects-048",
+   "ai-ai-projects-053",
+   "ai-ai-projects-058",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-070",
+   "ai-ai-projects-073",
+   "kit-mayank-019",
+   "kit-mayank-024",
+   "kit-mayank-027",
+   "kit-mayank-031"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "motion_changexby": {
+  "label": "change x by %1",
+  "uses": 20,
+  "projects": [
+   "ai-ai-projects-026",
+   "ai-ai-projects-033",
+   "ai-ai-projects-034",
+   "ai-ai-projects-044",
+   "ai-ai-projects-056",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-ai-projects-070",
+   "kit-mayank-028"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "DX": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "control_delete_this_clone": {
+  "label": null,
+  "uses": 19,
+  "projects": [
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-ai-projects-045",
+   "ai-ai-projects-053",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-070",
+   "ai-demo-002",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "CLONE_OPTION": {
+    "menu": "control_delete_clone_of_menu",
+    "field": "CLONE_OPTION"
+   }
+  },
+  "fields": []
+ },
+ "looks_backdrops": {
+  "label": null,
+  "uses": 19,
+  "projects": [
+   "ai-ai-projects-034",
+   "ai-ai-projects-056",
+   "ai-ai-projects-062",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-073",
+   "kit-mayank-014",
+   "kit-mayank-019"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "BACKDROP"
+  ]
+ },
+ "looks_seteffectto": {
+  "label": "set %1 effect to %2",
+  "uses": 19,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VALUE": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "EFFECT"
+  ]
+ },
+ "looks_switchbackdropto": {
+  "label": "switch backdrop to %1",
+  "uses": 19,
+  "projects": [
+   "ai-ai-projects-034",
+   "ai-ai-projects-056",
+   "ai-ai-projects-062",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-073",
+   "kit-mayank-014",
+   "kit-mayank-019"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "BACKDROP": {
+    "menu": "looks_backdrops",
+    "field": "BACKDROP"
+   }
+  },
+  "fields": []
+ },
+ "sdisplay_sendString": {
+  "label": null,
+  "uses": 19,
+  "projects": [
+   "ai-demo-009",
+   "kit-mayank-020"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "DATA": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "control_start_as_clone": {
+  "label": null,
+  "uses": 18,
+  "projects": [
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-ai-projects-045",
+   "ai-ai-projects-053",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-070",
+   "ai-ai-projects-072",
+   "ai-demo-002",
+   "kit-mayank-017",
+   "kit-mayank-024",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "event_whenarduinobegin": {
+  "label": "when Arduino begin",
+  "uses": 18,
+  "projects": [
+   "ai-demo-009",
+   "arduino-uno-002",
+   "arduino-uno-003",
+   "arduino-uno-005",
+   "arduino-uno-006",
+   "arduino-uno-011",
+   "arduino-uno-012",
+   "kit-mayank-001",
+   "kit-mayank-002",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-005",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-015",
+   "kit-mayank-018",
+   "kit-mayank-020",
+   "kit-mayank-022"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "pen_penUp": {
+  "label": null,
+  "uses": 18,
+  "projects": [
+   "ai-ai-projects-061",
+   "ai-demo-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "control_create_clone_of": {
+  "label": null,
+  "uses": 17,
+  "projects": [
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-ai-projects-045",
+   "ai-ai-projects-053",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-070",
+   "ai-demo-002",
+   "kit-mayank-017",
+   "kit-mayank-024",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "CLONE_OPTION": {
+    "menu": "control_create_clone_of_menu",
+    "field": "CLONE_OPTION"
+   }
+  },
+  "fields": []
+ },
+ "control_create_clone_of_menu": {
+  "label": null,
+  "uses": 17,
+  "projects": [
+   "ai-ai-projects-014",
+   "ai-ai-projects-017",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-ai-projects-045",
+   "ai-ai-projects-053",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-070",
+   "ai-demo-002",
+   "kit-mayank-017",
+   "kit-mayank-024",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "CLONE_OPTION"
+  ]
+ },
+ "operator_mod": {
+  "label": "%1 mod %2",
+  "uses": 17,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NUM1": {
+    "prim": 4
+   },
+   "NUM2": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "translate_getTranslate": {
+  "label": "translate [WORDS] to [LANGUAGE]",
+  "uses": 17,
+  "projects": [
+   "ai-ai-projects-051",
+   "ai-master-code-by-mayank-003",
+   "kit-mayank-029"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "WORDS": {
+    "prim": 10
+   },
+   "LANGUAGE": {
+    "menu": "translate_menu_languages",
+    "field": "languages"
+   }
+  },
+  "fields": []
+ },
+ "translate_menu_languages": {
+  "label": null,
+  "uses": 17,
+  "projects": [
+   "ai-ai-projects-051",
+   "ai-master-code-by-mayank-003",
+   "kit-mayank-029"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "languages"
+  ]
+ },
+ "operator_or": {
+  "label": "%1 or %2",
+  "uses": 16,
+  "projects": [
+   "ai-ai-projects-035",
+   "ai-ai-projects-043",
+   "ai-ai-projects-053",
+   "ai-ai-projects-061",
+   "ai-master-code-by-mayank-007",
+   "kit-mayank-014",
+   "kit-mayank-015",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OPERAND1": "bool",
+   "OPERAND2": "bool"
+  },
+  "fields": []
+ },
+ "posenet_getPositionNumberHand": {
+  "label": "[POSITION] position of [PART]",
+  "uses": 16,
+  "projects": [
+   "ai-ai-projects-010",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PART": {
+    "menu": "posenet_menu_fingerNumber",
+    "field": "fingerNumber"
+   }
+  },
+  "fields": [
+   "POSITION"
+  ]
+ },
+ "posenet_menu_fingerNumber": {
+  "label": null,
+  "uses": 16,
+  "projects": [
+   "ai-ai-projects-010",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "fingerNumber"
+  ]
+ },
+ "sdisplay_setCursor": {
+  "label": null,
+  "uses": 16,
+  "projects": [
+   "ai-demo-009",
+   "kit-mayank-020"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "X": {
+    "prim": 4
+   },
+   "Y": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "data_listcontainsitem": {
+  "label": "%1 contains %2?",
+  "uses": 15,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "ITEM": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "LIST"
+  ]
+ },
+ "posenet_analyseImageHand": {
+  "label": "analyse image for hand from camera",
+  "uses": 15,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-010",
+   "ai-ai-projects-038",
+   "ai-ai-projects-039",
+   "ai-ai-projects-053",
+   "ai-ai-projects-057",
+   "ai-ai-projects-058",
+   "ai-ai-projects-072",
+   "ai-demo-001",
+   "ai-demo-002",
+   "ai-demo-006",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sdisplay_setTextColor": {
+  "label": null,
+  "uses": 15,
+  "projects": [
+   "ai-demo-009",
+   "kit-mayank-020"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "COLOR"
+  ]
+ },
+ "sdisplay_setTextSize": {
+  "label": null,
+  "uses": 15,
+  "projects": [
+   "ai-demo-009",
+   "kit-mayank-020"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "SIZE": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "posenet_isDetectedHand": {
+  "label": "is hand detected",
+  "uses": 14,
+  "projects": [
+   "ai-ai-projects-003",
+   "ai-ai-projects-038",
+   "ai-ai-projects-039",
+   "ai-ai-projects-059",
+   "ai-ai-projects-072",
+   "ai-demo-001",
+   "ai-demo-002",
+   "ai-demo-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "qrcode_qrData": {
+  "label": null,
+  "uses": 14,
+  "projects": [
+   "ai-ai-projects-032",
+   "ai-ai-projects-033",
+   "ai-ai-projects-044",
+   "ai-master-code-by-mayank-002",
+   "kit-mayank-031"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "faceDetection_isExpression": {
+  "label": null,
+  "uses": 13,
+  "projects": [
+   "ai-ai-projects-071",
+   "ai-demo-007",
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FACE": {
+    "menu": "faceDetection_menu_faceNumber",
+    "field": "faceNumber"
+   },
+   "EXPRESSION": {
+    "menu": "faceDetection_menu_expression",
+    "field": "expression"
+   }
+  },
+  "fields": []
+ },
+ "faceDetection_menu_expression": {
+  "label": null,
+  "uses": 13,
+  "projects": [
+   "ai-ai-projects-071",
+   "ai-demo-007",
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "expression"
+  ]
+ },
+ "motion_glidesecstoxy": {
+  "label": "glide %1 secs to x: %2 y: %3",
+  "uses": 13,
+  "projects": [
+   "ai-ai-projects-020",
+   "ai-ai-projects-035",
+   "ai-ai-projects-042",
+   "ai-ai-projects-050",
+   "ai-ai-projects-069",
+   "ai-demo-006",
+   "kit-mayank-031"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "SECS": {
+    "prim": 4
+   },
+   "X": {
+    "prim": 4
+   },
+   "Y": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "motion_setx": {
+  "label": "set x to %1",
+  "uses": 13,
+  "projects": [
+   "ai-ai-projects-034",
+   "ai-ai-projects-038",
+   "ai-ai-projects-040",
+   "ai-ai-projects-043",
+   "ai-ai-projects-053",
+   "ai-ai-projects-061",
+   "ai-ai-projects-063",
+   "ai-ai-projects-067",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "X": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "pen_setPenSizeTo": {
+  "label": null,
+  "uses": 13,
+  "projects": [
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-demo-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "SIZE": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "data_hidevariable": {
+  "label": "hide variable %1",
+  "uses": 12,
+  "projects": [
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-073"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "VARIABLE"
+  ]
+ },
+ "text2speech_menu_voices": {
+  "label": null,
+  "uses": 12,
+  "projects": [
+   "ai-ai-projects-035",
+   "ai-ai-projects-036",
+   "ai-ai-projects-049",
+   "ai-ai-projects-051",
+   "ai-ai-projects-062",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ml-014",
+   "kit-mayank-029"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "voices"
+  ]
+ },
+ "text2speech_setVoice": {
+  "label": "set voice to [VOICE]",
+  "uses": 12,
+  "projects": [
+   "ai-ai-projects-035",
+   "ai-ai-projects-036",
+   "ai-ai-projects-049",
+   "ai-ai-projects-051",
+   "ai-ai-projects-062",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ml-014",
+   "kit-mayank-029"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VOICE": {
+    "menu": "text2speech_menu_voices",
+    "field": "voices"
+   }
+  },
+  "fields": []
+ },
+ "ml2scratch_whenReceived": {
+  "label": null,
+  "uses": 11,
+  "projects": [
+   "ai-ai-projects-037",
+   "ai-ai-projects-069",
+   "ai-ml-009",
+   "ai-ml-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "LABEL"
+  ]
+ },
+ "sensing_touchingcolor": {
+  "label": "touching color %1?",
+  "uses": 11,
+  "projects": [
+   "ai-ai-projects-044",
+   "ai-ai-projects-058",
+   "ai-ai-projects-059",
+   "ai-ai-projects-061",
+   "ai-ai-projects-073"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "COLOR": {
+    "prim": 9
+   }
+  },
+  "fields": []
+ },
+ "sound_play": {
+  "label": "start sound %1",
+  "uses": 11,
+  "projects": [
+   "ai-ai-projects-014",
+   "ai-ai-projects-034",
+   "ai-ai-projects-059",
+   "ai-ai-projects-069",
+   "ai-ml-009"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "SOUND_MENU": {
+    "menu": "sound_sounds_menu",
+    "field": "SOUND_MENU"
+   }
+  },
+  "fields": []
+ },
+ "event_whenkeypressed": {
+  "label": "when %1 key pressed",
+  "uses": 10,
+  "projects": [
+   "ai-ai-projects-048",
+   "ai-ai-projects-056",
+   "ai-ai-projects-059",
+   "ai-ai-projects-060",
+   "arduino-uno-009",
+   "kit-mayank-019"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "KEY_OPTION"
+  ]
+ },
+ "l298n_run": {
+  "label": null,
+  "uses": 10,
+  "projects": [
+   "arduino-uno-005",
+   "arduino-uno-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "CH": {
+    "prim": 6
+   },
+   "SPEED": {
+    "menu": "math_int9_number",
+    "field": "NUM"
+   }
+  },
+  "fields": [
+   "DIR"
+  ]
+ },
+ "looks_changesizeby": {
+  "label": "change size by %1",
+  "uses": 10,
+  "projects": [
+   "ai-ai-projects-058",
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "CHANGE": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "math_int9_number": {
+  "label": null,
+  "uses": 10,
+  "projects": [
+   "arduino-uno-005",
+   "arduino-uno-006"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "NUM"
+  ]
+ },
+ "motion_pointindirection": {
+  "label": "point in direction %1",
+  "uses": 10,
+  "projects": [
+   "ai-ai-projects-031",
+   "ai-ai-projects-059",
+   "ai-ai-projects-061",
+   "ai-ai-projects-063",
+   "ai-demo-002",
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "DIRECTION": {
+    "prim": 8
+   }
+  },
+  "fields": []
+ },
+ "motion_sety": {
+  "label": "set y to %1",
+  "uses": 10,
+  "projects": [
+   "ai-ai-projects-038",
+   "ai-ai-projects-040",
+   "ai-ai-projects-061",
+   "ai-ai-projects-063",
+   "ai-ai-projects-067",
+   "kit-mayank-028"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "Y": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "objectDetection_analyseImage": {
+  "label": "analyse image for human pose from [FEED]",
+  "uses": 10,
+  "projects": [
+   "ai-ai-projects-021",
+   "ai-ai-projects-022",
+   "ai-ai-projects-040",
+   "ai-ai-projects-042",
+   "ai-ai-projects-045",
+   "ai-master-code-by-mayank-004"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "FEED"
+  ]
+ },
+ "pen_penDown": {
+  "label": null,
+  "uses": 10,
+  "projects": [
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-demo-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "aiServices_imageResultFirst": {
+  "label": null,
+  "uses": 9,
+  "projects": [
+   "ai-ai-projects-060",
+   "ai-ai-projects-062",
+   "ai-ai-projects-066",
+   "ai-ai-projects-067",
+   "ai-ai-projects-068"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "INDEX": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "OPTION"
+  ]
+ },
+ "arduino_pin_readAnalogPin": {
+  "label": "read analog pin [PIN]",
+  "uses": 9,
+  "projects": [
+   "ai-demo-009",
+   "kit-mayank-001",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-019",
+   "kit-mayank-020",
+   "kit-mayank-022"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "PIN"
+  ]
+ },
+ "arduino_serial_multiSerialBegin": {
+  "label": "serial [NO] begin baudrate [VALUE]",
+  "uses": 9,
+  "projects": [
+   "kit-mayank-001",
+   "kit-mayank-002",
+   "kit-mayank-003",
+   "kit-mayank-004",
+   "kit-mayank-005",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-015",
+   "kit-mayank-022"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "NO",
+   "VALUE"
+  ]
+ },
+ "data_insertatlist": {
+  "label": "insert %1 at %2 of %3",
+  "uses": 9,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "ITEM": {
+    "prim": 10
+   },
+   "INDEX": {
+    "prim": 7
+   }
+  },
+  "fields": [
+   "LIST"
+  ]
+ },
+ "looks_changeeffectby": {
+  "label": "change %1 effect by %2",
+  "uses": 9,
+  "projects": [
+   "ai-ai-projects-047",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "kit-mayank-027"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "CHANGE": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "EFFECT"
+  ]
+ },
+ "looks_say": {
+  "label": "say %1",
+  "uses": 9,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-009",
+   "ai-ai-projects-037",
+   "ai-ai-projects-040",
+   "ai-ai-projects-059",
+   "ai-ai-projects-067",
+   "ai-ml-005",
+   "arduino-uno-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "MESSAGE": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "motion_movesteps": {
+  "label": "move %1 steps",
+  "uses": 9,
+  "projects": [
+   "ai-ai-projects-031",
+   "ai-ai-projects-035",
+   "ai-ai-projects-059",
+   "kit-mayank-019"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "STEPS": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "pen_clear": {
+  "label": null,
+  "uses": 9,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-demo-001",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sensing_keyoptions": {
+  "label": null,
+  "uses": 9,
+  "projects": [
+   "ai-ai-projects-006",
+   "ai-ai-projects-053",
+   "ai-ai-projects-061",
+   "kit-mayank-014",
+   "kit-mayank-024",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "KEY_OPTION"
+  ]
+ },
+ "sensing_keypressed": {
+  "label": "key %1 pressed?",
+  "uses": 9,
+  "projects": [
+   "ai-ai-projects-006",
+   "ai-ai-projects-053",
+   "ai-ai-projects-061",
+   "kit-mayank-014",
+   "kit-mayank-024",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "KEY_OPTION": {
+    "menu": "sensing_keyoptions",
+    "field": "KEY_OPTION"
+   }
+  },
+  "fields": []
+ },
+ "sensing_mousedown": {
+  "label": "mouse down?",
+  "uses": 9,
+  "projects": [
+   "ai-ai-projects-061",
+   "kit-mayank-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "aiServices_analyseImageContentFromApplication": {
+  "label": null,
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-060",
+   "ai-ai-projects-062",
+   "ai-ai-projects-063",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-066",
+   "ai-ai-projects-067",
+   "ai-ai-projects-068"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "IMAGE",
+   "OPTION"
+  ]
+ },
+ "data_showvariable": {
+  "label": "show variable %1",
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "ai-ai-projects-073"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "VARIABLE"
+  ]
+ },
+ "facemesh2scratch_menu_keypointMenu": {
+  "label": null,
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-023",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-demo-005",
+   "ai-master-code-by-mayank-005"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "keypointMenu"
+  ]
+ },
+ "facemesh2scratch_menu_personNumberMenu": {
+  "label": null,
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-023",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-demo-005",
+   "ai-master-code-by-mayank-005"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "personNumberMenu"
+  ]
+ },
+ "looks_size": {
+  "label": "size",
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "objectDetection_menu_threshold": {
+  "label": null,
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-021",
+   "ai-ai-projects-022",
+   "ai-ai-projects-045",
+   "ai-master-code-by-mayank-004"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "threshold"
+  ]
+ },
+ "objectDetection_setThreshold": {
+  "label": null,
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-021",
+   "ai-ai-projects-022",
+   "ai-ai-projects-045",
+   "ai-master-code-by-mayank-004"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "THRESHOLD": {
+    "menu": "objectDetection_menu_threshold",
+    "field": "threshold"
+   }
+  },
+  "fields": []
+ },
+ "posenet_menu_parts": {
+  "label": null,
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-009",
+   "ai-ai-projects-073"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "parts"
+  ]
+ },
+ "posenet_menu_personNumbers": {
+  "label": null,
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-009",
+   "ai-ai-projects-073"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "personNumbers"
+  ]
+ },
+ "sensing_answer": {
+  "label": "answer",
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sensing_timer": {
+  "label": "timer",
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-017",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "speech2text_whenIHearHat": {
+  "label": "when I hear [PHRASE]",
+  "uses": 8,
+  "projects": [
+   "ai-ai-projects-036",
+   "ai-ai-projects-070"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PHRASE": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "ultrasonic_readDistance": {
+  "label": "distance CM",
+  "uses": 8,
+  "projects": [
+   "arduino-uno-003",
+   "arduino-uno-006",
+   "kit-mayank-009",
+   "kit-mayank-015"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "ECHO",
+   "TRIG",
+   "UNIT"
+  ]
+ },
+ "box2d_setPhysics": {
+  "label": null,
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-016",
+   "ai-ai-projects-056",
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "mode",
+   "shape"
+  ]
+ },
+ "motion_xposition": {
+  "label": "x position",
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-035",
+   "ai-ai-projects-043",
+   "ai-ai-projects-058",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "objectDetection_getDetails": {
+  "label": null,
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-040",
+   "ai-ai-projects-045",
+   "ai-master-code-by-mayank-004"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OBJECT": {
+    "menu": "objectDetection_menu_personNumbers",
+    "field": "personNumbers"
+   }
+  },
+  "fields": [
+   "OPTION"
+  ]
+ },
+ "objectDetection_getNoDetected": {
+  "label": null,
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-021",
+   "ai-ai-projects-022",
+   "ai-master-code-by-mayank-004"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "OBJECT"
+  ]
+ },
+ "objectDetection_menu_personNumbers": {
+  "label": null,
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-040",
+   "ai-ai-projects-045",
+   "ai-master-code-by-mayank-004"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "personNumbers"
+  ]
+ },
+ "operator_contains": {
+  "label": "%1 contains %2?",
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-049",
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "STRING1": {
+    "prim": 10
+   },
+   "STRING2": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "operator_notequals": {
+  "label": "%1 ≠ %2",
+  "uses": 7,
+  "projects": [
+   "ai-master-code-by-mayank-002",
+   "ai-master-code-by-mayank-003",
+   "ai-master-code-by-mayank-006",
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OPERAND1": {
+    "prim": 10
+   },
+   "OPERAND2": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "pen_setPenColorToColor": {
+  "label": null,
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-058",
+   "ai-ai-projects-061",
+   "ai-demo-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "COLOR": {
+    "prim": 9
+   }
+  },
+  "fields": []
+ },
+ "posenet_drawBoundingBox": {
+  "label": "[OPTION] detections",
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-003",
+   "ai-ai-projects-038",
+   "ai-ai-projects-059",
+   "ai-ai-projects-072",
+   "ai-demo-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "OPTION"
+  ]
+ },
+ "qrcode_qrScanning": {
+  "label": null,
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-020",
+   "ai-ai-projects-044",
+   "ai-master-code-by-mayank-002",
+   "kit-mayank-031"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "qrcode_qrStart": {
+  "label": null,
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-020",
+   "ai-ai-projects-032",
+   "ai-ai-projects-033",
+   "ai-ai-projects-044",
+   "ai-master-code-by-mayank-002",
+   "kit-mayank-031"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "INPUT"
+  ]
+ },
+ "sensing_askandwait": {
+  "label": "ask %1 and wait",
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-059",
+   "ai-ai-projects-061",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "QUESTION": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "sensing_current": {
+  "label": "current %1",
+  "uses": 7,
+  "projects": [
+   "ai-ai-projects-049"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "CURRENTMENU"
+  ]
+ },
+ "arduino_serial_serialBegin": {
+  "label": "serial begin baudrate [VALUE]",
+  "uses": 6,
+  "projects": [
+   "ai-demo-009",
+   "arduino-uno-003",
+   "arduino-uno-006",
+   "arduino-uno-011",
+   "arduino-uno-012",
+   "kit-mayank-020"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "VALUE"
+  ]
+ },
+ "box2d_doTick": {
+  "label": null,
+  "uses": 6,
+  "projects": [
+   "ai-ai-projects-016",
+   "ai-ai-projects-056",
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "box2d_setStatic": {
+  "label": null,
+  "uses": 6,
+  "projects": [
+   "ai-ai-projects-056",
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "static"
+  ]
+ },
+ "event_broadcastandwait": {
+  "label": "broadcast %1 and wait",
+  "uses": 6,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "BROADCAST_INPUT": {
+    "prim": 11
+   }
+  },
+  "fields": []
+ },
+ "event_whenthisspriteclicked": {
+  "label": "when this sprite clicked",
+  "uses": 6,
+  "projects": [
+   "ai-ai-projects-057",
+   "ai-ai-projects-066",
+   "ai-ai-projects-068"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "faceDetection_analyseImage": {
+  "label": "analyse image for human pose from [FEED]",
+  "uses": 6,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-019",
+   "ai-ai-projects-025",
+   "ai-ai-projects-071",
+   "ai-demo-007",
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "FEED"
+  ]
+ },
+ "faceDetection_boxPosition": {
+  "label": null,
+  "uses": 6,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-019",
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FACE": {
+    "menu": "faceDetection_menu_faceNumber",
+    "field": "faceNumber"
+   }
+  },
+  "fields": [
+   "POSITION"
+  ]
+ },
+ "faceDetection_getOption": {
+  "label": null,
+  "uses": 6,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-071",
+   "ai-demo-007",
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FACE": {
+    "menu": "faceDetection_menu_faceNumber",
+    "field": "faceNumber"
+   }
+  },
+  "fields": []
+ },
+ "motion_yposition": {
+  "label": "y position",
+  "uses": 6,
+  "projects": [
+   "ai-ai-projects-014",
+   "ai-ai-projects-043",
+   "ai-ai-projects-053",
+   "ai-ai-projects-061",
+   "ai-ai-projects-070",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sensing_of": {
+  "label": "%1 of %2",
+  "uses": 6,
+  "projects": [
+   "ai-ai-projects-053",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OBJECT": {
+    "menu": "sensing_of_object_menu",
+    "field": "OBJECT"
+   }
+  },
+  "fields": [
+   "PROPERTY"
+  ]
+ },
+ "sensing_of_object_menu": {
+  "label": null,
+  "uses": 6,
+  "projects": [
+   "ai-ai-projects-053",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "kit-mayank-024"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "OBJECT"
+  ]
+ },
+ "aiServices_analyseImageContentFromCamera": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-060",
+   "ai-ai-projects-062",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-067"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TIME": {
+    "menu": "aiServices_menu_countDown",
+    "field": "countDown"
+   }
+  },
+  "fields": [
+   "OPTION"
+  ]
+ },
+ "aiServices_imageResultFirstInfo": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-067"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "INDEX": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "INFO",
+   "OPTION"
+  ]
+ },
+ "aiServices_menu_countDown": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-060",
+   "ai-ai-projects-062",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "ai-ai-projects-067"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "countDown"
+  ]
+ },
+ "arduino_pin_readDigitalPin": {
+  "label": "read digital pin [PIN]",
+  "uses": 5,
+  "projects": [
+   "arduino-uno-012",
+   "kit-mayank-005",
+   "kit-mayank-008",
+   "kit-mayank-009",
+   "kit-mayank-018"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "PIN"
+  ]
+ },
+ "control_wait_until": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-050",
+   "ai-ai-projects-061",
+   "ai-ai-projects-069"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "CONDITION": "bool"
+  },
+  "fields": []
+ },
+ "dht_readTemperature": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-demo-009",
+   "arduino-uno-011",
+   "kit-mayank-002",
+   "kit-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NO": {
+    "prim": 6
+   }
+  },
+  "fields": [
+   "UNIT"
+  ]
+ },
+ "faceDetection_menu_threshold": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-025",
+   "ai-ai-projects-071",
+   "ai-demo-007",
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "threshold"
+  ]
+ },
+ "faceDetection_setThreshold": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-025",
+   "ai-ai-projects-071",
+   "ai-demo-007",
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "THRESHOLD": {
+    "menu": "faceDetection_menu_threshold",
+    "field": "threshold"
+   }
+  },
+  "fields": []
+ },
+ "faceDetection_toggleStageVideoFeed": {
+  "label": "turn [VIDEO_STATE] video on stage with [TRANSPARENCY] % transparency",
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-001",
+   "ai-ai-projects-019",
+   "ai-ai-projects-071",
+   "ai-demo-007",
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "VIDEO_STATE"
+  ]
+ },
+ "facemesh2scratch_getX": {
+  "label": "X position of [PART] of person [PERSON]",
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-023",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-demo-005",
+   "ai-master-code-by-mayank-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PERSON_NUMBER": {
+    "menu": "facemesh2scratch_menu_personNumberMenu",
+    "field": "personNumberMenu"
+   },
+   "KEYPOINT": {
+    "menu": "facemesh2scratch_menu_keypointMenu",
+    "field": "keypointMenu"
+   }
+  },
+  "fields": []
+ },
+ "facemesh2scratch_menu_videoMenu": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-023",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-demo-005",
+   "ai-master-code-by-mayank-005"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "videoMenu"
+  ]
+ },
+ "facemesh2scratch_videoToggle": {
+  "label": "turn video [VIDEO_STATE]",
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-023",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-demo-005",
+   "ai-master-code-by-mayank-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VIDEO_STATE": {
+    "menu": "facemesh2scratch_menu_videoMenu",
+    "field": "videoMenu"
+   }
+  },
+  "fields": []
+ },
+ "looks_nextbackdrop": {
+  "label": "next backdrop",
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-060",
+   "ai-ai-projects-062",
+   "ai-ai-projects-064",
+   "ai-ai-projects-065",
+   "kit-mayank-027"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "objectDetection_toggleStageVideoFeed": {
+  "label": "turn [VIDEO_STATE] video on stage with [TRANSPARENCY] % transparency",
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-022",
+   "ai-ai-projects-040",
+   "ai-ai-projects-042",
+   "ai-ai-projects-045",
+   "ai-master-code-by-mayank-004"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "VIDEO_STATE"
+  ]
+ },
+ "posenet2scratch_getNoseX": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-005",
+   "ai-ai-projects-012",
+   "ai-ai-projects-018",
+   "ai-ai-projects-041"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_menu_parts": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-011",
+   "ai-ai-projects-031"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "parts"
+  ]
+ },
+ "posenet2scratch_menu_personNumbers": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-011",
+   "ai-ai-projects-031"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "personNumbers"
+  ]
+ },
+ "posenet_getX": {
+  "label": "X position of [PART] of person [PERSON]",
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-009",
+   "ai-ai-projects-073"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PART": {
+    "menu": "posenet_menu_parts",
+    "field": "parts"
+   },
+   "PERSON": {
+    "menu": "posenet_menu_personNumbers",
+    "field": "personNumbers"
+   }
+  },
+  "fields": []
+ },
+ "qrcode_qrReset": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-033",
+   "ai-master-code-by-mayank-002"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "qrcode_qrSetCameraTransparency": {
+  "label": null,
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-020",
+   "ai-ai-projects-033",
+   "ai-ai-projects-044",
+   "ai-master-code-by-mayank-002",
+   "kit-mayank-031"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "speech2text_listenAndWait": {
+  "label": "listen and wait",
+  "uses": 5,
+  "projects": [
+   "ai-ai-projects-036",
+   "ai-ai-projects-070"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "arduino_faceDetection_menu_faceNumber": {
+  "label": null,
+  "uses": 4,
+  "projects": [
+   "kit-mayank-006",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "faceNumber"
+  ]
+ },
+ "arduino_pin_setServoOutput": {
+  "label": "set servo pin [PIN] out [OUT]",
+  "uses": 4,
+  "projects": [
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OUT": {
+    "prim": 8
+   }
+  },
+  "fields": [
+   "PIN"
+  ]
+ },
+ "arduino_posenet_toggleStageVideoFeed": {
+  "label": "turn [VIDEO_STATE] video on stage with [TRANSPARENCY] % transparency",
+  "uses": 4,
+  "projects": [
+   "ai-demo-003",
+   "kit-mayank-010"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "VIDEO_STATE"
+  ]
+ },
+ "argument_reporter_boolean": {
+  "label": null,
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "VALUE"
+  ]
+ },
+ "box2d_setProperties": {
+  "label": null,
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-016",
+   "ai-ai-projects-056",
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "density",
+   "friction",
+   "restitution"
+  ]
+ },
+ "box2d_setStage": {
+  "label": null,
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-056",
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "stageType"
+  ]
+ },
+ "data_hidelist": {
+  "label": "hide list %1",
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "LIST"
+  ]
+ },
+ "dht_init": {
+  "label": null,
+  "uses": 4,
+  "projects": [
+   "ai-demo-009",
+   "arduino-uno-011",
+   "kit-mayank-002",
+   "kit-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NO": {
+    "prim": 6
+   }
+  },
+  "fields": [
+   "MODEL",
+   "PIN"
+  ]
+ },
+ "facemesh2scratch_setVideoTransparency": {
+  "label": "set video transparency to [TRANSPARENCY]",
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-023",
+   "ai-ai-projects-034",
+   "ai-ai-projects-043",
+   "ai-demo-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "ml2scratch_addExample1": {
+  "label": null,
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-037",
+   "ai-ai-projects-069",
+   "ai-ml-009",
+   "ai-ml-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "motion_goto": {
+  "label": "go to %1",
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-037",
+   "ai-ai-projects-057",
+   "ai-demo-002"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TO": {
+    "menu": "motion_goto_menu",
+    "field": "TO"
+   }
+  },
+  "fields": []
+ },
+ "motion_goto_menu": {
+  "label": null,
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-037",
+   "ai-ai-projects-057",
+   "ai-demo-002"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "TO"
+  ]
+ },
+ "posenet2scratch_getNoseY": {
+  "label": null,
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-005",
+   "ai-ai-projects-012",
+   "ai-ai-projects-018",
+   "ai-ai-projects-041"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet_analyseImage": {
+  "label": "analyse image for human pose from [FEED]",
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-002",
+   "ai-ai-projects-009",
+   "ai-ai-projects-059",
+   "ai-ai-projects-073"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "FEED"
+  ]
+ },
+ "sensing_mousex": {
+  "label": "mouse x",
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sensing_mousey": {
+  "label": "mouse y",
+  "uses": 4,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "aiServices_faceFeaturesResult": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-063"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "INDEX": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "OPTION"
+  ]
+ },
+ "aiServices_headLocation": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-063"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "INDEX": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "OPTION"
+  ]
+ },
+ "aiServices_imageFeatureCount": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-060",
+   "ai-ai-projects-067"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "OPTION"
+  ]
+ },
+ "box2d_applyAngForce": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "force": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "box2d_setGravity": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-016",
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "gx": {
+    "prim": 4
+   },
+   "gy": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "box2d_setPosition": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "x": {
+    "prim": 4
+   },
+   "y": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "space"
+  ]
+ },
+ "dht_readHumidity": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-demo-009",
+   "arduino-uno-011",
+   "kit-mayank-002"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NO": {
+    "prim": 6
+   }
+  },
+  "fields": []
+ },
+ "facemesh2scratch_getY": {
+  "label": "Y position of [PART] of person [PERSON]",
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-023",
+   "ai-demo-005",
+   "ai-master-code-by-mayank-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PERSON_NUMBER": {
+    "menu": "facemesh2scratch_menu_personNumberMenu",
+    "field": "personNumberMenu"
+   },
+   "KEYPOINT": {
+    "menu": "facemesh2scratch_menu_keypointMenu",
+    "field": "keypointMenu"
+   }
+  },
+  "fields": []
+ },
+ "facemesh2scratch_menu_ratioMenu": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-059",
+   "ai-demo-005",
+   "ai-master-code-by-mayank-005"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "ratioMenu"
+  ]
+ },
+ "facemesh2scratch_setRatio": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-059",
+   "ai-demo-005",
+   "ai-master-code-by-mayank-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "RATIO": {
+    "menu": "facemesh2scratch_menu_ratioMenu",
+    "field": "ratioMenu"
+   }
+  },
+  "fields": []
+ },
+ "fourDigitClockDisplay_displayNumber": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "kit-mayank-002",
+   "kit-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "DATA": {
+    "prim": 7
+   }
+  },
+  "fields": []
+ },
+ "l298n_init": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "arduino-uno-005",
+   "arduino-uno-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "CH": {
+    "prim": 6
+   }
+  },
+  "fields": [
+   "EN",
+   "IN1",
+   "IN2"
+  ]
+ },
+ "ml2scratch_setVideoTransparency": {
+  "label": "set video transparency to [TRANSPARENCY]",
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-069",
+   "ai-ml-009",
+   "ai-ml-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "ml2scratch_train": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-ml-009",
+   "ai-ml-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "LABEL"
+  ]
+ },
+ "ml2scratch_videoToggle": {
+  "label": "turn video [VIDEO_STATE]",
+  "uses": 3,
+  "projects": [
+   "ai-ml-009",
+   "ai-ml-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "VIDEO_STATE"
+  ]
+ },
+ "motion_turnright": {
+  "label": "turn %1 %2 degrees",
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-058",
+   "ai-demo-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "DEGREES": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "music_menu_DRUM": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-041",
+   "ai-ai-projects-048"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "DRUM"
+  ]
+ },
+ "music_playDrumForBeats": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-041",
+   "ai-ai-projects-048"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "DRUM": {
+    "menu": "music_menu_DRUM",
+    "field": "DRUM"
+   },
+   "BEATS": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "objectDetection_drawBoundingBox": {
+  "label": "[OPTION] detections",
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-021",
+   "ai-ai-projects-022",
+   "ai-master-code-by-mayank-004"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "OPTION"
+  ]
+ },
+ "objectDetection_isDetected": {
+  "label": "is [PART] of person [PERSON] detected?",
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-042",
+   "ai-ai-projects-045",
+   "ai-master-code-by-mayank-004"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "OBJECT"
+  ]
+ },
+ "operator_gtorequal": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-master-code-by-mayank-007",
+   "kit-mayank-004",
+   "kit-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "OPERAND1": {
+    "prim": 10
+   },
+   "OPERAND2": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "opetator_truefalse": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-demo-001",
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VALUE": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "pen_stamp": {
+  "label": null,
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-017",
+   "ai-ai-projects-061",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getX": {
+  "label": "X position of [PART] of person [PERSON]",
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-011",
+   "ai-ai-projects-031"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PART": {
+    "menu": "posenet2scratch_menu_parts",
+    "field": "parts"
+   },
+   "PERSON_NUMBER": {
+    "menu": "posenet2scratch_menu_personNumbers",
+    "field": "personNumbers"
+   }
+  },
+  "fields": []
+ },
+ "posenet2scratch_setVideoTransparency": {
+  "label": "set video transparency to [TRANSPARENCY]",
+  "uses": 3,
+  "projects": [
+   "ai-ai-projects-018",
+   "ai-ai-projects-041"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "Scratch3Speech2TextBlocks_getSpeech": {
+  "label": "speech",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-049"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "aiServices_handwrittenTextResult": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-064"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "arduino_faceDetection_analyseImage": {
+  "label": "analyse image for human pose from [FEED]",
+  "uses": 2,
+  "projects": [
+   "kit-mayank-006",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "FEED"
+  ]
+ },
+ "arduino_faceDetection_menu_threshold": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "kit-mayank-006",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "threshold"
+  ]
+ },
+ "arduino_faceDetection_setThreshold": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "kit-mayank-006",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "THRESHOLD": {
+    "menu": "arduino_faceDetection_menu_threshold",
+    "field": "threshold"
+   }
+  },
+  "fields": []
+ },
+ "arduino_faceDetection_toggleStageVideoFeed": {
+  "label": "turn [VIDEO_STATE] video on stage with [TRANSPARENCY] % transparency",
+  "uses": 2,
+  "projects": [
+   "kit-mayank-006",
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "VIDEO_STATE"
+  ]
+ },
+ "arduino_facemesh2scratch_menu_keypointMenu": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-013"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "keypointMenu"
+  ]
+ },
+ "arduino_facemesh2scratch_menu_personNumberMenu": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-013"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "personNumberMenu"
+  ]
+ },
+ "arduino_posenet_analyseImageHand": {
+  "label": "analyse image for hand from camera",
+  "uses": 2,
+  "projects": [
+   "ai-demo-003",
+   "kit-mayank-010"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "arduino_posenet_getPositionHand": {
+  "label": "[POSITION] position of [PART] of [FINGER]",
+  "uses": 2,
+  "projects": [
+   "kit-mayank-010"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PART": {
+    "menu": "arduino_posenet_menu_partsHand",
+    "field": "partsHand"
+   },
+   "FINGER": {
+    "menu": "arduino_posenet_menu_finger",
+    "field": "finger"
+   }
+  },
+  "fields": [
+   "POSITION"
+  ]
+ },
+ "arduino_posenet_menu_finger": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "kit-mayank-010"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "finger"
+  ]
+ },
+ "arduino_posenet_menu_partsHand": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "kit-mayank-010"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "partsHand"
+  ]
+ },
+ "arduino_text2speech_speakAndWait": {
+  "label": "speak [WORDS]",
+  "uses": 2,
+  "projects": [
+   "kit-mayank-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "WORDS": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "bitwise_isBinary": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "X": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "box2d_applyForce": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-056",
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "force": {
+    "prim": 4
+   },
+   "dir": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "box2d_changeScroll": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-master-code-by-mayank-008",
+   "kit-mayank-030"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "ox": {
+    "prim": 4
+   },
+   "oy": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "box2d_changeVelocity": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-056",
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "sx": {
+    "prim": 4
+   },
+   "sy": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "data_itemnumoflist": {
+  "label": "item # of %1 in %2",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "ITEM": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "LIST"
+  ]
+ },
+ "data_showlist": {
+  "label": "show list %1",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "LIST"
+  ]
+ },
+ "event_whengreaterthan": {
+  "label": "when %1 > %2",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-017",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VALUE": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "WHENGREATERTHANMENU"
+  ]
+ },
+ "faceDetection_faceDetection": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-019",
+   "ai-ai-projects-025"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "faceDetection_faceLandmarksF": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FACE": {
+    "menu": "faceDetection_menu_faceNumber",
+    "field": "faceNumber"
+   }
+  },
+  "fields": [
+   "LANDMARK",
+   "POSITION"
+  ]
+ },
+ "fourDigitClockDisplay_brightnessNumber": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "kit-mayank-002",
+   "kit-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "NUM"
+  ]
+ },
+ "fourDigitClockDisplay_init": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "kit-mayank-002",
+   "kit-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "CLK",
+   "DIO"
+  ]
+ },
+ "fourDigitClockDisplay_setBrightness": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "kit-mayank-002",
+   "kit-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "BRT": {
+    "menu": "fourDigitClockDisplay_brightnessNumber",
+    "field": "NUM"
+   }
+  },
+  "fields": []
+ },
+ "looks_cleargraphiceffects": {
+  "label": "clear graphic effects",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-047"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "looks_gotofrontback": {
+  "label": "go to %1 layer",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-061"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "FRONT_BACK"
+  ]
+ },
+ "looks_thinkforsecs": {
+  "label": "think %1 for %2 seconds",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-059"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "MESSAGE": {
+    "prim": 10
+   },
+   "SECS": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "ml2scratch_addExample2": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ml-009",
+   "ai-ml-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "ml2scratch_addExample3": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ml-009",
+   "ai-ml-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "ml2scratch_setInput": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ml-009",
+   "ai-ml-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "INPUT"
+  ]
+ },
+ "ml2scratch_toggleClassification": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ml-009",
+   "ai-ml-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "CLASSIFICATION_STATE"
+  ]
+ },
+ "motion_ifonedgebounce": {
+  "label": "if on edge, bounce",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-031",
+   "kit-mayank-019"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "motion_setrotationstyle": {
+  "label": "set rotation style %1",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-061",
+   "kit-mayank-019"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "STYLE"
+  ]
+ },
+ "music_menu_INSTRUMENT": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-048"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "INSTRUMENT"
+  ]
+ },
+ "music_setInstrument": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-048"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "INSTRUMENT": {
+    "menu": "music_menu_INSTRUMENT",
+    "field": "INSTRUMENT"
+   }
+  },
+  "fields": []
+ },
+ "objectDetection_getObjectCount": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-040",
+   "ai-master-code-by-mayank-004"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftEarX": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-004",
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftEarY": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-004",
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftEyeX": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-005",
+   "ai-ai-projects-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftEyeY": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-005",
+   "ai-ai-projects-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightEarX": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-004",
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightEarY": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-004",
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightEyeX": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-005",
+   "ai-ai-projects-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightEyeY": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-005",
+   "ai-ai-projects-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getY": {
+  "label": "Y position of [PART] of person [PERSON]",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-011"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PART": {
+    "menu": "posenet2scratch_menu_parts",
+    "field": "parts"
+   },
+   "PERSON_NUMBER": {
+    "menu": "posenet2scratch_menu_personNumbers",
+    "field": "personNumbers"
+   }
+  },
+  "fields": []
+ },
+ "posenet2scratch_videoToggle": {
+  "label": "turn video [VIDEO_STATE]",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-041"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "VIDEO_STATE"
+  ]
+ },
+ "posenet_getHand": {
+  "label": "[POSITION] of hand",
+  "uses": 2,
+  "projects": [
+   "ai-demo-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "POSITION"
+  ]
+ },
+ "posenet_getY": {
+  "label": "Y position of [PART] of person [PERSON]",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-009",
+   "ai-ai-projects-073"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PART": {
+    "menu": "posenet_menu_parts",
+    "field": "parts"
+   },
+   "PERSON": {
+    "menu": "posenet_menu_personNumbers",
+    "field": "personNumbers"
+   }
+  },
+  "fields": []
+ },
+ "sdisplay_fillScreen": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-demo-009",
+   "kit-mayank-020"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "COLOR"
+  ]
+ },
+ "sdisplay_init": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-demo-009",
+   "kit-mayank-020"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "CSN",
+   "DE",
+   "RST"
+  ]
+ },
+ "sdisplay_initDisplay": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-demo-009",
+   "kit-mayank-020"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sdisplay_type": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-demo-009",
+   "kit-mayank-020"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "TYPE"
+  ]
+ },
+ "sensing_username": {
+  "label": "username",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-017",
+   "kit-mayank-017"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sound_changevolumeby": {
+  "label": "change volume by %1",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-038"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VOLUME": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "text2speech_menu_languages": {
+  "label": null,
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-064",
+   "ai-ai-projects-065"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "languages"
+  ]
+ },
+ "text2speech_setLanguage": {
+  "label": "set language to [LANGUAGE]",
+  "uses": 2,
+  "projects": [
+   "ai-ai-projects-064",
+   "ai-ai-projects-065"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "LANGUAGE": {
+    "menu": "text2speech_menu_languages",
+    "field": "languages"
+   }
+  },
+  "fields": []
+ },
+ "aiServices_faceCount": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-063"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "aiServices_headPosition": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-063"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "INDEX": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "GESTURE"
+  ]
+ },
+ "aiServices_printedTextRecognize": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-065"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "aiServices_toggleStageVideoFeed": {
+  "label": "turn [VIDEO_STATE] video on stage with [TRANSPARENCY] % transparency",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-063"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "VIDEO_STATE"
+  ]
+ },
+ "arduino_faceDetection_deleteImage": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "arduino_faceDetection_doFaceMatching": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "FEED"
+  ]
+ },
+ "arduino_faceDetection_drawBoundingBox": {
+  "label": "[OPTION] detections",
+  "uses": 1,
+  "projects": [
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "arduino_faceDetection_faceDetection": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "kit-mayank-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "arduino_faceDetection_getFace": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FACE": {
+    "menu": "arduino_faceDetection_menu_faceNumber",
+    "field": "faceNumber"
+   }
+  },
+  "fields": []
+ },
+ "arduino_faceDetection_isClassDetected": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FACE": {
+    "menu": "arduino_faceDetection_menu_faceNumber",
+    "field": "faceNumber"
+   }
+  },
+  "fields": []
+ },
+ "arduino_faceDetection_isExpression": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "kit-mayank-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FACE": {
+    "menu": "arduino_faceDetection_menu_faceNumber",
+    "field": "faceNumber"
+   },
+   "EXPRESSION": {
+    "menu": "arduino_faceDetection_menu_expression",
+    "field": "expression"
+   }
+  },
+  "fields": []
+ },
+ "arduino_faceDetection_menu_expression": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "kit-mayank-006"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "expression"
+  ]
+ },
+ "arduino_faceDetection_saveImage": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "kit-mayank-077"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FACE": {
+    "menu": "arduino_faceDetection_menu_faceNumber",
+    "field": "faceNumber"
+   },
+   "NAME": {
+    "prim": 10
+   }
+  },
+  "fields": [
+   "FEED"
+  ]
+ },
+ "arduino_facemesh2scratch_getPeopleCount": {
+  "label": "get # of people",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-013"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "arduino_facemesh2scratch_getX": {
+  "label": "X position of [PART] of person [PERSON]",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-013"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PERSON_NUMBER": {
+    "menu": "arduino_facemesh2scratch_menu_personNumberMenu",
+    "field": "personNumberMenu"
+   },
+   "KEYPOINT": {
+    "menu": "arduino_facemesh2scratch_menu_keypointMenu",
+    "field": "keypointMenu"
+   }
+  },
+  "fields": []
+ },
+ "arduino_facemesh2scratch_getY": {
+  "label": "Y position of [PART] of person [PERSON]",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-013"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PERSON_NUMBER": {
+    "menu": "arduino_facemesh2scratch_menu_personNumberMenu",
+    "field": "personNumberMenu"
+   },
+   "KEYPOINT": {
+    "menu": "arduino_facemesh2scratch_menu_keypointMenu",
+    "field": "keypointMenu"
+   }
+  },
+  "fields": []
+ },
+ "arduino_facemesh2scratch_menu_videoMenu": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-013"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "videoMenu"
+  ]
+ },
+ "arduino_facemesh2scratch_setVideoTransparency": {
+  "label": "set video transparency to [TRANSPARENCY]",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-013"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "arduino_facemesh2scratch_videoToggle": {
+  "label": "turn video [VIDEO_STATE]",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-013"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VIDEO_STATE": {
+    "menu": "arduino_facemesh2scratch_menu_videoMenu",
+    "field": "videoMenu"
+   }
+  },
+  "fields": []
+ },
+ "arduino_posenet_drawBoundingBox": {
+  "label": "[OPTION] detections",
+  "uses": 1,
+  "projects": [
+   "kit-mayank-010"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "OPTION"
+  ]
+ },
+ "arduino_posenet_isDetectedHand": {
+  "label": "is hand detected",
+  "uses": 1,
+  "projects": [
+   "ai-demo-003"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "arduino_serial_serialAvailable": {
+  "label": "serial available data length",
+  "uses": 1,
+  "projects": [
+   "arduino-uno-003"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "arduino_serial_serialReadData": {
+  "label": "serial read data",
+  "uses": 1,
+  "projects": [
+   "arduino-uno-003"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "bitwise_bitAnd": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "A": {
+    "prim": 4
+   },
+   "B": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_bitNot": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "A": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_bitOr": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "A": {
+    "prim": 4
+   },
+   "B": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_bitXor": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "A": {
+    "prim": 4
+   },
+   "B": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_convertBase": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "N": {
+    "prim": 10
+   },
+   "B1": {
+    "prim": 4
+   },
+   "B2": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_isBase": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "N": {
+    "prim": 10
+   },
+   "B": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_leftShift": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "A": {
+    "prim": 4
+   },
+   "B": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_logicalRightShift": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "A": {
+    "prim": 4
+   },
+   "B": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_rightShift": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "A": {
+    "prim": 4
+   },
+   "B": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_rotateRight": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "A": {
+    "prim": 4
+   },
+   "B": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_toBinary": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "X": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "bitwise_toDecimal": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-007"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "X": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "box2d_getScrollX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "box2d_getScrollY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "box2d_getTouching": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "where"
+  ]
+ },
+ "box2d_getVelocityX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "box2d_getVelocityY": {
+  "label": "y velocity",
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "box2d_setScroll": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "ox": {
+    "prim": 4
+   },
+   "oy": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "box2d_setVelocity": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "sx": {
+    "prim": 4
+   },
+   "sy": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "control_delete_clone_of_menu": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-demo-002"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "CLONE_OPTION"
+  ]
+ },
+ "event_whenbackdropswitchesto": {
+  "label": "when backdrop switches to %1",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-034"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "BACKDROP"
+  ]
+ },
+ "faceDetection_doFaceMatching": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "FEED"
+  ]
+ },
+ "faceDetection_getFace": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FACE": {
+    "menu": "faceDetection_menu_faceNumber",
+    "field": "faceNumber"
+   }
+  },
+  "fields": []
+ },
+ "faceDetection_isClassDetected": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-001"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "FACE": {
+    "menu": "faceDetection_menu_faceNumber",
+    "field": "faceNumber"
+   }
+  },
+  "fields": []
+ },
+ "facemesh2scratch_getPeopleCount": {
+  "label": "get # of people",
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "fourDigitClockDisplay_clear": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "kit-mayank-002"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "fourDigitClockDisplay_displayString": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "kit-mayank-008"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "DATA": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "mlforkidsWeather_getCurrentLatitude": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "mlforkidsWeather_getCurrentLongitude": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "mlforkidsWeather_getCurrentWeather": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-006"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "LAT": {
+    "prim": 4
+   },
+   "LON": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "TYPE"
+  ]
+ },
+ "music_playNoteForBeats": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-048"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "NOTE": {
+    "menu": "note",
+    "field": "NOTE"
+   },
+   "BEATS": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "note": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-048"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "NOTE"
+  ]
+ },
+ "posenet2scratch_getLeftAnkleX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftAnkleY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftElbowX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftElbowY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftHipX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftHipY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftKneeX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftKneeY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftShoulderX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getLeftShoulderY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightAnkleX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightAnkleY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightElbowX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightElbowY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightHipX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightHipY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightKneeX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightKneeY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightShoulderX": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet2scratch_getRightShoulderY": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "posenet_isDetected": {
+  "label": "is [PART] of person [PERSON] detected?",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-002"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "PART": {
+    "menu": "posenet_menu_parts",
+    "field": "parts"
+   },
+   "PERSON": {
+    "menu": "posenet_menu_personNumbers",
+    "field": "personNumbers"
+   }
+  },
+  "fields": []
+ },
+ "qrcode_qrASCII": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-002"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "INDEX": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "qrcode_qrSetInterval": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-master-code-by-mayank-002"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "INTERVAL"
+  ]
+ },
+ "sdisplay_setRotation": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-demo-009"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": [
+   "ROTATION"
+  ]
+ },
+ "sensing_distanceto": {
+  "label": "distance to %1",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-038"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "DISTANCETOMENU": {
+    "menu": "sensing_distancetomenu",
+    "field": "DISTANCETOMENU"
+   }
+  },
+  "fields": []
+ },
+ "sensing_distancetomenu": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-038"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "DISTANCETOMENU"
+  ]
+ },
+ "sound_cleareffects": {
+  "label": "clear sound effects",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-056"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sound_setvolumeto": {
+  "label": "set volume to %1%",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-056"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VOLUME": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "tm2scratch_getImageLabel": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ml-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "tm2scratch_menu_received_menu": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ml-005"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "received_menu"
+  ]
+ },
+ "tm2scratch_setImageClassificationModelURL": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ml-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "URL": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "tm2scratch_whenReceived": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ml-005"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "LABEL": {
+    "menu": "tm2scratch_menu_received_menu",
+    "field": "received_menu"
+   }
+  },
+  "fields": []
+ },
+ "videoSensing_menu_ATTRIBUTE": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-014"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "ATTRIBUTE"
+  ]
+ },
+ "videoSensing_menu_SUBJECT": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-014"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "SUBJECT"
+  ]
+ },
+ "videoSensing_menu_VIDEO_STATE": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-014"
+  ],
+  "source": "corpus",
+  "shadow_only": true,
+  "inputs": {},
+  "fields": [
+   "VIDEO_STATE"
+  ]
+ },
+ "videoSensing_setVideoTransparency": {
+  "label": "set video transparency to [TRANSPARENCY]",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "TRANSPARENCY": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "videoSensing_videoOn": {
+  "label": null,
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "ATTRIBUTE": {
+    "menu": "videoSensing_menu_ATTRIBUTE",
+    "field": "ATTRIBUTE"
+   },
+   "SUBJECT": {
+    "menu": "videoSensing_menu_SUBJECT",
+    "field": "SUBJECT"
+   }
+  },
+  "fields": []
+ },
+ "videoSensing_videoToggle": {
+  "label": "turn video [VIDEO_STATE]",
+  "uses": 1,
+  "projects": [
+   "ai-ai-projects-014"
+  ],
+  "source": "corpus",
+  "shadow_only": false,
+  "inputs": {
+   "VIDEO_STATE": {
+    "menu": "videoSensing_menu_VIDEO_STATE",
+    "field": "VIDEO_STATE"
+   }
+  },
+  "fields": []
+ },
+ "control_case": {
+  "label": "case %1",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "CONDITION": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "control_case_next": {
+  "label": null,
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "CONDITION": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "control_default": {
+  "label": "default",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "control_return": {
+  "label": "return %1",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "VALUE": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "control_switch": {
+  "label": "switch %1",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "data_deleteoflist": {
+  "label": "delete %1 of %2",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "INDEX": {
+    "prim": 7
+   }
+  },
+  "fields": [
+   "LIST"
+  ]
+ },
+ "event_whenstageclicked": {
+  "label": "when stage clicked",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "looks_backdropnumbername": {
+  "label": "backdrop %1",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "looks_goforwardbackwardlayers": {
+  "label": "go %1 %2 layers",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "NUM": {
+    "prim": 7
+   }
+  },
+  "fields": []
+ },
+ "looks_switchbackdroptoandwait": {
+  "label": "switch backdrop to %1 and wait",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "BACKDROP": {
+    "menu": "looks_backdrops",
+    "field": "BACKDROP"
+   }
+  },
+  "fields": []
+ },
+ "looks_think": {
+  "label": "think %1",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "MESSAGE": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "motion_direction": {
+  "label": "direction",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "motion_glideto": {
+  "label": "glide %1 secs to %2",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "SECS": {
+    "prim": 4
+   },
+   "TO": {
+    "menu": "motion_glideto_menu",
+    "field": "TO"
+   }
+  },
+  "fields": []
+ },
+ "motion_pointtowards": {
+  "label": "point towards %1",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "TOWARDS": {
+    "menu": "motion_pointtowards_menu",
+    "field": "TOWARDS"
+   }
+  },
+  "fields": []
+ },
+ "motion_turnleft": {
+  "label": "turn %1 %2 degrees",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "DEGREES": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "operator_ltorequal": {
+  "label": null,
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "OPERAND1": {
+    "prim": 10
+   },
+   "OPERAND2": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "operator_true": {
+  "label": "True",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "opetator_false": {
+  "label": null,
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "opetator_variable": {
+  "label": null,
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "STRING": {
+    "prim": 10
+   }
+  },
+  "fields": []
+ },
+ "sensing_coloristouchingcolor": {
+  "label": "color %1 is touching %2?",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "COLOR": {
+    "prim": 9
+   },
+   "COLOR2": {
+    "prim": 9
+   }
+  },
+  "fields": []
+ },
+ "sensing_dayssince2000": {
+  "label": "days since 2000",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sensing_loudness": {
+  "label": "loudness",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sensing_resettimer": {
+  "label": "reset timer",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sensing_setdragmode": {
+  "label": "set drag mode %1",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sound_changeeffectby": {
+  "label": "change %1 effect by %2",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "VALUE": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "sound_seteffectto": {
+  "label": null,
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "VALUE": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "sound_stopallsounds": {
+  "label": "stop all sounds",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "sound_volume": {
+  "label": "volume",
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {},
+  "fields": []
+ },
+ "threed_move": {
+  "label": null,
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "DISTANCE": {
+    "prim": 4
+   },
+   "DURATION": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "DIRECTION",
+   "OBJECT"
+  ]
+ },
+ "threed_point": {
+  "label": null,
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "X": {
+    "prim": 4
+   },
+   "Y": {
+    "prim": 4
+   },
+   "Z": {
+    "prim": 4
+   },
+   "TIME": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "threed_setmove": {
+  "label": null,
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "X": {
+    "prim": 4
+   },
+   "Y": {
+    "prim": 4
+   },
+   "Z": {
+    "prim": 4
+   },
+   "TIME": {
+    "prim": 4
+   }
+  },
+  "fields": [
+   "OBJECT",
+   "SPACE"
+  ]
+ },
+ "threed_settransform": {
+  "label": null,
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "X": {
+    "prim": 4
+   },
+   "Y": {
+    "prim": 4
+   },
+   "Z": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ },
+ "threed_turn": {
+  "label": null,
+  "uses": 0,
+  "projects": [],
+  "source": "palette",
+  "shadow_only": false,
+  "inputs": {
+   "ANGLE": {
+    "prim": 4
+   }
+  },
+  "fields": []
+ }
+}

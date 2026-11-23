@@ -1,0 +1,27 @@
+# FastAPI backend (uvicorn). Install:
+#   sudo cp deploy/stemai-backend.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now stemai-backend
+#   journalctl -u stemai-backend -f
+#
+# Adjust User and the two paths to match your box.
+
+[Unit]
+Description=STEMbotix AI backend (FastAPI)
+After=network.target
+
+[Service]
+Type=simple
+User=blockzie
+WorkingDirectory=/home/blockzie/STEMai/STEMai-backend
+# The app loads ../.env itself (dotenv); no EnvironmentFile needed.
+ExecStart=/home/blockzie/STEMai/STEMai-backend/venv/bin/python run.py
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=15
+NoNewPrivileges=true
+ProtectSystem=full
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

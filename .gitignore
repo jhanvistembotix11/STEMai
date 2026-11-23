@@ -1,0 +1,25 @@
+venv/
+__pycache__/
+*.pyc
+
+# Env files — never commit secrets
+.env
+.env.save
+.env.*.swp
+.env.bak
+
+# Runtime data (SQLite lives here; APP_DB should point inside it)
+data/
+*.db
+
+STEMai-frontend/static/blockzie
+
+# Build artifacts — exceeds GitHub's 100 MB file limit
+*.tar.gz
+
+# OS / editor
+.DS_Store
+CLAUDE.md
+gcp_deployment_guide.md
+gcp_deployment_guide.md.resolved
+STEMai-frontend/static/blockzie.zip

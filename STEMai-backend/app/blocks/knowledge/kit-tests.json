@@ -1,0 +1,76 @@
+{
+ "intermediateKit": [
+  {
+   "id": "kit-test-ultrasonic-distance-measurement",
+   "title": "Ultrasonic Distance Measurement",
+   "description": "The Ultrasonic Distance Measurement project demonstrates how to measure distance using an ultrasonic sensor and Blockzie programming. The program reads distance values in centimeters using the TRIG pin IO17 and ECHO pin IO16. The measured distance is displayed on a 4-digit display and updated every second, allowing continuous distance monitoring.",
+   "program": "when green flag clicked\nset 4-digit clock display brightness (2)\ninit 4-digit clock display pin DIO [21 v] CLK [22 v]\nforever\n  set [DISTANCE v] to (ultrasonic sensor pin TRIG [17 v] ECHO [16 v] read distance [cm v])\n  4-digit clock display show number (DISTANCE)\n  wait (1) seconds\nend"
+  },
+  {
+   "id": "kit-test-temperature-based-light-control",
+   "title": "Temperature-Based Light Control",
+   "description": "The Temperature-Based Light Control project demonstrates how to monitor temperature and control a light module using Blockzie programming. The program reads temperature values from a DHT11 sensor connected to pin IO5. If the temperature exceeds 30°C, the light module connected to pin IO4 turns ON; otherwise, it turns OFF. This process repeats continuously with a one-second delay.",
+   "program": "when green flag clicked\nset pin [4 v] mode [output v]\ninit DHT sensor (1) pin [5 v] model [11 v]\nforever\n  set [Temperature v] to (DHT (1) read temperature [c v])\n  if <(Temperature) > [30]> then\n    set digital pin [4 v] out [HIGH v]\n  else\n    set digital pin [4 v] out [LOW v]\n  end\n  wait (1) seconds\nend"
+  },
+  {
+   "id": "kit-test-push-to-lock-switch-control",
+   "title": "Push-to-Lock Switch Control",
+   "description": "The Push-to-Lock Switch Control project demonstrates how to control a light module using a push-to-lock switch and Blockzie programming. The program reads the digital input from the switch connected to pin IO25. When the input value is 1, the light module connected to pin IO5 turns ON; otherwise, it turns OFF. This process runs continuously using a forever loop",
+   "program": "when green flag clicked\nset pin [25 v] mode [input v]\nset pin [5 v] mode [output v]\nforever\n  set [dv v] to (read digital pin [25 v])\n  if <(dv) = [1]> then\n    set digital pin [5 v] out [HIGH v]\n  else\n    set digital pin [5 v] out [LOW v]\n  end\nend"
+  },
+  {
+   "id": "kit-test-push-button-based-light-control",
+   "title": "Push Button-Based Light Control",
+   "description": "The Push Button-Based Light Control project demonstrates how to control a light module using a push button and Blockzie programming. The program reads the digital input from the push button connected to pin IO25. When the button is pressed and the input value is 1, the light module connected to pin IO4 turns ON; otherwise, it remains OFF. This process repeats continuously using a forever loop",
+   "program": "when green flag clicked\nset pin [25 v] mode [input v]\nset pin [4 v] mode [output v]\nforever\n  set [dv v] to (read digital pin [25 v])\n  if <(dv) = [1]> then\n    set digital pin [4 v] out [HIGH v]\n  else\n    set digital pin [4 v] out [LOW v]\n  end\nend"
+  },
+  {
+   "id": "kit-test-potentiometer-based-led-control",
+   "title": "Potentiometer-Based LED Control",
+   "description": "The Potentiometer-Based LED Control project demonstrates how to control an LED based on potentiometer readings using Blockzie programming. The program reads analog values from the potentiometer connected to pin IO34 and displays the readings on a 4-digit display. If the value exceeds 2000, the LED connected to pin IO4 turns ON; otherwise, it turns OFF. This process repeats continuously with short delays.",
+   "program": "when green flag clicked\nset pin [34 v] mode [input v]\nset pin [4 v] mode [output v]\ninit 4-digit clock display pin DIO [21 v] CLK [22 v]\nset 4-digit clock display brightness (2)\nforever\n  set [potVal v] to (read analog pin [34 v])\n  4-digit clock display show number (potVal)\n  if <(potVal) > [2000]> then\n    set digital pin [4 v] out [HIGH v]\n    wait (1) seconds\n  else\n    set digital pin [4 v] out [LOW v]\n    wait (1) seconds\n  end\n  wait (0.5) seconds\nend"
+  },
+  {
+   "id": "kit-test-moisture-sensor-based-light-control",
+   "title": "Moisture Sensor-Based Light Control",
+   "description": "The Moisture Sensor-Based Light Control project demonstrates how to monitor moisture levels and control a light module using Blockzie programming. The program reads analog values from the moisture sensor connected to pin IO34 and displays the readings on a 4-digit display. If the moisture value is below 2000, the light module connected to pin IO25 turns OFF; otherwise, it turns ON. This process repeats continuously.",
+   "program": "when green flag clicked\nset pin [25 v] mode [output v]\ninit 4-digit clock display pin DIO [21 v] CLK [22 v]\nset 4-digit clock display brightness (2)\nforever\n  set [rainVal v] to (read analog pin [34 v])\n  4-digit clock display show number (rainVal)\n  if <(rainVal) < [2000]> then\n    set digital pin [25 v] out [LOW v]\n    wait (1) seconds\n  else\n    set digital pin [25 v] out [HIGH v]\n    wait (1) seconds\n  end\n  wait (1) seconds\nend"
+  },
+  {
+   "id": "kit-test-magnetic-sensor-based-light-control",
+   "title": "Magnetic Sensor-Based Light Control",
+   "description": "The Magnetic Sensor-Based Light Control project demonstrates how to control a light module using a magnetic sensor and Blockzie programming. The program reads the digital value from the magnetic sensor connected to pin IO25 and controls the light module connected to pin IO4. When the sensor value is 0, the light turns ON; otherwise, it turns OFF. This process repeats continuously with a one-second delay.",
+   "program": "when green flag clicked\nset pin [25 v] mode [input v]\nset pin [4 v] mode [output v]\nforever\n  set [state v] to (read digital pin [25 v])\n  if <(state) = [0]> then\n    set digital pin [4 v] out [HIGH v]\n  else\n    set digital pin [4 v] out [LOW v]\n  end\n  wait (1) seconds\nend"
+  },
+  {
+   "id": "kit-test-light-module-control",
+   "title": "Light Module Control",
+   "description": "The Light Module Control project demonstrates how to control a light module using Blockzie block-based programming. The program configures digital pin IO5 as an output, turns the light ON for one second, and then turns it OFF for one second. This process repeats continuously using a forever loop.",
+   "program": "when green flag clicked\nset pin [5 v] mode [output v]\nforever\n  set digital pin [5 v] out [HIGH v]\n  wait (1) seconds\n  set digital pin [5 v] out [LOW v]\n  wait (1) seconds\nend"
+  },
+  {
+   "id": "kit-test-ldr-sensor-based-light-control",
+   "title": "LDR Sensor-Based Light Control",
+   "description": "The LDR Sensor-Based Light Control project demonstrates how to control a light module based on light intensity using Blockzie programming. The program reads analog values from the LDR sensor connected to pin IO25 and controls the light module connected to pin IO5. If the sensor value is below 2000, the light turns ON; otherwise, it turns OFF. This process repeats continuously.",
+   "program": "when green flag clicked\nset pin [25 v] mode [input v]\nset pin [5 v] mode [output v]\nforever\n  set [LDR sensor value v] to (read analog pin [25 v])\n  if <(LDR sensor value) < [2000]> then\n    set digital pin [5 v] out [HIGH v]\n  else\n    set digital pin [5 v] out [LOW v]\n  end\nend"
+  },
+  {
+   "id": "kit-test-ir-sensor-based-light-control",
+   "title": "IR Sensor-Based Light Control",
+   "description": "The IR Sensor-Based Light Control project demonstrates how to control a light module using an IR sensor and Blockzie programming. The program reads the IR sensor value from digital pin IO4 and controls the light connected to pin IO25. When the sensor value is 0, the light turns ON; otherwise, it turns OFF. This process runs continuously using a forever loop.",
+   "program": "when green flag clicked\nset pin [25 v] mode [output v]\nset pin [4 v] mode [input v]\nforever\n  set [IR value v] to (read digital pin [4 v])\n  show variable [IR value v]\n  if <(IR value) = [0]> then\n    set digital pin [25 v] out [HIGH v]\n  else\n    set digital pin [25 v] out [LOW v]\n  end\nend"
+  },
+  {
+   "id": "kit-test-flame-sensor-and-light-control",
+   "title": "Flame Sensor and Light Control",
+   "description": "The Flame Sensor and Light Control project demonstrates how to detect a flame and control a light module using Blockzie programming. The program reads the flame sensor connected to digital pin IO4 and controls the light module connected to pin IO25. When the sensor reading is 0, the light turns ON for one second; otherwise, it turns OFF for one second. This process repeats continuously.",
+   "program": "when green flag clicked\nset pin [4 v] mode [input v]\nset pin [25 v] mode [output v]\nforever\n  set [flame State v] to (read digital pin [4 v])\n  if <(flame State) = [0]> then\n    set digital pin [25 v] out [HIGH v]\n    wait (1) seconds\n  else\n    set digital pin [25 v] out [LOW v]\n    wait (1) seconds\n  end\nend"
+  },
+  {
+   "id": "kit-test-digital-display-counter",
+   "title": "Digital Display Counter",
+   "description": "The Digital Display Counter project demonstrates how to display sequential numbers on a 4-digit display using Blockzie programming. The program initializes the display, sets the starting value to 0, and adjusts the display brightness to level 2. Inside a forever loop, the number increases by 1 every second and is displayed on the 4-digit display.",
+   "program": "when green flag clicked\ninit 4-digit clock display pin DIO [21 v] CLK [22 v]\nset [num v] to [0]\nset 4-digit clock display brightness (2)\nforever\n  change [num v] by (1)\n  4-digit clock display show number (num)\n  wait (1) seconds\nend"
+  }
+ ]
+}

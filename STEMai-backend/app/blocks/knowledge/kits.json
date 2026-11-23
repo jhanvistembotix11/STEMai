@@ -1,0 +1,3458 @@
+{
+ "iotAiKit": {
+  "id": "iotAiKit",
+  "name": "AI and IoT kit",
+  "chip": "Arduino Uno",
+  "categories": [
+   {
+    "id": "pin",
+    "name": "Pins",
+    "blocks": 10
+   },
+   {
+    "id": "serial",
+    "name": "Serial",
+    "blocks": 5
+   },
+   {
+    "id": "dcmotor",
+    "name": "Dcmotor",
+    "blocks": 1
+   },
+   {
+    "id": "data",
+    "name": "Data",
+    "blocks": 5
+   },
+   {
+    "id": "fourDigitClockDisplay",
+    "name": "4-Digit Clock Display",
+    "blocks": 7
+   },
+   {
+    "id": "dhtSensor",
+    "name": "DHT Sensor",
+    "blocks": 3
+   },
+   {
+    "id": "ultrasonicSensor",
+    "name": "Ultrasonic Sensor",
+    "blocks": 1
+   },
+   {
+    "id": "ledMatrix",
+    "name": "LED Matrix",
+    "blocks": 5
+   }
+  ],
+  "blocks": {
+   "arduino_pin_setPinMode": {
+    "label": "set pin [PIN] mode [MODE]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "PIN",
+     "MODE"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+     ],
+     "MODE": [
+      "INPUT",
+      "OUTPUT",
+      "INPUT_PULLUP"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_setDigitalOutput": {
+    "label": "set digital pin [PIN] out [LEVEL]",
+    "type": "command",
+    "inputs": {
+     "LEVEL": {
+      "menu": "arduino_pin_menu_level",
+      "field": "level"
+     }
+    },
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+     ],
+     "LEVEL": [
+      "HIGH",
+      "LOW"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_setPwmOutput": {
+    "label": "set pwm pin [PIN] out [OUT]",
+    "type": "command",
+    "inputs": {
+     "OUT": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "9",
+      "10",
+      "11"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_readDigitalPin": {
+    "label": "read digital pin [PIN]",
+    "type": "boolean",
+    "inputs": {},
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_readAnalogPin": {
+    "label": "read analog pin [PIN]",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_setServoOutput": {
+    "label": "set servo pin [PIN] out [OUT]",
+    "type": "command",
+    "inputs": {
+     "OUT": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "9",
+      "10",
+      "11"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_attachInterrupt": {
+    "label": "attach interrupt pin [PIN] mode [MODE] executes",
+    "type": "conditional",
+    "inputs": {},
+    "fields": [
+     "PIN",
+     "MODE"
+    ],
+    "choices": {
+     "PIN": [
+      "2",
+      "3"
+     ],
+     "MODE": [
+      "RISING",
+      "FALLING",
+      "CHANGE",
+      "LOW"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_detachInterrupt": {
+    "label": "detach interrupt pin [PIN]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "2",
+      "3"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_resetTimer": {
+    "label": "reset timer",
+    "type": "command",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_pin_getTimer": {
+    "label": "get timer value",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_serial_serialBegin": {
+    "label": "serial begin baudrate [VALUE]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "VALUE"
+    ],
+    "choices": {
+     "VALUE": [
+      "4800",
+      "9600",
+      "19200",
+      "38400",
+      "57600",
+      "76800",
+      "115200"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_serial_serialPrint": {
+    "label": "serial print [VALUE] [EOL]",
+    "type": "command",
+    "inputs": {
+     "VALUE": {
+      "prim": 10
+     }
+    },
+    "fields": [
+     "EOL"
+    ],
+    "choices": {
+     "EOL": [
+      "warp",
+      "noWarp"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_serial_serialAvailable": {
+    "label": "serial available data length",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_serial_serialReadData": {
+    "label": "serial read data",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_serial_serialReadString": {
+    "label": "serial read string",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_dcmotor_runMoto": {
+    "label": "dcmotor [MOTOR] direction [DIRECTION] motor [MOTOR1] direction [DIRECTION1]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "MOTOR",
+     "DIRECTION",
+     "MOTOR1",
+     "DIRECTION1"
+    ],
+    "choices": {
+     "MOTOR": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+     ],
+     "DIRECTION": [
+      "forward",
+      "reverse",
+      "right",
+      "left",
+      "stop"
+     ],
+     "MOTOR1": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+     ],
+     "DIRECTION1": [
+      "forward",
+      "reverse",
+      "right",
+      "left",
+      "stop"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_data_dataMap": {
+    "label": "map [DATA] from [ARG0] [ARG1] to [ARG2] [ARG3]",
+    "type": "reporter",
+    "inputs": {
+     "DATA": {
+      "prim": 4
+     },
+     "ARG0": {
+      "prim": 4
+     },
+     "ARG1": {
+      "prim": 4
+     },
+     "ARG2": {
+      "prim": 4
+     },
+     "ARG3": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_data_dataConstrain": {
+    "label": "constrain [DATA] between [ARG0] [ARG1]",
+    "type": "reporter",
+    "inputs": {
+     "DATA": {
+      "prim": 4
+     },
+     "ARG0": {
+      "prim": 4
+     },
+     "ARG1": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_data_dataConvert": {
+    "label": "convert [DATA] to [TYPE]",
+    "type": "reporter",
+    "inputs": {
+     "DATA": {
+      "prim": 10
+     }
+    },
+    "fields": [
+     "TYPE"
+    ],
+    "choices": {
+     "TYPE": [
+      "INTEGER",
+      "DECIMAL",
+      "STRING"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_data_dataConvertASCIICharacter": {
+    "label": "convert [DATA] to ASCII character",
+    "type": "reporter",
+    "inputs": {
+     "DATA": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_data_dataConvertASCIINumber": {
+    "label": "convert [DATA] to ASCII nubmer",
+    "type": "reporter",
+    "inputs": {
+     "DATA": {
+      "prim": 10
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplayInit": {
+    "label": "init 4-digit clock display pin DIO [DIO] CLK [CLK]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "DIO",
+     "CLK"
+    ],
+    "choices": {
+     "DIO": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+     ],
+     "CLK": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplaySetBrightness": {
+    "label": "set 4-digit clock display brightness [BRT]",
+    "type": "command",
+    "inputs": {
+     "BRT": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplayNumber": {
+    "label": "4-digit clock display show number [DATA]",
+    "type": "command",
+    "inputs": {
+     "DATA": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplayString": {
+    "label": "4-digit clock display show string [DATA]",
+    "type": "command",
+    "inputs": {
+     "DATA": {
+      "prim": 10
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplay": {
+    "label": "4-digit clock display show [DATA] at bit [POS]",
+    "type": "command",
+    "inputs": {
+     "DATA": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "POS"
+    ],
+    "choices": {
+     "POS": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplayClear": {
+    "label": "clear 4-digit clock display",
+    "type": "command",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplaySetPoint": {
+    "label": "4-digit clock display set point [STA]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "STA"
+    ],
+    "choices": {
+     "STA": [
+      "on",
+      "off"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_dhtSensor_dhtInit": {
+    "label": "init DHT sensor [NO] pin [PIN] model [MODEL]",
+    "type": "command",
+    "inputs": {
+     "NO": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "PIN",
+     "MODEL"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+     ],
+     "MODEL": [
+      "11",
+      "21",
+      "22"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_dhtSensor_dhtReadTemperature": {
+    "label": "DHT [NO] read temperature [UNIT]",
+    "type": "reporter",
+    "inputs": {
+     "NO": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "UNIT"
+    ],
+    "choices": {
+     "UNIT": [
+      "C",
+      "F"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_dhtSensor_dhtReadHumidity": {
+    "label": "DHT [NO] read humidity",
+    "type": "reporter",
+    "inputs": {
+     "NO": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_ultrasonicSensor_ultrasonicReadDistance": {
+    "label": "ultrasonic sensor pin TRIG [TRIG] ECHO [ECHO] read distance [UNIT]",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [
+     "TRIG",
+     "ECHO",
+     "UNIT"
+    ],
+    "choices": {
+     "TRIG": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+     ],
+     "ECHO": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+     ],
+     "UNIT": [
+      "cm",
+      "inch"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_ledMatrix_ledMatrixInit": {
+    "label": "init LED Matrix at pin [PIN] with [NUM] leds brightness [BRT]",
+    "type": "command",
+    "inputs": {
+     "NUM": {
+      "prim": 4
+     },
+     "BRT": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_ledMatrix_ledMatrixShowDigit": {
+    "label": "show digit [DIGIT] on LED Matrix",
+    "type": "command",
+    "inputs": {
+     "DIGIT": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_ledMatrix_ledMatrixShowLetter": {
+    "label": "show letter [LETTER] on LED Matrix",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "LETTER"
+    ],
+    "choices": {
+     "LETTER": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_ledMatrix_ledMatrixShowSymbol": {
+    "label": "show symbol [SYMBOL] on LED Matrix",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "SYMBOL"
+    ],
+    "choices": {
+     "SYMBOL": [
+      "Heart",
+      "Happy",
+      "Sad",
+      "Yes",
+      "No",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "Star",
+      "Square",
+      "Circle"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_ledMatrix_ledMatrixDrawCustom": {
+    "label": "draw custom symbol [MATRIX]",
+    "type": "command",
+    "inputs": {
+     "MATRIX": {
+      "prim": 10
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   }
+  },
+  "menus": {
+   "pins": [
+    {
+     "text": "0",
+     "value": "0"
+    },
+    {
+     "text": "1",
+     "value": "1"
+    },
+    {
+     "text": "2",
+     "value": "2"
+    },
+    {
+     "text": "3",
+     "value": "3"
+    },
+    {
+     "text": "4",
+     "value": "4"
+    },
+    {
+     "text": "5",
+     "value": "5"
+    },
+    {
+     "text": "6",
+     "value": "6"
+    },
+    {
+     "text": "7",
+     "value": "7"
+    },
+    {
+     "text": "8",
+     "value": "8"
+    },
+    {
+     "text": "9",
+     "value": "9"
+    },
+    {
+     "text": "10",
+     "value": "10"
+    },
+    {
+     "text": "11",
+     "value": "11"
+    },
+    {
+     "text": "12",
+     "value": "12"
+    },
+    {
+     "text": "13",
+     "value": "13"
+    },
+    {
+     "text": "A0",
+     "value": "A0"
+    },
+    {
+     "text": "A1",
+     "value": "A1"
+    },
+    {
+     "text": "A2",
+     "value": "A2"
+    },
+    {
+     "text": "A3",
+     "value": "A3"
+    },
+    {
+     "text": "A4",
+     "value": "A4"
+    },
+    {
+     "text": "A5",
+     "value": "A5"
+    },
+    {
+     "text": "A6",
+     "value": "A6"
+    },
+    {
+     "text": "A7",
+     "value": "A7"
+    }
+   ],
+   "mode": [
+    {
+     "text": "input",
+     "value": "INPUT"
+    },
+    {
+     "text": "output",
+     "value": "OUTPUT"
+    },
+    {
+     "text": "input-pullup",
+     "value": "INPUT_PULLUP"
+    }
+   ],
+   "level": [
+    {
+     "text": "high",
+     "value": "HIGH"
+    },
+    {
+     "text": "low",
+     "value": "LOW"
+    }
+   ],
+   "pwmPins": [
+    {
+     "text": "3",
+     "value": "3"
+    },
+    {
+     "text": "4",
+     "value": "4"
+    },
+    {
+     "text": "5",
+     "value": "5"
+    },
+    {
+     "text": "6",
+     "value": "6"
+    },
+    {
+     "text": "7",
+     "value": "7"
+    },
+    {
+     "text": "9",
+     "value": "9"
+    },
+    {
+     "text": "10",
+     "value": "10"
+    },
+    {
+     "text": "11",
+     "value": "11"
+    }
+   ],
+   "analogPins": [
+    {
+     "text": "A0",
+     "value": "A0"
+    },
+    {
+     "text": "A1",
+     "value": "A1"
+    },
+    {
+     "text": "A2",
+     "value": "A2"
+    },
+    {
+     "text": "A3",
+     "value": "A3"
+    },
+    {
+     "text": "A4",
+     "value": "A4"
+    },
+    {
+     "text": "A5",
+     "value": "A5"
+    },
+    {
+     "text": "A6",
+     "value": "A6"
+    },
+    {
+     "text": "A7",
+     "value": "A7"
+    }
+   ],
+   "interruptPins": [
+    {
+     "text": "2",
+     "value": "2"
+    },
+    {
+     "text": "3",
+     "value": "3"
+    }
+   ],
+   "interruptMode": [
+    {
+     "text": "rising edge",
+     "value": "RISING"
+    },
+    {
+     "text": "falling edge",
+     "value": "FALLING"
+    },
+    {
+     "text": "change edge",
+     "value": "CHANGE"
+    },
+    {
+     "text": "low",
+     "value": "LOW"
+    }
+   ],
+   "baudrate": [
+    {
+     "text": "4800",
+     "value": "4800"
+    },
+    {
+     "text": "9600",
+     "value": "9600"
+    },
+    {
+     "text": "19200",
+     "value": "19200"
+    },
+    {
+     "text": "38400",
+     "value": "38400"
+    },
+    {
+     "text": "57600",
+     "value": "57600"
+    },
+    {
+     "text": "76800",
+     "value": "76800"
+    },
+    {
+     "text": "115200",
+     "value": "115200"
+    }
+   ],
+   "eol": [
+    {
+     "text": "warp",
+     "value": "warp"
+    },
+    {
+     "text": "no-warp",
+     "value": "noWarp"
+    }
+   ],
+   "motors": [
+    {
+     "text": "M1",
+     "value": "M1"
+    },
+    {
+     "text": "M2",
+     "value": "M2"
+    },
+    {
+     "text": "M3",
+     "value": "M3"
+    },
+    {
+     "text": "M4",
+     "value": "M4"
+    }
+   ],
+   "directions": [
+    {
+     "text": "forward",
+     "value": "forward"
+    },
+    {
+     "text": "reverse",
+     "value": "reverse"
+    },
+    {
+     "text": "right",
+     "value": "right"
+    },
+    {
+     "text": "left",
+     "value": "left"
+    },
+    {
+     "text": "stop",
+     "value": "stop"
+    }
+   ],
+   "dataType": [
+    {
+     "text": "integer",
+     "value": "INTEGER"
+    },
+    {
+     "text": "decimal",
+     "value": "DECIMAL"
+    },
+    {
+     "text": "string",
+     "value": "STRING"
+    }
+   ],
+   "clockDisplayPosition": [
+    {
+     "text": "1",
+     "value": "1"
+    },
+    {
+     "text": "2",
+     "value": "2"
+    },
+    {
+     "text": "3",
+     "value": "3"
+    },
+    {
+     "text": "4",
+     "value": "4"
+    }
+   ],
+   "onOff": [
+    {
+     "text": "on",
+     "value": "on"
+    },
+    {
+     "text": "off",
+     "value": "off"
+    }
+   ],
+   "dhtModel": [
+    {
+     "text": "DHT11",
+     "value": "11"
+    },
+    {
+     "text": "DHT21",
+     "value": "21"
+    },
+    {
+     "text": "DHT22",
+     "value": "22"
+    }
+   ],
+   "tempUnit": [
+    {
+     "text": "°C",
+     "value": "C"
+    },
+    {
+     "text": "°F",
+     "value": "F"
+    }
+   ],
+   "distanceUnit": [
+    {
+     "text": "cm",
+     "value": "cm"
+    },
+    {
+     "text": "inch",
+     "value": "inch"
+    }
+   ],
+   "ledMatrixPins": [
+    {
+     "text": "0",
+     "value": "0"
+    },
+    {
+     "text": "1",
+     "value": "1"
+    },
+    {
+     "text": "2",
+     "value": "2"
+    },
+    {
+     "text": "3",
+     "value": "3"
+    },
+    {
+     "text": "4",
+     "value": "4"
+    },
+    {
+     "text": "5",
+     "value": "5"
+    },
+    {
+     "text": "6",
+     "value": "6"
+    },
+    {
+     "text": "7",
+     "value": "7"
+    },
+    {
+     "text": "8",
+     "value": "8"
+    },
+    {
+     "text": "9",
+     "value": "9"
+    }
+   ],
+   "letters": [
+    {
+     "text": "A",
+     "value": "A"
+    },
+    {
+     "text": "B",
+     "value": "B"
+    },
+    {
+     "text": "C",
+     "value": "C"
+    },
+    {
+     "text": "D",
+     "value": "D"
+    },
+    {
+     "text": "E",
+     "value": "E"
+    },
+    {
+     "text": "F",
+     "value": "F"
+    },
+    {
+     "text": "G",
+     "value": "G"
+    },
+    {
+     "text": "H",
+     "value": "H"
+    },
+    {
+     "text": "I",
+     "value": "I"
+    },
+    {
+     "text": "J",
+     "value": "J"
+    },
+    {
+     "text": "K",
+     "value": "K"
+    },
+    {
+     "text": "L",
+     "value": "L"
+    },
+    {
+     "text": "M",
+     "value": "M"
+    },
+    {
+     "text": "N",
+     "value": "N"
+    },
+    {
+     "text": "O",
+     "value": "O"
+    },
+    {
+     "text": "P",
+     "value": "P"
+    },
+    {
+     "text": "Q",
+     "value": "Q"
+    },
+    {
+     "text": "R",
+     "value": "R"
+    },
+    {
+     "text": "S",
+     "value": "S"
+    },
+    {
+     "text": "T",
+     "value": "T"
+    },
+    {
+     "text": "U",
+     "value": "U"
+    },
+    {
+     "text": "V",
+     "value": "V"
+    },
+    {
+     "text": "W",
+     "value": "W"
+    },
+    {
+     "text": "X",
+     "value": "X"
+    },
+    {
+     "text": "Y",
+     "value": "Y"
+    },
+    {
+     "text": "Z",
+     "value": "Z"
+    }
+   ],
+   "symbols": [
+    {
+     "text": "♥ Heart",
+     "value": "Heart"
+    },
+    {
+     "text": "☺ Happy",
+     "value": "Happy"
+    },
+    {
+     "text": "☹ Sad",
+     "value": "Sad"
+    },
+    {
+     "text": "✓ Yes",
+     "value": "Yes"
+    },
+    {
+     "text": "✗ No",
+     "value": "No"
+    },
+    {
+     "text": "↑ ArrowUp",
+     "value": "ArrowUp"
+    },
+    {
+     "text": "↓ ArrowDown",
+     "value": "ArrowDown"
+    },
+    {
+     "text": "← ArrowLeft",
+     "value": "ArrowLeft"
+    },
+    {
+     "text": "→ ArrowRight",
+     "value": "ArrowRight"
+    },
+    {
+     "text": "★ Star",
+     "value": "Star"
+    },
+    {
+     "text": "■ Square",
+     "value": "Square"
+    },
+    {
+     "text": "● Circle",
+     "value": "Circle"
+    }
+   ]
+  }
+ },
+ "intermediateKit": {
+  "id": "intermediateKit",
+  "name": "AI and Robotics kit",
+  "chip": "ESP32",
+  "categories": [
+   {
+    "id": "pin",
+    "name": "Pins",
+    "blocks": 12
+   },
+   {
+    "id": "serial",
+    "name": "Serial",
+    "blocks": 5
+   },
+   {
+    "id": "sensor",
+    "name": "Sensor",
+    "blocks": 2
+   },
+   {
+    "id": "dcomtor",
+    "name": "Dcmotor",
+    "blocks": 1
+   },
+   {
+    "id": "data",
+    "name": "Data",
+    "blocks": 5
+   },
+   {
+    "id": "fourDigitClockDisplay",
+    "name": "4-Digit Clock Display",
+    "blocks": 7
+   },
+   {
+    "id": "dhtSensor",
+    "name": "DHT Sensor",
+    "blocks": 3
+   },
+   {
+    "id": "ultrasonicSensor",
+    "name": "Ultrasonic Sensor",
+    "blocks": 1
+   },
+   {
+    "id": "ledMatrix",
+    "name": "LED Matrix",
+    "blocks": 5
+   }
+  ],
+  "blocks": {
+   "arduino_pin_setPinMode": {
+    "label": "set pin [PIN] mode [MODE]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "PIN",
+     "MODE"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35"
+     ],
+     "MODE": [
+      "INPUT",
+      "OUTPUT",
+      "INPUT_PULLUP"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_setDigitalOutput": {
+    "label": "set digital pin [PIN] out [LEVEL]",
+    "type": "command",
+    "inputs": {
+     "LEVEL": {
+      "menu": "arduino_pin_menu_level",
+      "field": "level"
+     }
+    },
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35"
+     ],
+     "LEVEL": [
+      "HIGH",
+      "LOW"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_esp32SetPwmOutput": {
+    "label": "set pwm pin [PIN] use channel [CH] out [OUT]",
+    "type": "command",
+    "inputs": {
+     "OUT": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "PIN",
+     "CH"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35"
+     ],
+     "CH": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_esp32SetDACOutput": {
+    "label": "set dac pin [PIN] out [OUT]",
+    "type": "command",
+    "inputs": {
+     "OUT": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "25",
+      "26"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_readDigitalPin": {
+    "label": "read digital pin [PIN]",
+    "type": "boolean",
+    "inputs": {},
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "39"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_readAnalogPin": {
+    "label": "read analog pin [PIN]",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "2",
+      "4",
+      "12",
+      "13",
+      "14",
+      "15",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "39"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_esp32ReadTouchPin": {
+    "label": "read touch pin [PIN]",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "2",
+      "4",
+      "12",
+      "13",
+      "14",
+      "15",
+      "27",
+      "32",
+      "33"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_esp32SetServoOutput": {
+    "label": "set servo pin [PIN] use channel [CH] out [OUT]",
+    "type": "command",
+    "inputs": {
+     "OUT": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "PIN",
+     "CH"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35"
+     ],
+     "CH": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_attachInterrupt": {
+    "label": "attach interrupt pin [PIN] mode [MODE] executes",
+    "type": "conditional",
+    "inputs": {},
+    "fields": [
+     "PIN",
+     "MODE"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "39"
+     ],
+     "MODE": [
+      "RISING",
+      "FALLING",
+      "CHANGE",
+      "LOW",
+      "High"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_detachInterrupt": {
+    "label": "detach interrupt pin [PIN]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "39"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_pin_resetTimer": {
+    "label": "reset timer",
+    "type": "command",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_pin_getTimer": {
+    "label": "get timer value",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_serial_multiSerialBegin": {
+    "label": "serial [NO] begin baudrate [VALUE]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "NO",
+     "VALUE"
+    ],
+    "choices": {
+     "NO": [
+      "0",
+      "2"
+     ],
+     "VALUE": [
+      "4800",
+      "9600",
+      "19200",
+      "38400",
+      "57600",
+      "76800",
+      "115200"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_serial_multiSerialPrint": {
+    "label": "serial [NO] print [VALUE] [EOL]",
+    "type": "command",
+    "inputs": {
+     "VALUE": {
+      "prim": 10
+     }
+    },
+    "fields": [
+     "NO",
+     "EOL"
+    ],
+    "choices": {
+     "NO": [
+      "0",
+      "2"
+     ],
+     "EOL": [
+      "warp",
+      "noWarp"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_serial_multiSerialAvailable": {
+    "label": "serial [NO] available data length",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [
+     "NO"
+    ],
+    "choices": {
+     "NO": [
+      "0",
+      "2"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_serial_multiSerialReadAByte": {
+    "label": "serial [NO] read a byte",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [
+     "NO"
+    ],
+    "choices": {
+     "NO": [
+      "0",
+      "2"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_serial_multiSerialReadString": {
+    "label": "read bytes as a string from serial [NO]",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [
+     "NO"
+    ],
+    "choices": {
+     "NO": [
+      "0",
+      "2"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_sensor_esp32ReadHallSensor": {
+    "label": "read hall sensor",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_sensor_runningTime": {
+    "label": "running time (millis)",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_dcomtor_runMotor": {
+    "label": "dcmotor [MOTOR] direction [DIRECTION] motor [MOTOR1] direction [DIRECTION1]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "MOTOR",
+     "DIRECTION",
+     "MOTOR1",
+     "DIRECTION1"
+    ],
+    "choices": {
+     "MOTOR": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+     ],
+     "DIRECTION": [
+      "forward",
+      "reverse",
+      "right",
+      "left",
+      "stop"
+     ],
+     "MOTOR1": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+     ],
+     "DIRECTION1": [
+      "forward",
+      "reverse",
+      "right",
+      "left",
+      "stop"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_data_dataMap": {
+    "label": "map [DATA] from [ARG0] [ARG1] to [ARG2] [ARG3]",
+    "type": "reporter",
+    "inputs": {
+     "DATA": {
+      "prim": 4
+     },
+     "ARG0": {
+      "prim": 4
+     },
+     "ARG1": {
+      "prim": 4
+     },
+     "ARG2": {
+      "prim": 4
+     },
+     "ARG3": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_data_dataConstrain": {
+    "label": "constrain [DATA] between [ARG0] [ARG1]",
+    "type": "reporter",
+    "inputs": {
+     "DATA": {
+      "prim": 4
+     },
+     "ARG0": {
+      "prim": 4
+     },
+     "ARG1": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_data_dataConvert": {
+    "label": "convert [DATA] to [TYPE]",
+    "type": "reporter",
+    "inputs": {
+     "DATA": {
+      "prim": 10
+     }
+    },
+    "fields": [
+     "TYPE"
+    ],
+    "choices": {
+     "TYPE": [
+      "INTEGER",
+      "DECIMAL",
+      "STRING"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_data_dataConvertASCIICharacter": {
+    "label": "convert [DATA] to ASCII character",
+    "type": "reporter",
+    "inputs": {
+     "DATA": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_data_dataConvertASCIINumber": {
+    "label": "convert [DATA] to ASCII nubmer",
+    "type": "reporter",
+    "inputs": {
+     "DATA": {
+      "prim": 10
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplayInit": {
+    "label": "init 4-digit clock display pin DIO [DIO] CLK [CLK]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "DIO",
+     "CLK"
+    ],
+    "choices": {
+     "DIO": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35"
+     ],
+     "CLK": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplaySetBrightness": {
+    "label": "set 4-digit clock display brightness [BRT]",
+    "type": "command",
+    "inputs": {
+     "BRT": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplayNumber": {
+    "label": "4-digit clock display show number [DATA]",
+    "type": "command",
+    "inputs": {
+     "DATA": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplayString": {
+    "label": "4-digit clock display show string [DATA]",
+    "type": "command",
+    "inputs": {
+     "DATA": {
+      "prim": 10
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplay": {
+    "label": "4-digit clock display show [DATA] at bit [POS]",
+    "type": "command",
+    "inputs": {
+     "DATA": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "POS"
+    ],
+    "choices": {
+     "POS": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplayClear": {
+    "label": "clear 4-digit clock display",
+    "type": "command",
+    "inputs": {},
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_fourDigitClockDisplay_fourDigitClockDisplaySetPoint": {
+    "label": "4-digit clock display set point [STA]",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "STA"
+    ],
+    "choices": {
+     "STA": [
+      "true",
+      "false"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_dhtSensor_dhtInit": {
+    "label": "init DHT sensor [NO] pin [PIN] model [MODEL]",
+    "type": "command",
+    "inputs": {
+     "NO": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "PIN",
+     "MODEL"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35"
+     ],
+     "MODEL": [
+      "11",
+      "21",
+      "22"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_dhtSensor_dhtReadTemperature": {
+    "label": "DHT [NO] read temperature [UNIT]",
+    "type": "reporter",
+    "inputs": {
+     "NO": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "UNIT"
+    ],
+    "choices": {
+     "UNIT": [
+      "C",
+      "F"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_dhtSensor_dhtReadHumidity": {
+    "label": "DHT [NO] read humidity",
+    "type": "reporter",
+    "inputs": {
+     "NO": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_ultrasonicSensor_ultrasonicReadDistance": {
+    "label": "ultrasonic sensor pin TRIG [TRIG] ECHO [ECHO] read distance [UNIT]",
+    "type": "reporter",
+    "inputs": {},
+    "fields": [
+     "TRIG",
+     "ECHO",
+     "UNIT"
+    ],
+    "choices": {
+     "TRIG": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35"
+     ],
+     "ECHO": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35"
+     ],
+     "UNIT": [
+      "cm",
+      "inch"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_ledMatrix_ledMatrixInit": {
+    "label": "init LED Matrix at pin [PIN] with [NUM] leds brightness [BRT]",
+    "type": "command",
+    "inputs": {
+     "NUM": {
+      "prim": 4
+     },
+     "BRT": {
+      "prim": 4
+     }
+    },
+    "fields": [
+     "PIN"
+    ],
+    "choices": {
+     "PIN": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_ledMatrix_ledMatrixShowDigit": {
+    "label": "show digit [DIGIT] on LED Matrix",
+    "type": "command",
+    "inputs": {
+     "DIGIT": {
+      "prim": 4
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   },
+   "arduino_ledMatrix_ledMatrixShowLetter": {
+    "label": "show letter [LETTER] on LED Matrix",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "LETTER"
+    ],
+    "choices": {
+     "LETTER": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_ledMatrix_ledMatrixShowSymbol": {
+    "label": "show symbol [SYMBOL] on LED Matrix",
+    "type": "command",
+    "inputs": {},
+    "fields": [
+     "SYMBOL"
+    ],
+    "choices": {
+     "SYMBOL": [
+      "Heart",
+      "Happy",
+      "Sad",
+      "Yes",
+      "No",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "Star",
+      "Square",
+      "Circle"
+     ]
+    },
+    "source": "kit"
+   },
+   "arduino_ledMatrix_ledMatrixDrawCustom": {
+    "label": "draw custom symbol [MATRIX]",
+    "type": "command",
+    "inputs": {
+     "MATRIX": {
+      "prim": 10
+     }
+    },
+    "fields": [],
+    "source": "kit"
+   }
+  },
+  "menus": {
+   "outPins": [
+    {
+     "text": "IO0",
+     "value": "0"
+    },
+    {
+     "text": "IO1",
+     "value": "1"
+    },
+    {
+     "text": "IO2",
+     "value": "2"
+    },
+    {
+     "text": "IO3",
+     "value": "3"
+    },
+    {
+     "text": "IO4",
+     "value": "4"
+    },
+    {
+     "text": "IO5",
+     "value": "5"
+    },
+    {
+     "text": "IO6",
+     "value": "6"
+    },
+    {
+     "text": "IO7",
+     "value": "7"
+    },
+    {
+     "text": "IO8",
+     "value": "8"
+    },
+    {
+     "text": "IO9",
+     "value": "9"
+    },
+    {
+     "text": "IO10",
+     "value": "10"
+    },
+    {
+     "text": "IO11",
+     "value": "11"
+    },
+    {
+     "text": "IO12",
+     "value": "12"
+    },
+    {
+     "text": "IO13",
+     "value": "13"
+    },
+    {
+     "text": "IO14",
+     "value": "14"
+    },
+    {
+     "text": "IO15",
+     "value": "15"
+    },
+    {
+     "text": "IO16",
+     "value": "16"
+    },
+    {
+     "text": "IO17",
+     "value": "17"
+    },
+    {
+     "text": "IO18",
+     "value": "18"
+    },
+    {
+     "text": "IO19",
+     "value": "19"
+    },
+    {
+     "text": "IO21",
+     "value": "21"
+    },
+    {
+     "text": "IO22",
+     "value": "22"
+    },
+    {
+     "text": "IO23",
+     "value": "23"
+    },
+    {
+     "text": "IO25",
+     "value": "25"
+    },
+    {
+     "text": "IO26",
+     "value": "26"
+    },
+    {
+     "text": "IO27",
+     "value": "27"
+    },
+    {
+     "text": "IO32",
+     "value": "32"
+    },
+    {
+     "text": "IO33",
+     "value": "33"
+    },
+    {
+     "text": "IO34",
+     "value": "34"
+    },
+    {
+     "text": "IO35",
+     "value": "35"
+    }
+   ],
+   "mode": [
+    {
+     "text": "input",
+     "value": "INPUT"
+    },
+    {
+     "text": "output",
+     "value": "OUTPUT"
+    },
+    {
+     "text": "input-pullup",
+     "value": "INPUT_PULLUP"
+    }
+   ],
+   "level": [
+    {
+     "text": "high",
+     "value": "HIGH"
+    },
+    {
+     "text": "low",
+     "value": "LOW"
+    }
+   ],
+   "ledcChannels": [
+    {
+     "text": "CH0 (LT0)",
+     "value": "0"
+    },
+    {
+     "text": "CH1 (LT0)",
+     "value": "1"
+    },
+    {
+     "text": "CH2 (LT1)",
+     "value": "2"
+    },
+    {
+     "text": "CH3 (LT1)",
+     "value": "3"
+    },
+    {
+     "text": "CH4 (LT2)",
+     "value": "4"
+    },
+    {
+     "text": "CH5 (LT2)",
+     "value": "5"
+    },
+    {
+     "text": "CH6 (LT3)",
+     "value": "6"
+    },
+    {
+     "text": "CH7 (LT3)",
+     "value": "7"
+    },
+    {
+     "text": "CH8 (HT0)",
+     "value": "8"
+    },
+    {
+     "text": "CH9 (HT0)",
+     "value": "9"
+    },
+    {
+     "text": "CH10 (HT1)",
+     "value": "10"
+    },
+    {
+     "text": "CH11 (HT1)",
+     "value": "11"
+    },
+    {
+     "text": "CH12 (HT2)",
+     "value": "12"
+    },
+    {
+     "text": "CH13 (HT2)",
+     "value": "13"
+    },
+    {
+     "text": "CH14 (HT3)",
+     "value": "14"
+    },
+    {
+     "text": "CH15 (HT3)",
+     "value": "15"
+    }
+   ],
+   "dacPins": [
+    {
+     "text": "IO25",
+     "value": "25"
+    },
+    {
+     "text": "IO26",
+     "value": "26"
+    }
+   ],
+   "pins": [
+    {
+     "text": "IO0",
+     "value": "0"
+    },
+    {
+     "text": "IO1",
+     "value": "1"
+    },
+    {
+     "text": "IO2",
+     "value": "2"
+    },
+    {
+     "text": "IO3",
+     "value": "3"
+    },
+    {
+     "text": "IO4",
+     "value": "4"
+    },
+    {
+     "text": "IO5",
+     "value": "5"
+    },
+    {
+     "text": "IO6",
+     "value": "6"
+    },
+    {
+     "text": "IO7",
+     "value": "7"
+    },
+    {
+     "text": "IO8",
+     "value": "8"
+    },
+    {
+     "text": "IO9",
+     "value": "9"
+    },
+    {
+     "text": "IO10",
+     "value": "10"
+    },
+    {
+     "text": "IO11",
+     "value": "11"
+    },
+    {
+     "text": "IO12",
+     "value": "12"
+    },
+    {
+     "text": "IO13",
+     "value": "13"
+    },
+    {
+     "text": "IO14",
+     "value": "14"
+    },
+    {
+     "text": "IO15",
+     "value": "15"
+    },
+    {
+     "text": "IO16",
+     "value": "16"
+    },
+    {
+     "text": "IO17",
+     "value": "17"
+    },
+    {
+     "text": "IO18",
+     "value": "18"
+    },
+    {
+     "text": "IO19",
+     "value": "19"
+    },
+    {
+     "text": "IO21",
+     "value": "21"
+    },
+    {
+     "text": "IO22",
+     "value": "22"
+    },
+    {
+     "text": "IO23",
+     "value": "23"
+    },
+    {
+     "text": "IO25",
+     "value": "25"
+    },
+    {
+     "text": "IO26",
+     "value": "26"
+    },
+    {
+     "text": "IO27",
+     "value": "27"
+    },
+    {
+     "text": "IO32",
+     "value": "32"
+    },
+    {
+     "text": "IO33",
+     "value": "33"
+    },
+    {
+     "text": "IO34",
+     "value": "34"
+    },
+    {
+     "text": "IO35",
+     "value": "35"
+    },
+    {
+     "text": "IO36",
+     "value": "36"
+    },
+    {
+     "text": "IO39",
+     "value": "39"
+    }
+   ],
+   "analogPins": [
+    {
+     "text": "IO0",
+     "value": "0"
+    },
+    {
+     "text": "IO2",
+     "value": "2"
+    },
+    {
+     "text": "IO4",
+     "value": "4"
+    },
+    {
+     "text": "IO12",
+     "value": "12"
+    },
+    {
+     "text": "IO13",
+     "value": "13"
+    },
+    {
+     "text": "IO14",
+     "value": "14"
+    },
+    {
+     "text": "IO15",
+     "value": "15"
+    },
+    {
+     "text": "IO25",
+     "value": "25"
+    },
+    {
+     "text": "IO26",
+     "value": "26"
+    },
+    {
+     "text": "IO27",
+     "value": "27"
+    },
+    {
+     "text": "IO32",
+     "value": "32"
+    },
+    {
+     "text": "IO33",
+     "value": "33"
+    },
+    {
+     "text": "IO34",
+     "value": "34"
+    },
+    {
+     "text": "IO35",
+     "value": "35"
+    },
+    {
+     "text": "IO36",
+     "value": "36"
+    },
+    {
+     "text": "IO39",
+     "value": "39"
+    }
+   ],
+   "touchPins": [
+    {
+     "text": "IO0",
+     "value": "0"
+    },
+    {
+     "text": "IO2",
+     "value": "2"
+    },
+    {
+     "text": "IO4",
+     "value": "4"
+    },
+    {
+     "text": "IO12",
+     "value": "12"
+    },
+    {
+     "text": "IO13",
+     "value": "13"
+    },
+    {
+     "text": "IO14",
+     "value": "14"
+    },
+    {
+     "text": "IO15",
+     "value": "15"
+    },
+    {
+     "text": "IO27",
+     "value": "27"
+    },
+    {
+     "text": "IO32",
+     "value": "32"
+    },
+    {
+     "text": "IO33",
+     "value": "33"
+    }
+   ],
+   "interruptMode": [
+    {
+     "text": "rising edge",
+     "value": "RISING"
+    },
+    {
+     "text": "falling edge",
+     "value": "FALLING"
+    },
+    {
+     "text": "change edge",
+     "value": "CHANGE"
+    },
+    {
+     "text": "low",
+     "value": "LOW"
+    },
+    {
+     "text": "high",
+     "value": "High"
+    }
+   ],
+   "serialNo": [
+    {
+     "text": "0",
+     "value": "0"
+    },
+    {
+     "text": "2",
+     "value": "2"
+    }
+   ],
+   "baudrate": [
+    {
+     "text": "4800",
+     "value": "4800"
+    },
+    {
+     "text": "9600",
+     "value": "9600"
+    },
+    {
+     "text": "19200",
+     "value": "19200"
+    },
+    {
+     "text": "38400",
+     "value": "38400"
+    },
+    {
+     "text": "57600",
+     "value": "57600"
+    },
+    {
+     "text": "76800",
+     "value": "76800"
+    },
+    {
+     "text": "115200",
+     "value": "115200"
+    }
+   ],
+   "eol": [
+    {
+     "text": "warp",
+     "value": "warp"
+    },
+    {
+     "text": "no-warp",
+     "value": "noWarp"
+    }
+   ],
+   "motors": [
+    {
+     "text": "M1",
+     "value": "M1"
+    },
+    {
+     "text": "M2",
+     "value": "M2"
+    },
+    {
+     "text": "M3",
+     "value": "M3"
+    },
+    {
+     "text": "M4",
+     "value": "M4"
+    }
+   ],
+   "directions": [
+    {
+     "text": "forward",
+     "value": "forward"
+    },
+    {
+     "text": "reverse",
+     "value": "reverse"
+    },
+    {
+     "text": "right",
+     "value": "right"
+    },
+    {
+     "text": "left",
+     "value": "left"
+    },
+    {
+     "text": "stop",
+     "value": "stop"
+    }
+   ],
+   "dataType": [
+    {
+     "text": "integer",
+     "value": "INTEGER"
+    },
+    {
+     "text": "decimal",
+     "value": "DECIMAL"
+    },
+    {
+     "text": "string",
+     "value": "STRING"
+    }
+   ],
+   "displayPosition": [
+    {
+     "text": "1",
+     "value": "0"
+    },
+    {
+     "text": "2",
+     "value": "1"
+    },
+    {
+     "text": "3",
+     "value": "2"
+    },
+    {
+     "text": "4",
+     "value": "3"
+    }
+   ],
+   "pointState": [
+    {
+     "text": "on",
+     "value": "true"
+    },
+    {
+     "text": "off",
+     "value": "false"
+    }
+   ],
+   "dhtModel": [
+    {
+     "text": "DHT11",
+     "value": "11"
+    },
+    {
+     "text": "DHT21",
+     "value": "21"
+    },
+    {
+     "text": "DHT22",
+     "value": "22"
+    }
+   ],
+   "tempUnit": [
+    {
+     "text": "°C",
+     "value": "C"
+    },
+    {
+     "text": "°F",
+     "value": "F"
+    }
+   ],
+   "distanceUnit": [
+    {
+     "text": "cm",
+     "value": "cm"
+    },
+    {
+     "text": "inch",
+     "value": "inch"
+    }
+   ],
+   "ledMatrixPins": [
+    {
+     "text": "0",
+     "value": "0"
+    },
+    {
+     "text": "1",
+     "value": "1"
+    },
+    {
+     "text": "2",
+     "value": "2"
+    },
+    {
+     "text": "3",
+     "value": "3"
+    },
+    {
+     "text": "4",
+     "value": "4"
+    },
+    {
+     "text": "5",
+     "value": "5"
+    },
+    {
+     "text": "6",
+     "value": "6"
+    },
+    {
+     "text": "7",
+     "value": "7"
+    },
+    {
+     "text": "8",
+     "value": "8"
+    },
+    {
+     "text": "9",
+     "value": "9"
+    }
+   ],
+   "letters": [
+    {
+     "text": "A",
+     "value": "A"
+    },
+    {
+     "text": "B",
+     "value": "B"
+    },
+    {
+     "text": "C",
+     "value": "C"
+    },
+    {
+     "text": "D",
+     "value": "D"
+    },
+    {
+     "text": "E",
+     "value": "E"
+    },
+    {
+     "text": "F",
+     "value": "F"
+    },
+    {
+     "text": "G",
+     "value": "G"
+    },
+    {
+     "text": "H",
+     "value": "H"
+    },
+    {
+     "text": "I",
+     "value": "I"
+    },
+    {
+     "text": "J",
+     "value": "J"
+    },
+    {
+     "text": "K",
+     "value": "K"
+    },
+    {
+     "text": "L",
+     "value": "L"
+    },
+    {
+     "text": "M",
+     "value": "M"
+    },
+    {
+     "text": "N",
+     "value": "N"
+    },
+    {
+     "text": "O",
+     "value": "O"
+    },
+    {
+     "text": "P",
+     "value": "P"
+    },
+    {
+     "text": "Q",
+     "value": "Q"
+    },
+    {
+     "text": "R",
+     "value": "R"
+    },
+    {
+     "text": "S",
+     "value": "S"
+    },
+    {
+     "text": "T",
+     "value": "T"
+    },
+    {
+     "text": "U",
+     "value": "U"
+    },
+    {
+     "text": "V",
+     "value": "V"
+    },
+    {
+     "text": "W",
+     "value": "W"
+    },
+    {
+     "text": "X",
+     "value": "X"
+    },
+    {
+     "text": "Y",
+     "value": "Y"
+    },
+    {
+     "text": "Z",
+     "value": "Z"
+    }
+   ],
+   "symbols": [
+    {
+     "text": "♥ Heart",
+     "value": "Heart"
+    },
+    {
+     "text": "☺ Happy",
+     "value": "Happy"
+    },
+    {
+     "text": "☹ Sad",
+     "value": "Sad"
+    },
+    {
+     "text": "✓ Yes",
+     "value": "Yes"
+    },
+    {
+     "text": "✗ No",
+     "value": "No"
+    },
+    {
+     "text": "↑ ArrowUp",
+     "value": "ArrowUp"
+    },
+    {
+     "text": "↓ ArrowDown",
+     "value": "ArrowDown"
+    },
+    {
+     "text": "← ArrowLeft",
+     "value": "ArrowLeft"
+    },
+    {
+     "text": "→ ArrowRight",
+     "value": "ArrowRight"
+    },
+    {
+     "text": "★ Star",
+     "value": "Star"
+    },
+    {
+     "text": "■ Square",
+     "value": "Square"
+    },
+    {
+     "text": "● Circle",
+     "value": "Circle"
+    }
+   ]
+  }
+ }
+}

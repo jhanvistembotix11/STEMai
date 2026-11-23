@@ -1,0 +1,3610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <script src="{{ url_for('static', filename='auth_interceptor.js') }}"></script>
+ <meta charset="UTF-8"/>
+ <meta name="viewport"content="width=device-width, initial-scale=1.0"/>
+ <title>STEMbotix Programming Lab</title>
+ <link rel="icon"type="image/png"href="{{ url_for('static', filename='stembot_coder.png') }}"/>
+ <link
+ href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+ rel="stylesheet"/>
+ <link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}">
+ <style>
+   /* ════════════════════════════════════════════════════
+ DESIGN: Dark industrial-neon cyberpunk lab aesthetic
+ Palette: Deep charcoal + electric teal + plasma orange
+   ════════════════════════════════════════════════════ */
+    :root {
+      /* Light SOP surfaces — exact values from the UI SOP. */
+      --bg-base: #FAFBFF;
+      --bg-surface: #FFFFFF;
+      --bg-panel: #FFFFFF;
+      --bg-input: #FFFFFF;
+      --bg-hover: #EEF2FF;
+      --border: #E0E0E0;
+      --border-glow: #2C2872;
+      --text: #0F172B;
+      --text-muted: #535865;
+      --text-dim: #888D99;
+      --accent: #F97316;
+      --accent2: #FA934C;
+      --accent3: #5145E6;
+      /* Level chips use the two brand ramps, not four unrelated hues. */
+      --level1: #2C2872;
+      --level2: #4537CB;
+      --level3: #F97316;
+      --level4: #5145E6;
+      --error: #B42318;
+      --success: #F97316;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-ui: 'Montserrat', sans-serif;
+      --font-code: 'JetBrains Mono', monospace;
+      --radius: 8px;
+      --glow: none;
+      --glow-strong: none;
+    }
+
+    * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+    }
+
+ html,
+ body {
+ height: 100%;
+ background: var(--bg-base);
+ color: var(--text);
+ font-family: var(--font-ui);
+ overflow: hidden;
+    }
+
+    /* ════════════════════════════
+ HEADER
+   ════════════════════════════ */
+    #header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 0 20px;
+ height: 52px;
+ background: var(--bg-surface);
+ border-bottom: 1px solid var(--border);
+ position: relative;
+ z-index: 100;
+ flex-shrink: 0;
+    }
+
+    #header::after {
+ content: '';
+ position: absolute;
+ bottom: 0;
+ left: 0;
+ right: 0;
+ height: 1px;
+ background: var(--accent);
+ opacity: 0.6;
+    }
+
+    .logo {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+    }
+
+    .logo-icon {
+ width: 32px;
+ height: 32px;
+ background: var(--accent);
+ border-radius: 8px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size:16px;
+ box-shadow: 0 0 12px rgba(44,40,114,.10);
+    }
+
+    .logo-text {
+ font-size:16px;
+ font-weight:700;
+ color: var(--text);
+    }
+
+    .logo-text span {
+ color: var(--primary);
+    }
+
+    .header-center {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+    }
+
+    .lang-btn {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ padding: 5px 14px;
+ border-radius: var(--radius);
+ border: 1px solid var(--border);
+ background: var(--bg-panel);
+ color: var(--text-secondary);
+ font-family: var(--font-ui);
+ font-size:12px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: all 0.15s;
+    }
+
+    .lang-btn .lang-dot {
+ width: 6px;
+ height: 6px;
+ border-radius: 50%;
+ background: var(--text-dim);
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+ border-color: var(--primary);
+ background: var(--blue-50);
+ color: var(--primary);
+    }
+
+    .lang-btn.active .lang-dot {
+ background: var(--accent);
+    }
+
+    .lang-btn[data-lang="python"].active .lang-dot {
+ background: #4537CB;
+    }
+
+    .lang-btn[data-lang="javascript"].active .lang-dot {
+ background: #F97316;
+    }
+
+    .lang-btn[data-lang="c"].active .lang-dot {
+ background: #F97316;
+    }
+
+    .lang-btn[data-lang="cpp"].active .lang-dot {
+ background: #5145E6;
+    }
+
+    .header-actions {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+    }
+
+    .status-dot {
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ background: #F97316;
+ box-shadow: 0 0 8px #F97316;
+    }
+
+
+    /* ════════════════════════════
+ LAYOUT
+   ════════════════════════════ */
+    #app {
+ display: flex;
+ height: calc(100vh - 52px);
+ overflow: hidden;
+    }
+
+    /* ── Sidebar ── */
+    #sidebar {
+ width: 240px;
+ background: var(--bg-surface);
+ border-right: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ flex-shrink: 0;
+ overflow-y: auto;
+    }
+
+    .sidebar-section {
+ padding: 14px 14px 0;
+ border-bottom: 1px solid var(--border);
+ padding-bottom: 14px;
+    }
+
+    .sidebar-label {
+ font-size: 12px;
+ font-weight: 700;
+ color: var(--text-secondary);
+ margin-bottom: 8px;
+    }
+
+    /* Level cards */
+    .level-card {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ padding: 8px 10px;
+ border-radius: var(--radius);
+ border: 1px solid transparent;
+ cursor: pointer;
+ margin-bottom: 4px;
+ transition: all 0.15s;
+    }
+
+    .level-card:hover {
+ background: var(--bg-hover);
+    }
+
+    .level-card.active {
+ border-color: var(--border-glow);
+ background: rgba(44,40,114,.10);
+    }
+
+    .level-badge {
+ width: 22px;
+ height: 22px;
+ border-radius: 4px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-family: var(--font-code);
+ font-size: 12px;
+ font-weight: 700;
+ flex-shrink: 0;
+    }
+
+    .level-card[data-level="1"] .level-badge {
+ background: #EEF2FF;
+ color: var(--level1);
+    }
+
+    .level-card[data-level="2"] .level-badge {
+ background: #EEF2FF;
+ color: var(--level2);
+    }
+
+    .level-card[data-level="3"] .level-badge {
+ background: #FFF8ED;
+ color: var(--level3);
+    }
+
+    .level-card[data-level="4"] .level-badge {
+ background: rgba(168, 85, 247, 0.15);
+ color: var(--level4);
+    }
+
+    .level-card[data-level="0"] .level-badge {
+ background: rgba(44,40,114,.10);
+ color: var(--primary);
+    }
+
+    .level-info {
+ flex: 1;
+ min-width: 0;
+    }
+
+    .level-name {
+ font-size:12px;
+ font-weight: 700;
+ color: var(--text);
+    }
+
+    .level-desc {
+ font-size: 12px;
+ color: var(--text-secondary);
+ margin-top: 1px;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+    }
+
+    /* Snippet library */
+    .snippet-item {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ padding: 6px 8px;
+ border-radius: var(--radius);
+ cursor: pointer;
+ font-size:12px;
+ color: var(--text-secondary);
+ transition: all 0.12s;
+ margin-bottom: 2px;
+    }
+
+    .snippet-item:hover {
+ background: var(--bg-hover);
+ color: var(--text);
+    }
+
+    .snippet-item .si {
+ font-size:12px;
+    }
+
+    /* ── Main Editor Area ── */
+    #main {
+ flex: 1;
+ display: flex;
+ flex-direction: column;
+ overflow: hidden;
+ min-width: 0;
+    }
+
+    /* Toolbar */
+    #toolbar {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ padding: 8px 14px;
+ background: var(--bg-surface);
+ border-bottom: 1px solid var(--border);
+ flex-shrink: 0;
+    }
+
+    .btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 6px 14px;
+ border-radius: var(--radius);
+ border: 1px solid var(--border);
+ background: var(--bg-panel);
+ color: var(--text-secondary);
+ font-family: var(--font-ui);
+ font-size:12px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: all 0.15s;
+ white-space: nowrap;
+    }
+
+    .btn:hover {
+ background: var(--bg-hover);
+ color: var(--text);
+ border-color: #D1D1D1;
+    }
+
+    .btn:active {
+ transform: scale(0.97);
+    }
+
+    .btn-primary {
+ background: var(--primary);
+ color: #FFFFFF;
+ border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+ background: #F97316;
+ border-color: #F97316;
+ color: #FFFFFF;
+    }
+
+    .btn-run {
+ background: var(--primary);
+ color: #FFFFFF;
+ border-color: var(--primary);
+ font-weight: 600;
+ padding: 6px 20px;
+    }
+
+    .btn-run:hover {
+ background: var(--accent);
+ border-color: var(--accent);
+ color: #FFFFFF;
+    }
+
+    .btn-agentic {
+ background: #2C2872;
+ color: #FFFFFF;
+ border-color: #2C2872;
+ font-weight: 700;
+ box-shadow: 0 0 12px #FFF8ED;
+    }
+
+    .btn-agentic:hover {
+ box-shadow: 0 0 24px #FFF8ED;
+    }
+
+    .btn-fix {
+ border-color: #535865;
+    }
+
+    .btn-fix:hover {
+ border-color: #F97316;
+ color: var(--error);
+    }
+
+    .btn-explain:hover {
+ border-color: #F97316;
+ color: var(--level2);
+    }
+
+    .spacer {
+ flex: 1;
+    }
+
+    .model-badge {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ padding: 4px 10px;
+ border-radius:12px;
+ background: var(--bg-panel);
+ border: 1px solid var(--border);
+ font-size:12px;
+ color: var(--text-secondary);
+ font-family: var(--font-mono);
+    }
+
+    .model-badge-dot {
+ width: 6px;
+ height: 6px;
+ border-radius: 50%;
+ background: var(--accent);
+    }
+
+    /* ── Editor/Output Split ── */
+    #work-area {
+ flex: 1;
+ display: flex;
+ overflow: hidden;
+    }
+
+    /* Code Editor */
+    #editor-pane {
+ flex: 1;
+ display: flex;
+ flex-direction: column;
+ border-right: 1px solid var(--border);
+ min-width: 0;
+ position: relative;
+    }
+
+    .pane-header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 6px 12px;
+ background: var(--bg-panel);
+ border-bottom: 1px solid var(--border);
+ flex-shrink: 0;
+    }
+
+    .pane-title {
+ font-size:12px;
+ font-weight: 700;
+ color: var(--text-secondary);
+ display: flex;
+ align-items: center;
+ gap: 6px;
+    }
+
+    .pane-title-dot {
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ background: var(--accent);
+    }
+
+    #code-editor {
+ flex: 1;
+ background: var(--bg-base);
+ color: #0F172B;
+ font-family: var(--font-mono);
+ font-size:14px;
+ line-height: 1.7;
+ padding: 20px;
+ border: none;
+ outline: none;
+ resize: none;
+ tab-size: 4;
+ overflow-y: auto;
+ caret-color: var(--primary);
+    }
+
+    #code-editor::placeholder {
+ color: var(--text-dim);
+ font-style: italic;
+    }
+
+    #code-editor::selection {
+ background: rgba(44,40,114,.10);
+    }
+
+    /* Output Pane */
+    #output-pane {
+ width: 42%;
+ display: flex;
+ flex-direction: column;
+ background: var(--bg-base);
+ flex-shrink: 0;
+    }
+
+    #output-tabs {
+ display: flex;
+ background: var(--bg-panel);
+ border-bottom: 1px solid var(--border);
+ flex-shrink: 0;
+    }
+
+    .out-tab {
+ padding: 8px 16px;
+ font-size:12px;
+ font-weight: 700;
+ color: var(--text-secondary);
+ cursor: pointer;
+ border-bottom: 2px solid transparent;
+ transition: all 0.15s;
+    }
+
+    .out-tab:hover {
+ color: var(--text-secondary);
+    }
+
+    .out-tab.active {
+ color: var(--primary);
+ border-bottom-color: var(--primary);
+    }
+
+    #output-content {
+ flex: 1;
+ overflow-y: auto;
+ padding: 16px;
+ font-family: var(--font-mono);
+ font-size:12px;
+ line-height: 1.7;
+ display: flex;
+ flex-direction: column;
+    }
+
+    /* When showing explain-wrap, remove padding so it fills flush */
+    #output-content:has(.explain-wrap) {
+ padding: 0;
+ overflow: hidden;
+    }
+
+    /* Terminal output */
+    .terminal-block {
+ background: #FAFBFF;
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 14px;
+ font-family: var(--font-mono);
+ font-size:12px;
+ line-height: 1.8;
+ white-space: pre-wrap;
+ word-break: break-all;
+    }
+
+    .terminal-block.success {
+ border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .terminal-block.error {
+ border-color: #FFF0D4;
+ color: #B42318;
+    }
+
+    .out-meta {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-bottom: 10px;
+ font-size:12px;
+ color: var(--text-secondary);
+ font-family: var(--font-ui);
+    }
+
+    .out-tag {
+ padding: 2px 8px;
+ border-radius:12px;
+ font-size: 12px;
+ font-weight: 700;
+    }
+
+    .out-tag.ok {
+ background: rgba(16, 185, 129, 0.15);
+ color: var(--success);
+    }
+
+    .out-tag.fail {
+ background: #FFF0D4;
+ color: var(--error);
+    }
+
+    .out-tag.info {
+ background: #EEF2FF;
+ color: var(--level2);
+    }
+
+    /* ── Explanation panel ── */
+    .explain-wrap {
+ display: flex;
+ flex-direction: column;
+ gap: 0;
+ height: 100%;
+ overflow: hidden;
+    }
+
+    /* Top badge bar */
+    .explain-header {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ padding: 10px 16px 8px;
+ border-bottom: 1px solid var(--border);
+ flex-shrink: 0;
+ background: var(--bg-panel);
+    }
+
+    .explain-badge {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ padding: 4px 10px;
+ border-radius:12px;
+ background: rgba(44,40,114,.10);
+ border: 1px solid rgba(44,40,114,.10);
+ font-size:12px;
+ font-weight: 700;
+ color: var(--primary);
+ font-family: var(--font-ui);
+    }
+
+    .explain-badge-dot {
+ width: 6px;
+ height: 6px;
+ border-radius: 50%;
+ background: var(--accent);
+ box-shadow: 0 0 6px var(--accent);
+    }
+
+    .explain-by {
+ font-size:12px;
+ color: var(--text-secondary);
+ font-family: var(--font-code);
+ margin-left: auto;
+    }
+
+    /* Scrollable content */
+    .explain-body {
+ flex: 1;
+ overflow-y: auto;
+ padding: 16px;
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+    }
+
+    /* Each numbered/section block */
+    .explain-block {
+ background: var(--bg-panel);
+ border: 1px solid var(--border);
+ border-left: 3px solid var(--accent);
+ border-radius: var(--radius);
+ padding: 12px 14px;
+ font-family: var(--font-ui);
+ font-size:12px;
+ line-height: 1.75;
+ color: var(--text);
+ transition: border-color 0.15s;
+    }
+
+    .explain-block:hover {
+ border-color: rgba(44,40,114,.10);
+    }
+
+    .explain-block h3 {
+ color: var(--primary);
+ font-size:12px;
+ margin-bottom: 10px;
+ display: flex;
+ align-items: center;
+ gap: 6px;
+    }
+
+    .explain-block h3::after {
+ content: '';
+ flex: 1;
+ height: 1px;
+ background: var(--border);
+    }
+
+    /* Section headings inside explanation text (###, bold lines) */
+    .explain-section-title {
+ font-size:12px;
+ font-weight: 700;
+ color: var(--text);
+ margin: 8px 0 4px;
+ display: flex;
+ align-items: center;
+ gap: 5px;
+    }
+
+    .explain-section-title::before {
+ content: '';
+ width: 3px;
+ height: 14px;
+ background: #2C2872;
+ border-radius: 2px;
+ flex-shrink: 0;
+    }
+
+    .explain-block ul {
+ padding-left: 18px;
+ margin: 4px 0;
+    }
+
+    .explain-block li {
+ margin-bottom: 5px;
+ color: var(--text-secondary);
+    }
+
+    .explain-block li::marker {
+ color: var(--primary);
+    }
+
+    .explain-block strong {
+ color: var(--text);
+ font-weight: 700;
+    }
+
+    .explain-block p {
+ margin: 6px 0;
+ color: var(--text-secondary);
+    }
+
+    .explain-block code {
+ background: rgba(44,40,114,.10);
+ border: 1px solid rgba(44,40,114,.10);
+ padding: 1px 6px;
+ border-radius: 4px;
+ font-family: var(--font-mono);
+ font-size:12px;
+ color: var(--primary);
+ white-space: nowrap;
+    }
+
+    /* Empty state */
+    .empty-state {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ height: 100%;
+ color: var(--text-secondary);
+ gap: 10px;
+ text-align: center;
+ padding: 20px;
+    }
+
+    .empty-icon {
+ font-size:40px;
+ opacity: 0.3;
+    }
+
+    .empty-text {
+ font-size:12px;
+ font-family: var(--font-ui);
+ line-height: 1.6;
+    }
+
+    /* ════════════════════════════
+ AGENTIC PANEL (bottom)
+   ════════════════════════════ */
+    #agentic-bar {
+ padding: 10px 14px;
+ background: var(--bg-surface);
+ border-top: 1px solid var(--border);
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ flex-shrink: 0;
+ position: relative;
+    }
+
+    #agentic-bar::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ height: 1px;
+ background: #2C2872;
+ opacity: 0.5;
+    }
+
+    .agentic-icon {
+ font-size:18px;
+ flex-shrink: 0;
+    }
+
+    #agentic-input {
+ flex: 1;
+ background: var(--bg-input);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ color: var(--text);
+ font-family: var(--font-ui);
+ font-size:12px;
+ padding: 8px 14px;
+ outline: none;
+ transition: border-color 0.15s;
+    }
+
+    #agentic-input:focus {
+ border-color: #2C2872;
+ box-shadow: 0 0 12px #FFF8ED;
+    }
+
+    #agentic-input::placeholder {
+ color: var(--text-dim);
+    }
+
+    /* ════════════════════════════
+ CHAT PANEL (right sidebar)
+   ════════════════════════════ */
+    #chat-panel {
+ width: 0;
+ overflow: hidden;
+ transition: width 0.2s ease;
+ border-left: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ background: var(--bg-surface);
+ flex-shrink: 0;
+    }
+
+    #chat-panel.open {
+ width: 300px;
+    }
+
+    .chat-header {
+ padding: 12px 14px;
+ border-bottom: 1px solid var(--border);
+ font-size:12px;
+ font-weight: 700;
+ color: var(--text-secondary);
+ flex-shrink: 0;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+    }
+
+    #chat-messages {
+ flex: 1;
+ overflow-y: auto;
+ padding: 12px;
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+    }
+
+    .chat-msg {
+ max-width: 90%;
+ padding: 8px 12px;
+ border-radius:8px;
+ font-size:12px;
+ line-height: 1.6;
+    }
+
+    .chat-msg.user {
+ background: rgba(44,40,114,.10);
+ border: 1px solid rgba(44,40,114,.10);
+ color: var(--text);
+ align-self: flex-end;
+    }
+
+    .chat-msg.ai {
+ background: var(--bg-panel);
+ border: 1px solid var(--border);
+ color: var(--text);
+ align-self: flex-start;
+    }
+
+    .chat-input-row {
+ display: flex;
+ gap: 6px;
+ padding: 10px;
+ border-top: 1px solid var(--border);
+ flex-shrink: 0;
+    }
+
+    #chat-input {
+ flex: 1;
+ background: var(--bg-input);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ color: var(--text);
+ font-family: var(--font-ui);
+ font-size:12px;
+ padding: 6px 10px;
+ outline: none;
+    }
+
+    #chat-input:focus {
+ border-color: var(--primary);
+    }
+
+    /* ════════════════════════════
+ LOADER
+   ════════════════════════════ */
+    .loader-overlay {
+ position: absolute;
+ inset: 0;
+ background: rgba(10, 12, 16, 0.75);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 12px;
+ z-index: 50;
+    }
+
+    .loader-spinner {
+ width: 36px;
+ height: 36px;
+ border: 3px solid var(--border);
+ border-top-color: var(--primary);
+ border-radius: 50%;
+    }
+
+
+    .loader-text {
+ font-size:12px;
+ color: var(--text-secondary);
+ font-family: var(--font-mono);
+    }
+
+
+    /* ════════════════════════════
+ SCROLLBAR
+   ════════════════════════════ */
+    ::-webkit-scrollbar {
+ width: 6px;
+ height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+ background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+ background: var(--border);
+ border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+ background: #888D99;
+    }
+
+    /* ════════════════════════════
+ TOAST
+   ════════════════════════════ */
+    #toast-container {
+ position: fixed;
+ bottom: 20px;
+ right: 20px;
+ z-index: 9998;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+    }
+
+    .toast {
+ padding: 10px 16px;
+ border-radius: var(--radius);
+ font-size:12px;
+ font-family: var(--font-ui);
+ font-weight: 600;
+ border: 1px solid;
+ max-width: 320px;
+    }
+
+
+    .toast.success {
+ background: rgba(16, 185, 129, 0.1);
+ border-color: var(--success);
+ color: var(--success);
+    }
+
+    .toast.error {
+ background: #FFF0D4;
+ border-color: #2C2872;
+ color: var(--error);
+    }
+
+    .toast.info {
+ background: #EEF2FF;
+ border-color: #2C2872;
+ color: var(--level2);
+    }
+
+    /* ════════════════════════════
+ STREAM CURSOR
+   ════════════════════════════ */
+    .stream-cursor::after {
+ content: '▋';
+ color: var(--primary);
+    }
+
+    /* ════════════════════════════
+ AGENTIC STEP FEED
+   ════════════════════════════ */
+    .agent-step {
+ display: flex;
+ align-items: flex-start;
+ gap: 8px;
+ padding: 6px 0;
+ border-bottom: 1px solid var(--border);
+ font-size:12px;
+ font-family: var(--font-ui);
+    }
+
+
+    .agent-step-icon {
+ font-size:14px;
+ flex-shrink: 0;
+ margin-top: 1px;
+    }
+
+    .agent-step-text {
+ color: var(--text-secondary);
+ flex: 1;
+    }
+
+    .agent-step-text strong {
+ color: var(--text);
+    }
+
+    .agent-step-time {
+ color: var(--text-secondary);
+ font-family: var(--font-mono);
+ font-size: 12px;
+ flex-shrink: 0;
+    }
+
+    /* Syntax highlight basic */
+    .kw {
+ color: #5145E6;
+    }
+
+    .str {
+ color: var(--primary);
+    }
+
+    .num {
+ color: var(--primary);
+    }
+
+    .cm {
+ color: #535865;
+ font-style: italic;
+    }
+
+    .fn {
+ color: #4537CB;
+    }
+
+    /* AI status card in sidebar */
+    .ai-status-card {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ padding: 8px 10px;
+ background: rgba(44,40,114,.10);
+ border: 1px solid rgba(44,40,114,.10);
+ border-radius: var(--radius);
+    }
+
+    .ai-status-icon {
+ font-size:16px;
+ flex-shrink: 0;
+    }
+
+    .ai-status-info {
+ flex: 1;
+ min-width: 0;
+    }
+
+    .ai-status-name {
+ font-size:12px;
+ font-weight: 700;
+ color: var(--primary);
+    }
+
+    .ai-status-desc {
+ font-size: 12px;
+ color: var(--text-secondary);
+ margin-top: 1px;
+    }
+
+    .status-dot.online {
+ background: #F97316 !important;
+ box-shadow: 0 0 8px #F97316;
+    }
+
+
+    /* ── INTERACTIVE TERMINAL ── */
+    #terminal-pane {
+ display: none;
+ flex-direction: column;
+ height: 100%;
+ background: var(--bg-base);
+    }
+
+    #terminal-screen {
+ flex: 1;
+ overflow-y: auto;
+ padding: 12px 16px;
+ font-family: var(--font-mono);
+ font-size:12px;
+ line-height: 1.75;
+ color: #0F172B;
+    }
+
+    .term-line {
+ display: block;
+ white-space: pre-wrap;
+ word-break: break-word;
+ min-height: 1em;
+    }
+
+    .term-line.out {
+ color: #0F172B;
+    }
+
+    .term-line.err {
+ color: #B42318;
+    }
+
+    .term-line.in {
+ color: #4537CB;
+    }
+
+    .term-line.sys {
+ color: var(--text-secondary);
+ font-style: italic;
+    }
+
+    #terminal-input-row {
+ display: flex;
+ align-items: center;
+ gap: 0;
+ padding: 8px 12px;
+ border-top: 1px solid var(--border);
+ background: var(--bg-panel);
+ flex-shrink: 0;
+    }
+
+    .term-prompt {
+ color: var(--primary);
+ font-family: var(--font-mono);
+ font-size:12px;
+ margin-right: 8px;
+ flex-shrink: 0;
+ user-select: none;
+    }
+
+    #terminal-user-input {
+ flex: 1;
+ background: transparent;
+ border: none;
+ outline: none;
+ color: var(--text);
+ font-family: var(--font-mono);
+ font-size:12px;
+ caret-color: var(--primary);
+    }
+
+    #terminal-user-input::placeholder {
+ color: var(--text-dim);
+    }
+
+    #terminal-user-input:disabled {
+ opacity: 0.4;
+ cursor: not-allowed;
+    }
+
+    .term-send-btn {
+ padding: 4px 14px;
+ border-radius: var(--radius);
+ background: var(--primary);
+ color: #FFFFFF;
+ border: none;
+ font-family: var(--font-ui);
+ font-size:12px;
+ font-weight: 700;
+ cursor: pointer;
+ flex-shrink: 0;
+ transition: opacity .15s;
+    }
+
+    .term-send-btn:hover {
+ background: var(--accent);
+    }
+
+    .term-send-btn:disabled {
+ opacity: .3;
+ cursor: not-allowed;
+    }
+
+    .term-controls {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ padding: 5px 12px;
+ background: var(--bg-panel);
+ border-bottom: 1px solid var(--border);
+ flex-shrink: 0;
+    }
+
+    .term-ctrl-btn {
+ display: flex;
+ align-items: center;
+ gap: 4px;
+ padding: 3px 10px;
+ border-radius: var(--radius);
+ border: 1px solid var(--border);
+ background: var(--bg-input);
+ color: var(--text-secondary);
+ font-family: var(--font-ui);
+ font-size:12px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: all .12s;
+    }
+
+    .term-ctrl-btn:hover {
+ border-color: #F97316;
+ color: var(--error);
+    }
+
+    .term-status {
+ font-size:12px;
+ font-family: var(--font-mono);
+ margin-left: auto;
+    }
+
+    .term-status.running {
+ color: var(--primary);
+    }
+
+    .term-status.stopped {
+ color: var(--text-secondary);
+    }
+
+
+    /* ══ ADDED v2: STEMbot animations & UI polish ══ */
+
+    /* Logo image float + glow */
+    .logo img {
+ box-shadow: 0 0 16px rgba(44,40,114,.10), 0 0 32px rgba(44,40,114,.10);
+    }
+
+
+    /* Pulse ring around logo */
+    .logo-img-wrap {
+ position: relative;
+ display: inline-block;
+    }
+
+    .logo-img-wrap::after {
+ content: '';
+ position: absolute;
+ inset: -4px;
+ border-radius:12px;
+ border: 1.5px solid rgba(44,40,114,.10);
+ pointer-events: none;
+    }
+
+
+    /* Header neon underline (replaces old one) */
+    #header::after {
+ background: var(--accent) !important;
+ opacity: 0.5 !important;
+    }
+
+    /* Bot typing indicator in header */
+    .bot-typing-hint {
+ display: flex;
+ align-items: center;
+ gap: 5px;
+ padding: 3px 9px;
+ border-radius:12px;
+ background: rgba(44,40,114,.10);
+ border: 1px solid rgba(44,40,114,.10);
+ font-size: 12px;
+ color: var(--text-secondary);
+ font-family: var(--font-code);
+ margin-left: 6px;
+    }
+
+    .typing-dots {
+ display: flex;
+ gap: 3px;
+    }
+
+    .typing-dots span {
+ width: 4px;
+ height: 4px;
+ border-radius: 50%;
+ background: var(--accent);
+    }
+
+    .typing-dots span:nth-child(2) {
+ animation-delay: .2s;
+    }
+
+    .typing-dots span:nth-child(3) {
+ animation-delay: .4s;
+    }
+
+
+    /* Status as pill */
+    .status-pill {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ padding: 4px 10px;
+ border-radius:12px;
+ background: rgba(16, 185, 129, 0.06);
+ border: 1px solid rgba(16, 185, 129, 0.15);
+    }
+
+    /* Logo subtitle */
+    .logo-sub {
+ font-size: 12px;
+ color: var(--text-secondary);
+ font-family: var(--font-code);
+    }
+
+    /* STEMbot sidebar mascot panel */
+    .bot-side-panel {
+ padding: 14px 14px 10px;
+ border-bottom: 1px solid var(--border);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 6px;
+    }
+
+    .bot-canvas-wrap {
+ width: 90px;
+ height: 90px;
+    }
+
+
+    #bot-canvas {
+ display: block;
+ border-radius:8px;
+ width: 90px;
+ height: 90px;
+    }
+
+    /* Code ticker under bot */
+
+    /* Sidebar label tweak */
+    .sidebar-label {
+ display: flex;
+ align-items: center;
+ gap: 5px;
+    }
+
+    /* AI card glow on hover */
+    .ai-status-card {
+ transition: border-color 0.2s, box-shadow 0.2s;
+ cursor: default;
+    }
+
+    .ai-status-card:hover {
+ border-color: rgba(44,40,114,.10);
+ box-shadow: 0 0 16px rgba(44,40,114,.10);
+    }
+
+    .ai-online-dot {
+ width: 6px;
+ height: 6px;
+ border-radius: 50%;
+ background: #F97316;
+ box-shadow: 0 0 6px #F97316;
+ flex-shrink: 0;
+    }
+
+    .ai-status-icon {
+    }
+
+
+    /* Snippet item hover glow */
+    .snippet-item {
+ border: 1px solid transparent;
+ transition: all 0.12s;
+    }
+
+    .snippet-item:hover {
+ border-color: rgba(44,40,114,.10);
+ transform: translateX(2px);
+    }
+
+    /* Library chips */
+    .lib-chip {
+ display: inline-block;
+ background: var(--bg-input);
+ border: 1px solid var(--border);
+ border-radius: 3px;
+ padding: 1px 6px;
+ margin: 2px;
+ font-size: 12px;
+ color: var(--text-secondary);
+ cursor: pointer;
+ transition: all 0.12s;
+ font-family: var(--font-mono);
+    }
+
+    .lib-chip:hover {
+ border-color: var(--accent);
+ color: var(--accent);
+ background: rgba(44,40,114,.10);
+    }
+
+    /* Run button shimmer */
+    .btn-run {
+ position: relative;
+ overflow: hidden;
+    }
+
+    .btn-run::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: rgba(255, 255, 255, 0.15);
+ transform: translateX(-100%);
+ transition: transform 0.4s;
+    }
+
+    .btn-run:hover::before {
+ transform: translateX(100%);
+    }
+
+    /* Agentic button shimmer */
+    .btn-agentic {
+ position: relative;
+ overflow: hidden;
+    }
+
+    .btn-agentic::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: rgba(255, 255, 255, 0.12);
+ transform: translateX(-100%);
+ transition: transform 0.4s;
+    }
+
+    .btn-agentic:hover::before {
+ transform: translateX(100%);
+    }
+
+    /* Active tab neon glow */
+    .out-tab.active::after {
+ content: '';
+ position: absolute;
+ bottom: -1px;
+ left: 0;
+ right: 0;
+ height: 1px;
+ background: var(--accent);
+ box-shadow: 0 0 8px var(--accent);
+    }
+
+    .out-tab {
+ position: relative;
+    }
+
+    /* Pane title dot blink */
+    .pane-title-dot {
+    }
+
+
+    /* Loader shows STEMbot image */
+    .loader-bot-wrap {
+ position: relative;
+ width: 52px;
+ height: 52px;
+    }
+
+    .loader-bot-wrap img {
+ width: 52px;
+ height: 52px;
+ object-fit: contain;
+ border-radius:8px;
+ box-shadow: 0 0 20px rgba(44,40,114,.10);
+    }
+
+    .loader-bot-fallback {
+ width: 52px;
+ height: 52px;
+ border: 3px solid var(--border);
+ border-top-color: var(--primary);
+ border-radius: 50%;
+    }
+
+    /* Kbd hint */
+    .kbd-hint {
+ font-size: 12px;
+ color: var(--text-secondary);
+ font-family: var(--font-code);
+ padding: 2px 6px;
+ border: 1px solid var(--border);
+ border-radius: 3px;
+ background: var(--bg-panel);
+    }
+
+    /* Agentic bot icon */
+    .agentic-bot-icon {
+ width: 26px;
+ height: 26px;
+ object-fit: contain;
+ border-radius:8px;
+ box-shadow: 0 0 10px #FFF8ED;
+ flex-shrink: 0;
+    }
+
+    .agentic-bot-fallback {
+ display: none;
+ font-size:18px;
+ flex-shrink: 0;
+    }
+
+    /* Chat header bot image */
+    .chat-header-bot {
+ display: flex;
+ align-items: center;
+ gap: 7px;
+    }
+
+    .chat-header-bot img {
+ width: 22px;
+ height: 22px;
+ object-fit: contain;
+ border-radius: 5px;
+    }
+
+    /* Empty state bot float */
+    .empty-bot {
+ border-radius: 8px;
+    }
+
+    /* Stat rows */
+    .stat-row {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 2px 0;
+ font-size:12px;
+ color: var(--text-secondary);
+    }
+
+    .stat-val {
+ font-family: var(--font-mono);
+ font-weight: 700;
+ font-size:12px;
+    }
+
+    /* Toast fade-out */
+    .toast {
+ transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .toast.fade-out {
+ opacity: 0;
+ transform: translateX(20px);
+    }
+
+    /* term-line.ok */
+    .term-line.ok {
+ color: var(--success);
+    }
+
+    /* Term ctrl btn colours */
+    .term-ctrl-btn.stop:hover {
+ border-color: #F97316;
+ color: var(--error);
+    }
+
+    .term-ctrl-btn.clear:hover {
+ border-color: #F97316;
+ color: var(--level3);
+    }
+
+    /* TERMINAL_EMPTY_HTML defined in JS now — just styling */
+
+
+    /* CM styles moved to after CDN */
+  </style>
+ <!-- CodeMirror syntax highlighting -->
+ <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css"/>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/comment/comment.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.js"></script>
+ <style>
+   /* ══════════════════════════════════════════════════════════
+ CODEMIRROR COMPLETE DARK OVERRIDE — loads AFTER CDN CSS
+ so every rule wins with full specificity + !important
+   ══════════════════════════════════════════════════════════ */
+
+    /* ── Layout wrappers ── */
+    #code-editor-wrap {
+ flex: 1;
+ overflow: hidden;
+ position: relative;
+ display: flex;
+ flex-direction: column;
+ background: #FAFBFF;
+    }
+
+    #code-editor {
+ display: none !important;
+    }
+
+    /* ── Main CM container — nuke ALL white backgrounds ── */
+    .CodeMirror,
+    .CodeMirror *,
+    .CodeMirror-wrap,
+    .CodeMirror-lines,
+    .CodeMirror-code,
+    .CodeMirror-line,
+    .CodeMirror-sizer,
+    .CodeMirror-gutter-filler,
+    .CodeMirror-scrollbar-filler {
+ background: #FAFBFF !important;
+    }
+
+    /* ── Explicit CM element styles ── */
+    .CodeMirror {
+ flex: 1;
+ height: 100% !important;
+ color: #0F172B !important;
+ font-family: 'JetBrains Mono', monospace !important;
+ font-size:14px !important;
+ line-height: 1.7 !important;
+ padding: 0 !important;
+ border: none !important;
+ border-radius: 0 !important;
+ background: #FAFBFF !important;
+    }
+
+    /* Syntax tokens on the SOP blue ramp — all >= 4.5:1 on the light canvas. */
+    .CodeMirror .cm-keyword  { color:#2C2872; font-weight:600; }
+    .CodeMirror .cm-atom,
+    .CodeMirror .cm-number   { color:#4537CB; }
+    .CodeMirror .cm-def,
+    .CodeMirror .cm-variable-2,
+    .CodeMirror .cm-property { color:#382FA4; }
+    .CodeMirror .cm-string,
+    .CodeMirror .cm-string-2 { color:#5145E6; }
+    .CodeMirror .cm-comment  { color:#535865; font-style:italic; }
+    .CodeMirror .cm-builtin,
+    .CodeMirror .cm-tag      { color:#4537CB; }
+    .CodeMirror .cm-operator,
+    .CodeMirror .cm-punctuation,
+    .CodeMirror .cm-meta     { color:#535865; }
+    .CodeMirror .cm-variable { color:#0F172B; }
+    .CodeMirror-cursor       { border-left:2px solid #2C2872 !important; }
+    .CodeMirror-selected     { background:#E0E6FF !important; }
+
+    .CodeMirror-scroll {
+ background: #FAFBFF !important;
+ padding-bottom: 30px;
+    }
+
+    .CodeMirror-lines {
+ padding: 20px 0 !important;
+ background: #FAFBFF !important;
+    }
+
+    .CodeMirror pre.CodeMirror-line,
+    .CodeMirror pre.CodeMirror-line-like {
+ background: transparent !important;
+ font-family: 'JetBrains Mono', monospace !important;
+    }
+
+    /* ── Gutters (line numbers column) ── */
+    .CodeMirror-gutters {
+ background: #FFFFFF !important;
+ border-right: 1px solid #E0E0E0 !important;
+ color: #535865 !important;
+ min-width: 48px;
+    }
+
+    .CodeMirror-gutter,
+    .CodeMirror-gutter-wrapper {
+ background: #FFFFFF !important;
+    }
+
+    .CodeMirror-linenumber {
+ color: #535865 !important;
+ padding: 0 10px 0 6px !important;
+ font-size:12px !important;
+ min-width: 30px;
+    }
+
+    /* ── Cursor & selection ── */
+    .CodeMirror-cursor {
+ border-left: 2px solid #F97316 !important;
+    }
+
+    .CodeMirror-selected,
+    .CodeMirror-focused .CodeMirror-selected {
+ background: rgba(44,40,114,.10) !important;
+    }
+
+    .CodeMirror-selectionBackground {
+ background: rgba(44,40,114,.10) !important;
+    }
+
+    /* ── Active line ── */
+    .CodeMirror-activeline-background {
+ background: rgba(255, 255, 255, 0.025) !important;
+    }
+
+    .CodeMirror-activeline .CodeMirror-gutter-background,
+    .CodeMirror-activeline-gutter .CodeMirror-gutter-background {
+ background: rgba(44,40,114,.10) !important;
+    }
+
+    /* ── Matching brackets ── */
+    .CodeMirror-matchingbracket {
+ color: var(--primary) !important;
+ text-decoration: underline;
+ font-weight: bold;
+ background: rgba(44,40,114,.10) !important;
+    }
+
+    /* ── Scrollbars ── */
+    .CodeMirror-vscrollbar,
+    .CodeMirror-hscrollbar {
+ background: #FAFBFF !important;
+    }
+
+    .CodeMirror-vscrollbar::-webkit-scrollbar,
+    .CodeMirror-hscrollbar::-webkit-scrollbar {
+ width: 6px;
+ height: 6px;
+    }
+
+    .CodeMirror-vscrollbar::-webkit-scrollbar-track,
+    .CodeMirror-hscrollbar::-webkit-scrollbar-track {
+ background: transparent;
+    }
+
+    .CodeMirror-vscrollbar::-webkit-scrollbar-thumb,
+    .CodeMirror-hscrollbar::-webkit-scrollbar-thumb {
+ background: #E0E0E0;
+ border-radius: 3px;
+    }
+
+    /* ── Token colours — Dracula palette ── */
+    .CodeMirror .cm-keyword,
+    .cm-keyword {
+ color: #2C2872 !important;
+ font-weight: 600 !important;
+    }
+
+    .CodeMirror .cm-def,
+    .cm-def {
+ color: var(--primary) !important;
+    }
+
+    .CodeMirror .cm-variable,
+    .cm-variable {
+ color: #0F172B !important;
+    }
+
+    .CodeMirror .cm-variable-2,
+    .cm-variable-2 {
+ color: #4537CB !important;
+    }
+
+    .CodeMirror .cm-variable-3,
+    .CodeMirror .cm-type,
+    .cm-variable-3,
+    .cm-type {
+ color: var(--primary) !important;
+    }
+
+    .CodeMirror .cm-property,
+    .cm-property {
+ color: #4537CB !important;
+    }
+
+    .CodeMirror .cm-operator,
+    .cm-operator {
+ color: #2C2872 !important;
+    }
+
+    .CodeMirror .cm-number,
+    .cm-number {
+ color: #5145E6 !important;
+    }
+
+    .CodeMirror .cm-string,
+    .cm-string {
+ color: var(--primary) !important;
+    }
+
+    .CodeMirror .cm-string-2,
+    .cm-string-2 {
+ color: var(--primary) !important;
+    }
+
+    .CodeMirror .cm-comment,
+    .cm-comment {
+ color: #535865 !important;
+ font-style: italic !important;
+    }
+
+    .CodeMirror .cm-atom,
+    .cm-atom {
+ color: #5145E6 !important;
+    }
+
+    .CodeMirror .cm-builtin,
+    .cm-builtin {
+ color: #4537CB !important;
+ font-weight: 600 !important;
+    }
+
+    .CodeMirror .cm-tag,
+    .cm-tag {
+ color: #2C2872 !important;
+    }
+
+    .CodeMirror .cm-attribute,
+    .cm-attribute {
+ color: var(--primary) !important;
+    }
+
+    .CodeMirror .cm-header,
+    .cm-header {
+ color: #5145E6 !important;
+ font-weight: bold !important;
+    }
+
+    .CodeMirror .cm-link,
+    .cm-link {
+ color: #4537CB !important;
+ text-decoration: underline;
+    }
+
+    .CodeMirror .cm-error,
+    .cm-error {
+ background: rgba(255, 85, 85, 0.15) !important;
+ color: #B42318 !important;
+    }
+
+    .CodeMirror .cm-meta,
+    .cm-meta {
+ color: #0F172B !important;
+    }
+
+    /* ── Dracula theme specific background override ── */
+    .cm-s-dracula.CodeMirror,
+    .CodeMirror .CodeMirror-gutters,
+    .CodeMirror .CodeMirror-cursor {
+ background: #FAFBFF !important;
+ border-color: #E0E0E0 !important;
+    }
+  </style>
+
+</head>
+
+<body>
+
+ <!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+ <div id="header">
+   <div class="logo">
+     <div class="logo-img-wrap">
+       <img src="{{ url_for('static', filename='stembot_coder.png') }}"
+ style="width:38px;height:38px;object-fit:contain;border-radius:8px;"alt="STEMbotix"
+ onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+       <div class="logo-icon"style="display:none;"></div>
+     </div>
+     <div>
+       <div class="logo-text wordmark"><i>STEM</i>botix</div>
+       <div class="logo-sub">Programming Lab</div>
+     </div>
+     <div class="bot-typing-hint">
+       <div class="typing-dots"><span></span><span></span><span></span></div>
+ coding…
+      </div>
+   </div>
+
+   <div class="header-center">
+     <button class="lang-btn active"data-lang="python"onclick="setLanguage('python')">
+       <span class="lang-dot"></span>Python
+      </button>
+     <button class="lang-btn"data-lang="javascript"onclick="setLanguage('javascript')">
+       <span class="lang-dot"></span>JS
+      </button>
+     <button class="lang-btn"data-lang="c"onclick="setLanguage('c')">
+       <span class="lang-dot"></span>C
+      </button>
+     <button class="lang-btn"data-lang="cpp"onclick="setLanguage('cpp')">
+       <span class="lang-dot"></span>C++
+      </button>
+   </div>
+
+   <div class="header-actions">
+     <div class="status-pill">
+       <div class="status-dot"id="status-dot"></div>
+       <span style="font-size:12px;font-family:var(--font-code);"id="status-label">Connected</span>
+     </div>
+     <button class="btn"onclick="toggleChat()">AI Chat</button>
+   </div>
+ </div>
+
+ <!-- ═══════════════════════════ APP ═══════════════════════════ -->
+ <div id="app">
+
+   <!-- ── Sidebar ── -->
+   <div id="sidebar">
+     <!-- STEMbot mascot animation -->
+     <div class="bot-side-panel">
+       <div class="bot-canvas-wrap">
+         <canvas id="bot-canvas"width="90"height="90"></canvas>
+       </div>
+     </div>
+
+     <!-- AI Engine (auto-selected by backend) -->
+     <div class="sidebar-section">
+       <div class="sidebar-label">AI Engine</div>
+       <div class="ai-status-card">
+         <span class="ai-status-icon"></span>
+         <div class="ai-status-info">
+           <div class="ai-status-name"id="current-model-name">STEMbot Coder</div>
+           <div class="ai-status-desc"id="current-model-desc">Ready to build &amp; debug</div>
+         </div>
+         <div class="ai-online-dot"></div>
+       </div>
+     </div>
+
+     <!-- Snippets Library -->
+     <div class="sidebar-section">
+       <div class="sidebar-label">Quick Start</div>
+
+       <div class="snippet-item"onclick="loadSnippet('hello')"><span class="si"></span>Hello World</div>
+       <div class="snippet-item"onclick="loadSnippet('fibonacci')"><span class="si"></span>Fibonacci</div>
+       <div class="snippet-item"onclick="loadSnippet('sort')"><span class="si"></span>Sorting Algorithm</div>
+       <div class="snippet-item"onclick="loadSnippet('file_io')"><span class="si"></span>File I/O</div>
+       <div class="snippet-item"onclick="loadSnippet('class')"><span class="si"></span>OOP Class</div>
+       <div class="snippet-item"onclick="loadSnippet('api')"><span class="si"></span>API Request</div>
+       <div class="snippet-item"onclick="loadSnippet('matrix')"><span class="si"></span>Matrix Ops</div>
+       <div class="snippet-item"onclick="loadSnippet('recursion')"><span class="si"></span>Recursion</div>
+     </div>
+
+     <!-- Libraries -->
+     <div class="sidebar-section">
+       <div class="sidebar-label"id="libs-label">Popular Libraries</div>
+       <div id="libs-list"style="font-size:12px;color:var(--text-secondary);line-height:2;padding:0 2px;"></div>
+     </div>
+
+     <!-- Session Stats -->
+     <div class="sidebar-section"style="margin-top:auto;">
+       <div class="sidebar-label">Session</div>
+       <div class="stat-row">Runs <span class="stat-val"id="stat-runs"style="color:var(--primary)">0</span></div>
+       <div class="stat-row">AI Calls <span class="stat-val"id="stat-ai"style="color:var(--primary)">0</span></div>
+       <div class="stat-row">Agentic <span class="stat-val"id="stat-agentic"style="color:var(--level4)">0</span>
+       </div>
+     </div>
+   </div>
+
+   <!-- ── Main ── -->
+   <div id="main">
+     <!-- Toolbar -->
+     <div id="toolbar">
+       <button class="btn btn-run"onclick="runCode()">▶ Run</button>
+       <button class="btn btn-agentic"onclick="showAgentBar()">STEMbot Coder</button>
+       <button class="btn btn-fix"onclick="fixCode()">Fix Code</button>
+       <button class="btn btn-explain"onclick="explainCode()">Explain</button>
+       <button class="btn"onclick="clearCode()">Clear</button>
+       <button class="btn"onclick="copyCode()">Copy</button>
+       <div class="spacer"></div>
+       <span class="kbd-hint">Ctrl+↵ Run</span>
+     </div>
+
+     <!-- Work area -->
+     <div id="work-area">
+       <!-- Editor -->
+       <div id="editor-pane">
+         <div class="pane-header">
+           <div class="pane-title">
+             <div class="pane-title-dot"></div>
+             <span id="editor-lang-title">main.py</span>
+           </div>
+           <div style="font-size:12px;color:var(--text-secondary)"id="line-count">0 lines</div>
+         </div>
+         <div id="code-editor-wrap"style="flex:1;overflow:hidden;position:relative;">
+           <textarea id="code-editor"spellcheck="false"
+ placeholder="# Write your code here, or use STEMbot Coder to generate it..."></textarea>
+         </div>
+         <div class="loader-overlay"id="editor-loader"style="display:none;">
+           <div class="loader-bot-wrap">
+             <img src="{{ url_for('static', filename='stembot_coder.png') }}"alt="Loading"
+ onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+             <div class="loader-bot-fallback"style="display:none;"></div>
+           </div>
+           <div class="loader-text"id="loader-text">STEMbot Coder is generating…</div>
+         </div>
+       </div>
+
+       <!-- Output -->
+       <div id="output-pane">
+         <div id="output-tabs">
+           <div class="out-tab active"data-tab="output"onclick="switchTab('output')">Output</div>
+           <div class="out-tab"data-tab="terminal"onclick="switchTab('terminal')">Terminal</div>
+           <div class="out-tab"data-tab="agentic"onclick="switchTab('agentic')">AI Log</div>
+           <div class="out-tab"data-tab="explain"onclick="switchTab('explain')">Explain</div>
+         </div>
+
+         <!-- Output / Agentic / Explain content -->
+         <div id="output-content">
+           <div class="empty-state">
+             <img src="{{ url_for('static', filename='stembot_coder.png') }}"class="empty-bot"
+ style="width:68px;height:68px;object-fit:contain;opacity:0.18;"alt=""
+ onerror="this.style.display='none';">
+             <div class="empty-icon"></div>
+             <div class="empty-text">Run code or use STEMbot Coder<br>to see output here</div>
+             <div style="font-size:12px;color:var(--text-dim);font-family:var(--font-code);">Ctrl+Enter · Tab · ▶ Run
+              </div>
+           </div>
+         </div>
+
+         <!-- Interactive Terminal (shown when Terminal tab active) -->
+         <div id="terminal-pane">
+           <div class="term-controls">
+             <button class="term-ctrl-btn"onclick="termRun()"id="term-run-btn">▶ Run in Terminal</button>
+             <button class="term-ctrl-btn stop"onclick="termKill()">■ Stop</button>
+             <button class="term-ctrl-btn clear"onclick="termClear()">Clear</button>
+             <span class="term-status stopped"id="term-status">● Stopped</span>
+           </div>
+           <div id="terminal-screen"></div>
+           <div id="terminal-input-row">
+             <span class="term-prompt">›</span>
+             <input type="text"id="terminal-user-input"placeholder="Type your input and press Enter…"
+ onkeydown="termKey(event)"autocomplete="off"spellcheck="false"disabled />
+             <button class="term-send-btn"id="term-send-btn"onclick="termSend()"disabled>Enter</button>
+           </div>
+         </div>
+
+       </div><!-- /output-pane -->
+     </div>
+
+     <!-- Agentic Bar -->
+     <div id="agentic-bar"style="display:none;">
+       <img src="{{ url_for('static', filename='stembot_coder.png') }}"class="agentic-bot-icon"alt="STEMbot"
+ onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+       <span class="agentic-bot-fallback"></span>
+       <input type="text"id="agentic-input"
+ placeholder="Describe what STEMbot Coder should build… e.g. 'binary search tree with insert and delete'"
+ onkeydown="agentKey(event)"/>
+       <button class="btn btn-agentic"onclick="runAgentic()">Generate & Run</button>
+       <button class="btn"onclick="generateOnly()">Generate Only</button>
+       <button class="btn"onclick="hideAgentBar()"style="padding:6px 10px;"></button>
+     </div>
+   </div>
+
+   <!-- Chat Panel -->
+   <div id="chat-panel">
+     <div class="chat-header">
+       <div class="chat-header-bot">
+         <img src="{{ url_for('static', filename='stembot_coder.png') }}"alt="STEMbot"
+ style="width:22px;height:22px;object-fit:contain;border-radius:5px;"onerror="this.style.display='none';">
+ STEMbot Coder
+        </div>
+       <button class="btn"onclick="toggleChat()"style="padding:2px 8px;font-size:12px;"></button>
+     </div>
+     <div id="chat-messages">
+       <div class="chat-msg ai">Hi! I'm STEMbot Coder — your AI programming buddy. Ask me anything about code!</div>
+     </div>
+     <div class="chat-input-row">
+       <input type="text"id="chat-input"placeholder="Ask a question..."onkeydown="chatKey(event)"/>
+       <button class="btn btn-primary"onclick="sendChat()"style="padding:6px 12px;">↑</button>
+     </div>
+   </div>
+
+ </div>
+
+ <!-- Toast container -->
+ <div id="toast-container"></div>
+
+ <script>
+   // ═══════════════════════════════════════════════════════════
+    // STEMbotix Programming Lab — Frontend Logic
+    // ═══════════════════════════════════════════════════════════
+
+    // Detect backend API URL based on environment (matches app.js pattern)
+ function getLabAPI() {
+ if (location.hostname === '127.0.0.1'|| location.hostname === 'localhost') {
+ return 'http://localhost:8123';
+      }
+      // Production: use relative URL — Flask proxy forwards /api/* → backend:8123/api/*
+ return '';  // empty string so paths like '/api/...'work as relative URLs
+    }
+ const API = getLabAPI();
+
+ let currentLang = 'python';
+ let stats = { runs: 0, ai: 0, agentic: 0 };
+ let chatHistory = [];
+ let streamBuffer = '';
+
+ const EXTS = { python: 'main.py', javascript: 'main.js', c: 'main.c', cpp: 'main.cpp'};
+
+    // Fix: TERMINAL_EMPTY_HTML was undefined in original
+ const TERMINAL_EMPTY_HTML = '<span class="term-line sys"id="terminal-empty">STEMbotix Terminal — press ▶ Run in Terminal to start</span>';
+
+    {% raw %}
+    // ── Snippets ────────────────────────────────────────────────
+ const SNIPPETS = {
+ python: {
+ hello: `# Hello World in Python
+print("Hello, STEMbotix! ")
+name = input("Enter your name: ")
+print(f"Welcome to the Lab, {name}!")`,
+ fibonacci: `# Fibonacci Sequence
+def fibonacci(n):
+    """Generate Fibonacci sequence up to n terms."""
+ a, b = 0, 1
+ result = []
+ for _ in range(n):
+ result.append(a)
+ a, b = b, a + b
+ return result
+
+n = 10
+fib = fibonacci(n)
+print(f"Fibonacci ({n} terms): {fib}")
+print(f"Sum: {sum(fib)}")`,
+ sort: `# Sorting Algorithms Comparison
+import time, random
+
+def bubble_sort(arr):
+ n = len(arr)
+ for i in range(n):
+ for j in range(n - i - 1):
+ if arr[j] >arr[j+1]:
+ arr[j], arr[j+1] = arr[j+1], arr[j]
+ return arr
+
+def quick_sort(arr):
+ if len(arr) <= 1:
+ return arr
+ pivot = arr[len(arr)//2]
+ left = [x for x in arr if x < pivot]
+ mid  = [x for x in arr if x == pivot]
+ right= [x for x in arr if x >pivot]
+ return quick_sort(left) + mid + quick_sort(right)
+
+data = random.sample(range(1000), 20)
+print("Original:", data)
+print("Bubble:  ", bubble_sort(data[:]))
+print("Quick:   ", quick_sort(data[:]))`,
+ file_io: `# File I/O Operations
+import os, json
+
+# Write JSON data
+data = {"name": "STEMbotix", "version": "1.0", "features": ["Python","JS","C","C++"]}
+with open("/tmp/lab_data.json", "w") as f:
+ json.dump(data, f, indent=2)
+print("File written")
+
+# Read it back
+with open("/tmp/lab_data.json", "r") as f:
+ loaded = json.load(f)
+print("File read:", loaded)
+print("Features:", ", ".join(loaded["features"]))`,
+ class: `# Object-Oriented Programming
+class Shape:
+ def __init__(self, color="white"):
+ self.color = color
+ def area(self): return 0
+ def __repr__(self): return f"{self.__class__.__name__}({self.color}, area={self.area():.2f})"class Circle(Shape):
+ def __init__(self, radius, color="blue"):
+ super().__init__(color)
+ self.radius = radius
+ def area(self): return 3.14159 * self.radius ** 2
+
+class Rectangle(Shape):
+ def __init__(self, w, h, color="red"):
+ super().__init__(color)
+ self.width, self.height = w, h
+ def area(self): return self.width * self.height
+
+shapes = [Circle(5), Circle(3, "green"), Rectangle(4, 6), Rectangle(10, 2, "yellow")]
+for s in shapes:
+ print(s)
+print(f"Total area: {sum(s.area() for s in shapes):.2f}")`,
+ api: `# HTTP API Request
+import urllib.request, json
+
+url = "https://jsonplaceholder.typicode.com/posts/1"try:
+ with urllib.request.urlopen(url, timeout=5) as resp:
+ data = json.loads(resp.read())
+ print("API Response:")
+ print(f"Title: {data['title']}")
+ print(f"Body:  {data['body'][:80]}...")
+except Exception as e:
+ print(f"Error: {e}")`,
+ matrix: `# Matrix Operations (without numpy)
+def mat_mul(A, B):
+ rows_A, cols_A = len(A), len(A[0])
+ cols_B = len(B[0])
+ C = [[0]*cols_B for _ in range(rows_A)]
+ for i in range(rows_A):
+ for j in range(cols_B):
+ for k in range(cols_A):
+ C[i][j] += A[i][k] * B[k][j]
+ return C
+
+A = [[1,2,3],[4,5,6]]
+B = [[7,8],[9,10],[11,12]]
+C = mat_mul(A, B)
+print("A × B =")
+for row in C:
+ print("", row)`,
+ recursion: `# Recursive Algorithms
+def factorial(n):
+ return 1 if n <= 1 else n * factorial(n-1)
+
+def power(base, exp):
+ if exp == 0: return 1
+ if exp % 2 == 0:
+ half = power(base, exp//2)
+ return half * half
+ return base * power(base, exp-1)
+
+def flatten(lst):
+ result = []
+ for item in lst:
+ if isinstance(item, list): result.extend(flatten(item))
+ else: result.append(item)
+ return result
+
+print("Factorials:", [factorial(i) for i in range(1,10)])
+print("2^10 =", power(2,10))
+print("Flatten:", flatten([1,[2,[3,4]],[5,6,[7,[8,9]]]]))`
+      },
+ javascript: {
+ hello: `// Hello World in JavaScript (Node.js)
+console.log("Hello, STEMbotix! ");
+const readline = require('readline');
+const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+rl.question("Enter your name: ", (name) =>{
+ console.log(\`Welcome to the Lab, \${name}!\`);
+ rl.close();
+});`,
+ fibonacci: `// Fibonacci with memoization
+function fibonacci(n, memo = {}) {
+ if (n in memo) return memo[n];
+ if (n <= 1) return n;
+ memo[n] = fibonacci(n-1, memo) + fibonacci(n-2, memo);
+ return memo[n];
+}
+
+const results = Array.from({length: 15}, (_, i) =>fibonacci(i));
+console.log("Fibonacci:", results);
+console.log("Sum:", results.reduce((a, b) =>a + b, 0));`,
+ sort: `// Sorting Algorithms
+const arr = Array.from({length:10}, () =>Math.floor(Math.random()*100));
+console.log("Original:", arr);
+
+const bubbleSort = a =>{
+ const arr = [...a];
+ for(let i=0;i<arr.length;i++)
+ for(let j=0;j<arr.length-i-1;j++)
+ if(arr[j]>arr[j+1]) [arr[j],arr[j+1]]=[arr[j+1],arr[j]];
+ return arr;
+};
+
+const quickSort = a =>a.length<=1?a:[
+  ...quickSort(a.slice(1).filter(x=>x<=a[0])),
+ a[0],
+  ...quickSort(a.slice(1).filter(x=>x>a[0]))
+];
+
+console.log("Bubble:", bubbleSort(arr));
+console.log("Quick:", quickSort(arr));`,
+ class: `// ES6 Classes & Inheritance
+class Animal {
+ constructor(name, sound) { this.name=name; this.sound=sound; }
+ speak() { return \`\${this.name} says \${this.sound}!\`; }
+ toString() { return \`Animal(\${this.name})\`; }
+}
+class Dog extends Animal {
+ constructor(name) { super(name, "Woof"); this.tricks=[]; }
+ learn(trick) { this.tricks.push(trick); return this; }
+ showTricks() { return \`\${this.name} knows: \${this.tricks.join(", ")}\`; }
+}
+
+const dog = new Dog("Rex");
+dog.learn("sit").learn("shake").learn("roll over");
+console.log(dog.speak());
+console.log(dog.showTricks());`,
+ recursion: `// Recursive Functions in JS
+const factorial = n =>n <= 1 ? 1 : n * factorial(n-1);
+const flatten = arr =>arr.reduce((acc, val) =>
+ Array.isArray(val) ? acc.concat(flatten(val)) : [...acc, val], []);
+const deepClone = obj =>JSON.parse(JSON.stringify(obj));
+
+console.log("Factorials:", Array.from({length:8},(_,i)=>factorial(i+1)));
+console.log("Flatten:", flatten([1,[2,[3,[4,[5]]]]]));
+
+const obj = {a:1,b:{c:2,d:[3,4]}};
+const clone = deepClone(obj);
+clone.b.c = 999;
+console.log("Original:", JSON.stringify(obj));
+console.log("Clone:   ", JSON.stringify(clone));`,
+ file_io: `// Node.js File System
+const fs = require('fs');
+const path = '/tmp/stembotix_test.json';
+const data = { lab: "STEMbotix", langs: ["Python","JS","C","C++"], version: 2 };
+
+fs.writeFileSync(path, JSON.stringify(data, null, 2));
+console.log("Written to", path);
+
+const loaded = JSON.parse(fs.readFileSync(path, 'utf8'));
+console.log("Read back:", loaded);
+console.log("Languages:", loaded.langs.join("| "));
+fs.unlinkSync(path);
+console.log("File cleaned up");`,
+ api: `// HTTP GET Request in Node.js
+const https = require('https');
+const url = 'https://jsonplaceholder.typicode.com/todos/1';
+
+https.get(url, res =>{
+ let data = '';
+ res.on('data', chunk =>data += chunk);
+ res.on('end', () =>{
+ const json = JSON.parse(data);
+ console.log("API Response:");
+ console.log("ID:        ", json.id);
+ console.log("Title:     ", json.title);
+ console.log("Completed: ", json.completed);
+  });
+}).on('error', err =>console.error("Error:", err.message));`,
+ matrix: `// Matrix Operations in JS
+const matMul = (A, B) =>A.map(row =>
+ B[0].map((_, j) =>row.reduce((sum, _, k) =>sum + A[row.indexOf(row[k])][k] * B[k][j], 0))
+);
+
+const matMulCorrect = (A, B) =>{
+ const rows = A.length, cols = B[0].length, n = B.length;
+ return Array.from({length:rows}, (_, i) =>
+ Array.from({length:cols}, (_, j) =>
+ Array.from({length:n}, (_, k) =>A[i][k] * B[k][j]).reduce((a,b)=>a+b)));
+};
+
+const A = [[1,2],[3,4]];
+const B = [[5,6],[7,8]];
+const C = matMulCorrect(A, B);
+console.log("A =", JSON.stringify(A));
+console.log("B =", JSON.stringify(B));
+console.log("A×B =", JSON.stringify(C));`
+      },
+ c: {
+ hello: `#include <stdio.h>
+int main() {
+ char name[50];
+ printf("Hello, STEMbotix! \\n");
+ printf("Enter your name: ");
+ scanf("%49s", name);
+ printf("Welcome to the Lab, %s!\\n", name);
+ return 0;
+}`,
+ fibonacci: `#include <stdio.h>
+long long fibonacci(int n) {
+ if (n <= 1) return n;
+ long long a = 0, b = 1, c;
+ for (int i = 2; i <= n; i++) {
+ c = a + b; a = b; b = c;
+    }
+ return b;
+}
+int main() {
+ printf("Fibonacci sequence:\\n");
+ for (int i = 0; i < 15; i++) {
+ printf("F(%2d) = %lld\\n", i, fibonacci(i));
+    }
+ return 0;
+}`,
+ sort: `#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+void bubble_sort(int arr[], int n) {
+ for (int i = 0; i < n-1; i++)
+ for (int j = 0; j < n-i-1; j++)
+ if (arr[j] >arr[j+1]) { int t=arr[j]; arr[j]=arr[j+1]; arr[j+1]=t; }
+}
+
+int cmp(const void *a, const void *b) { return (*(int*)a - *(int*)b); }
+
+int main() {
+ int n = 10, arr[10], arr2[10];
+ srand(42);
+ for (int i = 0; i < n; i++) arr2[i] = arr[i] = rand() % 100;
+ printf("Original: ");
+ for (int i = 0; i < n; i++) printf("%d ", arr[i]);
+ bubble_sort(arr, n);
+ printf("\\nBubble:   ");
+ for (int i = 0; i < n; i++) printf("%d ", arr[i]);
+ qsort(arr2, n, sizeof(int), cmp);
+ printf("\\nqsort:    ");
+ for (int i = 0; i < n; i++) printf("%d ", arr2[i]);
+ printf("\\n");
+ return 0;
+}`,
+ class: `#include <stdio.h>
+#include <math.h>
+
+typedef struct { double x, y; } Point;
+typedef struct { Point center; double radius; } Circle;
+typedef struct { Point origin; double width, height; } Rect;
+
+double circle_area(Circle c) { return M_PI * c.radius * c.radius; }
+double rect_area(Rect r) { return r.width * r.height; }
+double point_dist(Point a, Point b) {
+ return sqrt(pow(a.x-b.x,2)+pow(a.y-b.y,2));
+}
+
+int main() {
+ Circle c = {{0,0}, 5.0};
+ Rect r = {{1,1}, 4.0, 6.0};
+ printf("Circle area:    %.4f\\n", circle_area(c));
+ printf("Rectangle area: %.4f\\n", rect_area(r));
+ Point p1 = {0,0}, p2 = {3,4};
+ printf("Distance:       %.4f\\n", point_dist(p1,p2));
+ return 0;
+}`,
+ recursion: `#include <stdio.h>
+long long factorial(int n) { return n<=1?1:(long long)n*factorial(n-1); }
+long long power(long long b, int e) { return e==0?1:e%2==0?power(b,e/2)*power(b,e/2):b*power(b,e-1); }
+
+int main() {
+ printf("Factorials:\\n");
+ for (int i = 1; i <= 10; i++)
+ printf("%2d! = %lld\\n", i, factorial(i));
+ printf("Powers of 2:\\n");
+ for (int i = 0; i <= 10; i++)
+ printf("2^%2d = %lld\\n", i, power(2,i));
+ return 0;
+}`,
+ file_io: `#include <stdio.h>
+#include <string.h>
+int main() {
+ FILE *f = fopen("/tmp/stembotix.txt", "w");
+ if (!f) { perror("open"); return 1; }
+ fprintf(f, "STEMbotix Lab\\nLanguages: Python, JS, C, C++\\n");
+ fclose(f);
+ printf("File written\\n");
+ f = fopen("/tmp/stembotix.txt", "r");
+ char line[128];
+ printf("File contents:\\n");
+ while (fgets(line, sizeof(line), f)) printf("%s", line);
+ fclose(f);
+ remove("/tmp/stembotix.txt");
+ printf("File removed\\n");
+ return 0;
+}`,
+ api: `#include <stdio.h>
+/* Note: Full HTTP requires libcurl (add -lcurl to compile) */
+/* This shows struct/data patterns used in API clients */
+typedef struct { int id; char title[256]; int done; } Todo;
+
+Todo mock_api_response() {
+ Todo t; t.id=1;
+ snprintf(t.title, sizeof(t.title), "Learn STEMbotix Programming Lab");
+ t.done = 0;
+ return t;
+}
+
+int main() {
+ printf("Simulated API Response:\\n");
+ Todo data = mock_api_response();
+ printf("ID:        %d\\n", data.id);
+ printf("Title:     %s\\n", data.title);
+ printf("Completed: %s\\n", data.done ? "true": "false");
+ return 0;
+}`,
+ matrix: `#include <stdio.h>
+#define N 3
+void mat_mul(int A[N][N], int B[N][N], int C[N][N]) {
+ for(int i=0;i<N;i++) for(int j=0;j<N;j++) {
+ C[i][j]=0;
+ for(int k=0;k<N;k++) C[i][j]+=A[i][k]*B[k][j];
+    }
+}
+void print_mat(int M[N][N]) {
+ for(int i=0;i<N;i++){
+ for(int j=0;j<N;j++) printf("%4d",M[i][j]);
+ printf("\\n");
+    }
+}
+int main() {
+ int A[N][N]={{1,2,3},{4,5,6},{7,8,9}};
+ int B[N][N]={{9,8,7},{6,5,4},{3,2,1}};
+ int C[N][N];
+ mat_mul(A,B,C);
+ printf("A:\\n"); print_mat(A);
+ printf("B:\\n"); print_mat(B);
+ printf("A×B:\\n"); print_mat(C);
+ return 0;
+}`
+      },
+ cpp: {
+ hello: `#include <iostream>
+#include <string>
+using namespace std;
+int main() {
+ cout << "Hello, STEMbotix! "<< endl;
+ string name;
+ cout << "Enter your name: ";
+ cin >>name;
+ cout << "Welcome to the Lab, "<< name << "!"<< endl;
+ return 0;
+}`,
+ fibonacci: `#include <iostream>
+#include <vector>
+using namespace std;
+
+vector<long long>fibonacci(int n) {
+ vector<long long>fib(n);
+ fib[0] = 0; if(n>1) fib[1] = 1;
+ for(int i=2; i<n; i++) fib[i] = fib[i-1] + fib[i-2];
+ return fib;
+}
+
+int main() {
+ auto fib = fibonacci(15);
+ cout << "Fibonacci: ";
+ for(auto f : fib) cout << f << "";
+ cout << endl;
+ long long sum = 0;
+ for(auto f : fib) sum += f;
+ cout << "Sum: "<< sum << endl;
+ return 0;
+}`,
+ sort: `#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+template<typename T>
+void bubble_sort(vector<T>& arr) {
+ int n = arr.size();
+ for(int i=0; i<n-1; i++)
+ for(int j=0; j<n-i-1; j++)
+ if(arr[j]>arr[j+1]) swap(arr[j],arr[j+1]);
+}
+
+int main() {
+ vector<int>a = {64,34,25,12,22,11,90,55,3,77};
+ vector<int>b = a;
+ cout << "Original: "; for(auto x:a) cout<<x<<""; cout<<endl;
+ bubble_sort(a);
+ cout << "Bubble:   "; for(auto x:a) cout<<x<<""; cout<<endl;
+ sort(b.begin(),b.end());
+ cout << "STL sort: "; for(auto x:b) cout<<x<<""; cout<<endl;
+ return 0;
+}`,
+ class: `#include <iostream>
+#include <vector>
+#include <cmath>
+#include <memory>
+using namespace std;
+
+class Shape {
+public:
+ virtual double area() const = 0;
+ virtual string name() const = 0;
+ virtual ~Shape() = default;
+ void describe() { cout << name() << "area="<< area() << endl; }
+};
+
+class Circle : public Shape {
+ double r;
+public:
+ Circle(double r) : r(r) {}
+ double area() const override { return M_PI * r * r; }
+ string name() const override { return "Circle(r="+ to_string(r) + ")"; }
+};
+
+class Rectangle : public Shape {
+ double w, h;
+public:
+ Rectangle(double w, double h) : w(w), h(h) {}
+ double area() const override { return w * h; }
+ string name() const override { return "Rect("+ to_string(w) + "x"+ to_string(h) + ")"; }
+};
+
+int main() {
+ vector<unique_ptr<Shape>>shapes;
+ shapes.push_back(make_unique<Circle>(5.0));
+ shapes.push_back(make_unique<Rectangle>(4.0, 6.0));
+ shapes.push_back(make_unique<Circle>(3.0));
+ double total = 0;
+ for(auto& s : shapes) { s->describe(); total += s->area(); }
+ cout << "Total area: "<< total << endl;
+ return 0;
+}`,
+ recursion: `#include <iostream>
+using namespace std;
+long long factorial(int n) { return n<=1?1:(long long)n*factorial(n-1); }
+int gcd(int a, int b) { return b==0?a:gcd(b,a%b); }
+int main() {
+ cout<<"Factorials:"<<endl;
+ for(int i=1;i<=10;i++) cout<<""<<i<<"! = "<<factorial(i)<<endl;
+ cout<<"GCD examples:"<<endl;
+ cout<<"gcd(48,18) = "<<gcd(48,18)<<endl;
+ cout<<"gcd(100,75) = "<<gcd(100,75)<<endl;
+ return 0;
+}`,
+ file_io: `#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+int main() {
+ ofstream out("/tmp/stembotix_cpp.txt");
+ out << "STEMbotix Lab - C++\\n";
+ out << "Features: OOP, Templates, STL\\n";
+ out.close();
+ cout << "File written"<< endl;
+ ifstream in("/tmp/stembotix_cpp.txt");
+ string line;
+ cout << "File contents:"<< endl;
+ while(getline(in, line)) cout << ""<< line << endl;
+ in.close();
+ remove("/tmp/stembotix_cpp.txt");
+ cout << "File removed"<< endl;
+ return 0;
+}`,
+ api: `#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+/* Simulated REST API client pattern */
+struct Response { int status; map<string,string>data; };
+Response mock_get(const string& endpoint) {
+ Response r; r.status = 200;
+ r.data["title"] = "STEMbotix C++ Lab";
+ r.data["author"] = "STEM Team";
+ r.data["version"] = "2.0";
+ return r;
+}
+int main() {
+ auto resp = mock_get("/api/info");
+ cout << "HTTP "<< resp.status << "OK"<< endl;
+ for(auto& [k,v] : resp.data)
+ cout << ""<< k << ": "<< v << endl;
+ return 0;
+}`,
+ matrix: `#include <iostream>
+#include <vector>
+using namespace std;
+typedef vector<vector<int>>Matrix;
+Matrix mat_mul(const Matrix& A, const Matrix& B) {
+ int m=A.size(), n=B[0].size(), k=B.size();
+ Matrix C(m, vector<int>(n,0));
+ for(int i=0;i<m;i++) for(int j=0;j<n;j++) for(int p=0;p<k;p++) C[i][j]+=A[i][p]*B[p][j];
+ return C;
+}
+void print(const Matrix& M) { for(auto& row:M){for(int x:row) cout<<x<<"\t";cout<<endl;} }
+int main() {
+ Matrix A={{1,2,3},{4,5,6}}, B={{7,8},{9,10},{11,12}};
+ cout<<"A×B:"<<endl; print(mat_mul(A,B));
+ return 0;
+}`
+      }
+    };
+
+    {% endraw %}
+    // ═══════════════════════════════════════════════════════════
+    // CODEMIRROR EDITOR SETUP
+    // ═══════════════════════════════════════════════════════════
+ let cmEditor = null;
+ const CM_MODES = {
+ python: 'python',
+ javascript: 'javascript',
+ c: 'text/x-csrc',
+ cpp: 'text/x-c++src'
+    };
+
+ function initCodeMirror() {
+ const ta = document.getElementById('code-editor');
+ if (!ta || typeof CodeMirror === 'undefined') return;
+
+ cmEditor = CodeMirror.fromTextArea(ta, {
+ mode: CM_MODES['python'],
+ theme: 'default',
+ lineNumbers: true,
+ matchBrackets: true,
+ autoCloseBrackets: true,
+ styleActiveLine: true,
+ indentUnit: 4,
+ tabSize: 4,
+ indentWithTabs: false,
+ extraKeys: {
+          'Tab': (cm) =>cm.execCommand('insertSoftTab'),
+          'Ctrl-Enter': () =>termRun(),
+          'Cmd-Enter': () =>termRun(),
+          'Escape': () =>hideAgentBar(),
+        },
+ lineWrapping: false,
+ scrollbarStyle: 'native',
+ viewportMargin: Infinity,
+      });
+
+      // Sync changes → line count + live update
+ cmEditor.on('change', () =>{
+ const lines = cmEditor.lineCount();
+ const lc = document.getElementById('line-count');
+ if (lc) lc.textContent = `${lines} line${lines !== 1 ? 's': ''}`;
+      });
+
+      // Make CM fill the wrapper div
+ cmEditor.setSize('100%', '100%');
+    }
+
+ function cmGetValue() {
+ return cmEditor ? cmEditor.getValue() : (document.getElementById('code-editor') ? document.getElementById('code-editor').value : '');
+    }
+
+ function cmSetValue(code) {
+ if (cmEditor) {
+ cmEditor.setValue(code || '');
+ cmEditor.clearHistory();
+      } else {
+ const ta = document.getElementById('code-editor');
+ if (ta) ta.value = code || '';
+      }
+    }
+
+ function cmSetMode(lang) {
+ if (cmEditor) cmEditor.setOption('mode', CM_MODES[lang] || 'python');
+    }
+
+ function cmFocus() {
+ if (cmEditor) cmEditor.focus();
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // INIT
+    // ═══════════════════════════════════════════════════════════
+
+    // ═══════════════════════════════════════════════════════════
+    // STEMBOT CANVAS ANIMATION
+    // ═══════════════════════════════════════════════════════════
+ function initBotCanvas() {
+ const canvas = document.getElementById('bot-canvas');
+ if (!canvas) return;
+ const ctx = canvas.getContext('2d');
+ const W = canvas.width, H = canvas.height;
+ let frame = 0;
+ let imgLoaded = false;
+
+ const img = new Image();
+ img.onload = () =>{ imgLoaded = true; };
+ img.onerror = () =>{ imgLoaded = false; };
+ img.src = '{{ url_for("static", filename="stembot_coder.png") }}';
+
+      // Floating code particles drawn BEHIND the bot
+ const particles = [
+        { text: '{}', x: 68, y: 12, vx: 0.35, vy: -0.18, alpha: 0.45 },
+        { text: '//', x: 6, y: 28, vx: -0.22, vy: 0.28, alpha: 0.38 },
+        { text: '=>', x: 72, y: 58, vx: 0.18, vy: 0.25, alpha: 0.42 },
+        { text: '()', x: 4, y: 62, vx: -0.28, vy: -0.18, alpha: 0.4 },
+        { text: '[]', x: 38, y: 4, vx: 0.12, vy: -0.32, alpha: 0.35 },
+        { text: 'def', x: 55, y: 76, vx: -0.15, vy: 0.2, alpha: 0.32 },
+        { text: 'fn()', x: 2, y: 45, vx: 0.2, vy: -0.22, alpha: 0.3 },
+      ];
+
+ function drawFrame() {
+ ctx.clearRect(0, 0, W, H);
+
+        // Teal radial glow bg
+ const grd = ctx.createRadialGradient(W / 2, H * 0.6, 4, W / 2, H * 0.6, W * 0.7);
+ grd.addColorStop(0, 'rgba(44,40,114,.10)');
+ grd.addColorStop(1, 'rgba(44,40,114,.10)');
+ ctx.fillStyle = grd;
+ ctx.fillRect(0, 0, W, H);
+
+        // Particles BEHIND bot
+ ctx.font = '7.5px "JetBrains Mono", monospace';
+ for (const p of particles) {
+ const alpha = p.alpha * (0.5 + 0.5 * Math.sin(frame * 0.055 + p.x * 0.3));
+ ctx.globalAlpha = alpha;
+ ctx.fillStyle = '#F97316';
+ ctx.fillText(p.text, p.x, p.y);
+ p.x += p.vx; p.y += p.vy;
+ if (p.x < -12 || p.x >W + 12) p.vx *= -1;
+ if (p.y < -12 || p.y >H + 12) p.vy *= -1;
+        }
+ ctx.globalAlpha = 1;
+
+        // Gentle bob
+ const bob = Math.sin(frame * 0.038) * 3;
+
+ if (imgLoaded) {
+          // Real STEMbot image — fill canvas with 2px padding
+ ctx.drawImage(img, 2, 2 + bob, W - 4, H - 4);
+        } else {
+          // Placeholder that looks like STEMbot (orange + dark blue)
+ const cx = W / 2, cy = H / 2 + bob;
+ ctx.fillStyle = '#E0E6FF';
+ ctx.beginPath(); ctx.roundRect(cx - 22, cy - 8, 44, 32, 8); ctx.fill();
+ ctx.fillStyle = '#e05a00';
+ ctx.beginPath(); ctx.roundRect(cx - 20, cy - 30, 40, 28, 10); ctx.fill();
+ ctx.fillStyle = '#F7F7F7';
+ ctx.beginPath(); ctx.roundRect(cx - 16, cy - 27, 32, 22, 7); ctx.fill();
+ ctx.fillStyle = 'white';
+ ctx.beginPath(); ctx.arc(cx - 7, cy - 16, 6, 0, Math.PI * 2); ctx.fill();
+ ctx.beginPath(); ctx.arc(cx + 7, cy - 16, 6, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = '#111820';
+ ctx.beginPath(); ctx.arc(cx - 7, cy - 16, 3, 0, Math.PI * 2); ctx.fill();
+ ctx.beginPath(); ctx.arc(cx + 7, cy - 16, 3, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = '#e05a00';
+ ctx.beginPath(); ctx.roundRect(cx - 18, cy + 22, 14, 8, 4); ctx.fill();
+ ctx.beginPath(); ctx.roundRect(cx + 4, cy + 22, 14, 8, 4); ctx.fill();
+        }
+
+ frame++;
+ requestAnimationFrame(drawFrame);
+      }
+ drawFrame();
+    }
+ function initBotTicker() {
+ const ticker = document.getElementById('bot-ticker');
+ if (!ticker) return;
+ const lines = [
+        'def solve(n):', 'return n*2', 'for x in range:',
+        'print(x)', 'class STEMbot:', 'def code():',
+        'int main(){', 'return 0;}', 'console.log()',
+        'vector<int>v;', 'if x >0:', 'x += 1',
+      ];
+ let idx = 0;
+ function tick() {
+ ticker.textContent = [lines[idx % lines.length], lines[(idx + 1) % lines.length], lines[(idx + 2) % lines.length]].join('\n');
+ idx++;
+      }
+ tick(); setInterval(tick, 900);
+    }
+
+ document.addEventListener('DOMContentLoaded', () =>{
+ initBotCanvas();
+ initBotTicker();
+ initCodeMirror();
+ checkHealth();
+ updateLibsList();
+ updateModelBadge();
+ switchTab('terminal');
+ termClear();
+ onEditorChange();
+ setInterval(checkHealth, 30000);
+    });
+
+ async function checkHealth() {
+ try {
+ const r = await fetch(`${API}/api/health`, { signal: AbortSignal.timeout(3000) });
+ setStatus(r.ok);
+      } catch {
+ setStatus(false);
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // LANGUAGE & LEVEL
+    // ═══════════════════════════════════════════════════════════
+ function setLanguage(lang) {
+ currentLang = lang;
+ document.querySelectorAll('.lang-btn').forEach(b =>b.classList.remove('active'));
+ document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add('active');
+ document.getElementById('editor-lang-title').textContent = EXTS[lang] || 'main';
+ cmSetMode(lang);
+ updateLibsList();
+ updateModelBadge();
+ toast(`Language: ${lang.toUpperCase()}`, 'info');
+    }
+
+    // AI level is auto-selected by backend — no manual selection needed
+
+ function updateLibsList() {
+ const libs = {
+ python: ['numpy', 'pandas', 'matplotlib', 'scikit-learn', 'requests', 'flask', 'tensorflow', 'torch', 'PIL', 'scipy'],
+ javascript: ['fs', 'path', 'http', 'https', 'readline', 'crypto', 'os', 'events', 'stream', 'buffer'],
+ c: ['stdio.h', 'stdlib.h', 'string.h', 'math.h', 'time.h', 'assert.h', 'ctype.h'],
+ cpp: ['iostream', 'vector', 'string', 'algorithm', 'map', 'set', 'queue', 'memory', 'fstream', 'chrono']
+      };
+ const el = document.getElementById('libs-list');
+ el.innerHTML = (libs[currentLang] || []).map(l =>
+       `<span class="lib-chip"onclick="insertLib('${l}')">${l}</span>`
+      ).join('');
+    }
+
+ function insertLib(lib) {
+ let insert = '';
+ if (currentLang === 'python') insert = `import ${lib}\n`;
+ else if (currentLang === 'javascript') insert = `const ${lib.replace('-', '_')} = require('${lib}');\n`;
+ else if (['c', 'cpp'].includes(currentLang)) insert = `#include <${lib}>\n`;
+ cmSetValue(insert + cmGetValue());
+ onEditorChange();
+ cmFocus();
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // EDITOR
+    // ═══════════════════════════════════════════════════════════
+ function onEditorChange() {
+ const code = cmGetValue();
+ const lines = code ? code.split('\n').length : 1;
+ const lc = document.getElementById('line-count');
+ if (lc) lc.textContent = `${lines} line${lines !== 1 ? 's': ''}`;
+    }
+
+ function handleTab(e) {
+ if (e.key === 'Tab') {
+ e.preventDefault();
+ const el = e.target;
+ const start = el.selectionStart;
+ const end = el.selectionEnd;
+ el.value = el.value.substring(0, start) + '    '+ el.value.substring(end);
+ el.selectionStart = el.selectionEnd = start + 4;
+      }
+ if (e.key === 'Enter'&& (e.ctrlKey || e.metaKey)) { e.preventDefault(); termRun(); }
+ if (e.key === 'Escape') hideAgentBar();
+    }
+
+ function clearCode() {
+ if (confirm('Clear the editor?')) {
+ cmSetValue('');
+ onEditorChange();
+      }
+    }
+
+ function copyCode() {
+ const code = cmGetValue();
+ navigator.clipboard.writeText(code).then(() =>toast('Copied!', 'success'));
+    }
+
+ function loadSnippet(key) {
+ const snippet = (SNIPPETS[currentLang] || {})[key];
+ if (!snippet) { toast('Snippet not available for this language', 'error'); return; }
+ cmSetValue(snippet);
+ onEditorChange();
+ toast(`Loaded: ${key}`, 'success');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // TABS
+    // ═══════════════════════════════════════════════════════════
+ function switchTab(tab) {
+ document.querySelectorAll('.out-tab').forEach(t =>t.classList.toggle('active', t.dataset.tab === tab));
+ const oc = document.getElementById('output-content');
+ const tp = document.getElementById('terminal-pane');
+ const isTerminal = tab === 'terminal';
+ if (oc) {
+ oc.dataset.view = tab;
+ oc.style.display = isTerminal ? 'none': 'flex';
+      }
+ if (tp) tp.style.display = isTerminal ? 'flex': 'none';
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // RUN CODE
+    // ═══════════════════════════════════════════════════════════
+ async function runCode() {
+ return termRun();
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // AGENTIC
+    // ═══════════════════════════════════════════════════════════
+ function showAgentBar() {
+ const bar = document.getElementById('agentic-bar');
+ bar.style.display = 'flex';
+ document.getElementById('agentic-input').focus();
+    }
+
+ function hideAgentBar() {
+ document.getElementById('agentic-bar').style.display = 'none';
+    }
+
+ function agentKey(e) {
+ if (e.key === 'Enter'&& !e.shiftKey) runAgentic();
+    }
+
+ async function runAgentic() {
+ const prompt = document.getElementById('agentic-input').value.trim();
+ if (!prompt) { toast('Describe what to build!', 'error'); return; }
+
+ hideAgentBar();
+ switchTab('agentic');
+ showEditorLoader('STEMbot coder is building...');
+
+ const steps = [];
+ const addStep = (icon, text, time = '') =>{
+ steps.push({ icon, text, time });
+ renderAgenticLog(steps);
+      };
+
+ addStep('', `<strong>Task:</strong>${escapeHtml(prompt)}`);
+ addStep('', `<strong>STEMbot coder</strong>is analyzing your request...`);
+
+ const t0 = Date.now();
+
+ try {
+ const r = await fetch(`${API}/api/lab/agentic`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json'},
+ body: JSON.stringify({ prompt, language: currentLang })
+        });
+ const data = await r.json();
+ const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+
+ if (!data.success) {
+ hideEditorLoader();
+ addStep('', `<strong>Error:</strong>${escapeHtml(data.error)}`);
+ toast('STEMbot coder generation failed', 'error');
+ return;
+        }
+
+ stats.ai++;
+ stats.agentic++;
+ document.getElementById('stat-ai').textContent = stats.ai;
+ document.getElementById('stat-agentic').textContent = stats.agentic;
+
+ addStep('', `<strong>Model used:</strong>STEMbot Coder`, elapsed + 's');
+ addStep('', `<strong>Code generated</strong>(${data.code.split('\n').length} lines)`);
+
+        // Inject code into editor
+ cmSetValue(data.code);
+ onEditorChange();
+ hideEditorLoader();
+
+        // Show execution result
+ const exec = data.execution;
+ const execTag = exec.success ? 'Auto-executed': 'Execution error';
+ addStep(exec.success ? '▶': '', `<strong>${execTag}</strong>in ${exec.time}s`);
+
+ if (exec.output || exec.error) {
+ addStep('', `<strong>Output:</strong><br><pre class="terminal-block ${exec.success ? 'success': 'error'}"style="margin-top:6px;font-size:12px;">${escapeHtml(exec.output || exec.error)}</pre>`);
+        }
+
+ termRenderExecution({
+ success: exec.success,
+ output: exec.output,
+ error: exec.error,
+ time: exec.time,
+ label: `STEMbot coder · ${data.label}`,
+ language: currentLang
+        });
+ switchTab('terminal');
+
+      } catch (e) {
+ hideEditorLoader();
+ addStep('', `<strong>Network error:</strong>${escapeHtml(e.message)}`);
+ toast('Connection failed', 'error');
+      }
+    }
+
+ async function generateOnly() {
+ const prompt = document.getElementById('agentic-input').value.trim();
+ if (!prompt) { toast('Describe what to build!', 'error'); return; }
+
+ hideAgentBar();
+ showEditorLoader('Generating code...');
+
+ try {
+ const r = await fetch(`${API}/api/lab/generate/stream`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json'},
+ body: JSON.stringify({ prompt, language: currentLang })
+        });
+
+ const reader = r.body.getReader();
+ const decoder = new TextDecoder();
+ let code = '';
+ let meta = null;
+ document.getElementById('code-editor').value = '';
+
+ hideEditorLoader();
+
+ while (true) {
+ const { done, value } = await reader.read();
+ if (done) break;
+ const text = decoder.decode(value, { stream: true });
+ const lines = text.split('\n');
+ for (const line of lines) {
+ if (!line.startsWith('data: ')) continue;
+ try {
+ const evt = JSON.parse(line.slice(6));
+ if (evt.type === 'meta') {
+ meta = evt;
+ stats.ai++;
+ document.getElementById('stat-ai').textContent = stats.ai;
+ toast(`Using ${evt.label}`, 'info');
+              } else if (evt.type === 'token') {
+ code += evt.content;
+ cmSetValue(code);
+ onEditorChange();
+              } else if (evt.type === 'done') {
+                // Strip fences
+ if (code.startsWith('```')) {
+ const lines2 = code.split('\n');
+ code = lines2[lines2.length - 1].trim() === '```'? lines2.slice(1, -1).join('\n') : lines2.slice(1).join('\n');
+ cmSetValue(code);
+                }
+ toast('Code generated!', 'success');
+              }
+            } catch { }
+          }
+        }
+      } catch (e) {
+ hideEditorLoader();
+ toast('Generation failed: '+ e.message, 'error');
+      }
+    }
+
+ function renderAgenticLog(steps) {
+ const html = steps.map(s =>`
+    <div class="agent-step">
+     <span class="agent-step-icon">${s.icon}</span>
+     <span class="agent-step-text">${s.text}</span>
+     ${s.time ? `<span class="agent-step-time">${s.time}</span>`: ''}
+    </div>`).join('');
+ document.getElementById('output-content').innerHTML = html;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // FIX & EXPLAIN
+    // ═══════════════════════════════════════════════════════════
+ async function fixCode() {
+ const code = cmGetValue().trim();
+ if (!code) { toast('No code to fix!', 'error'); return; }
+
+ showEditorLoader('AI fixing errors...');
+ try {
+ const r = await fetch(`${API}/api/lab/fix`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json'},
+ body: JSON.stringify({ code, language: currentLang, error: ''})
+        });
+ const data = await r.json();
+ hideEditorLoader();
+ stats.ai++;
+ document.getElementById('stat-ai').textContent = stats.ai;
+
+ if (data.success) {
+ cmSetValue(data.code);
+ onEditorChange();
+ toast('Code fixed by STEMbot Coder', 'success');
+        } else {
+ toast('Fix failed: '+ data.error, 'error');
+        }
+      } catch (e) {
+ hideEditorLoader();
+ toast('Connection error', 'error');
+      }
+    }
+
+ async function explainCode() {
+ const code = cmGetValue().trim();
+ if (!code) { toast('No code to explain!', 'error'); return; }
+
+ switchTab('explain');
+ setOutput(`
+    <div class="explain-wrap">
+     <div class="explain-header">
+       <div class="explain-badge">
+         <div class="explain-badge-dot"></div>
+ Code Explanation
+        </div>
+       <span class="explain-by">STEMbot Coder</span>
+     </div>
+     <div class="explain-body">
+       <div style="display:flex;align-items:center;gap:10px;padding:20px;color:var(--text-secondary);font-family:var(--font-mono);font-size:12px;">
+         <div style="width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;flex-shrink:0;"></div>
+ Analyzing your code…
+        </div>
+     </div>
+   </div>`);
+
+ try {
+ const r = await fetch(`${API}/api/lab/explain`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json'},
+ body: JSON.stringify({ code, language: currentLang })
+        });
+ const data = await r.json();
+ stats.ai++;
+ document.getElementById('stat-ai').textContent = stats.ai;
+
+ if (data.success) {
+ setOutput(`
+        <div class="explain-wrap">
+         <div class="explain-header">
+           <div class="explain-badge">
+             <div class="explain-badge-dot"></div>
+ Code Explanation
+            </div>
+           <span class="explain-by">STEMbot Coder</span>
+         </div>
+         <div class="explain-body">
+           <div class="explain-block">
+             <h3>STEMbot Coder Explanation</h3>
+             ${formatExplanation(data.explanation)}
+            </div>
+         </div>
+       </div>`);
+ toast('Explained!', 'success');
+        } else {
+ setOutput(`<div style="padding:16px;"><div class="terminal-block error">${escapeHtml(data.error)}</div></div>`);
+        }
+      } catch (e) {
+ setOutput(`<div style="padding:16px;"><div class="terminal-block error">Connection error: ${escapeHtml(e.message)}</div></div>`);
+      }
+    }
+
+ function formatExplanation(text) {
+      // Clean up markdown into polished HTML
+ return text
+        // Bold headings like "### What it does:"→ styled section titles
+        .replace(/^#{1,3}\s*(.+)$/gm, (_, t) =>
+         `<div class="explain-section-title">${t}</div>`)
+        // Numbered headings like "1. Include Libraries:"→ styled
+        .replace(/^(\d+)\.\s+\*\*(.+?)\*\*:?(.*)$/gm, (_, n, title, rest) =>
+         `<div class="explain-section-title">${n}. ${title}</div>${rest ? `<p>${rest.trim()}</p>`: ''}`)
+        // Bold inline
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        // Inline code
+        .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+        // Bullet list items
+        .replace(/^[-•]\s+(.+)$/gm, '<li>$1</li>')
+        // Wrap consecutive <li>in <ul>
+       .replace(/(<li>[\s\S]*?<\/li>)(\s*(?!<li>))/g, (m) =>{
+ if (m.includes('<ul>')) return m;
+ return '<ul>'+ m.trim() + '</ul>';
+        })
+        // Double newlines → paragraph breaks
+        .replace(/\n\n/g, '</p><p>')
+        // Single newlines → line breaks
+        .replace(/\n/g, '<br>')
+        // Wrap loose text in paragraphs if not already in a tag
+        .replace(/^([^<\s][^<]+)$/gm, '<p>$1</p>');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // CHAT
+    // ═══════════════════════════════════════════════════════════
+ function toggleChat() {
+ document.getElementById('chat-panel').classList.toggle('open');
+    }
+
+ function chatKey(e) {
+ if (e.key === 'Enter') sendChat();
+    }
+
+ async function sendChat() {
+ const input = document.getElementById('chat-input');
+ const msg = input.value.trim();
+ if (!msg) return;
+ input.value = '';
+
+ chatHistory.push({ role: 'user', content: msg });
+ addChatMsg(msg, 'user');
+
+ try {
+ const r = await fetch(`${API}/api/lab/chat`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json'},
+ body: JSON.stringify({ messages: chatHistory, language: currentLang })
+        });
+ const data = await r.json();
+ if (data.success) {
+ chatHistory.push({ role: 'assistant', content: data.reply });
+ addChatMsg(data.reply, 'ai');
+        } else {
+ addChatMsg('I hit an issue: '+ (data.error || 'unknown error'), 'ai');
+        }
+      } catch (e) {
+ addChatMsg('I couldn’t respond right now. Check the server and try again.', 'ai');
+      }
+    }
+
+ function addChatMsg(text, role) {
+ const msgs = document.getElementById('chat-messages');
+ const div = document.createElement('div');
+ div.className = `chat-msg ${role}`;
+ div.innerHTML = text.replace(/`([^`]+)`/g, '<code style="background:var(--bg-input);padding:1px 4px;border-radius:3px;font-family:var(--font-mono);font-size:12px;">$1</code>');
+ msgs.appendChild(div);
+ msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // HELPERS
+    // ═══════════════════════════════════════════════════════════
+ function setOutput(html) {
+ document.getElementById('output-content').innerHTML = html;
+    }
+
+ function showEditorLoader(msg = 'Loading...') {
+ document.getElementById('loader-text').textContent = msg;
+ document.getElementById('editor-loader').style.display = 'flex';
+    }
+
+ function hideEditorLoader() {
+ document.getElementById('editor-loader').style.display = 'none';
+    }
+
+ function escapeHtml(str) {
+ return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+ function updateModelBadge() {
+ const names = {
+ python: 'STEMbot coder · Python 3.x',
+ javascript: 'STEMbot coder · Node.js',
+ c: 'STEMbot coder · GCC C',
+ cpp: 'STEMbot coder · GCC C++'
+      };
+ const descs = {
+ python: 'Interactive terminal execution',
+ javascript: 'Interactive terminal execution',
+ c: 'Compiled execution in terminal',
+ cpp: 'Compiled execution in terminal'
+      };
+ document.getElementById('current-model-name').textContent = names[currentLang] || 'STEMbot coder';
+ document.getElementById('current-model-desc').textContent = descs[currentLang] || 'Ready to build, explain, and debug';
+    }
+
+ function setStatus(online) {
+ const dot = document.getElementById('status-dot');
+ const label = document.getElementById('status-label');
+ if (online) {
+ dot.style.background = '#F97316';
+ dot.style.boxShadow = '0 0 12px #F97316';
+ label.textContent = 'Connected';
+      } else {
+ dot.style.background = '#B42318';
+ dot.style.boxShadow = '0 0 12px #B42318';
+ label.textContent = 'Offline — check server';
+      }
+    }
+
+ function toast(msg, type = 'info') {
+ const ct = document.getElementById('toast-container');
+ const el = document.createElement('div');
+ el.className = `toast ${type}`;
+ el.textContent = msg;
+ ct.appendChild(el);
+ setTimeout(() =>{
+ el.classList.add('fade-out');
+ setTimeout(() =>el.remove(), 400);
+      }, 2800);
+    }
+
+ function codeNeedsInteractiveInput(code) {
+ return [
+        'input(',
+        'scanf(',
+        'cin >>',
+        'cin>>',
+        'getline(cin',
+        'gets(',
+        'readline',
+        'prompt('
+      ].some(marker =>code.includes(marker));
+    }
+
+ function termRenderChunk(text, cls = 'out') {
+ if (!text) return;
+ String(text).split('\n').forEach(line =>termAddLine(line, cls));
+    }
+
+ function termRenderExecution({ success, output, error, time, label, language }) {
+ termClear();
+ termAddLine(`▶ Running ${(language || currentLang).toUpperCase()} code…`, 'sys');
+ if (label) termAddLine(label, 'sys');
+ if (time !== undefined && time !== null) termAddLine(`Time: ${time}s`, 'sys');
+ termAddLine('', 'sys');
+ if (output) termRenderChunk(output, 'out');
+ if (error) termRenderChunk(error, 'err');
+ if (!output && !error) termAddLine('(no output)', 'sys');
+ termAddLine('', 'sys');
+ termAddLine(`Process exited (${success ? 'OK': 'error'})`, success ? 'sys': 'err');
+ termSetStatus(false);
+ toast(success ? 'Ran successfully in terminal': 'Run completed with errors', success ? 'success': 'error');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // INTERACTIVE TERMINAL
+    // ═══════════════════════════════════════════════════════════
+ let termSessionId = null;
+ let termRunning = false;
+
+ function termSetStatus(running, mode = 'stopped') {
+ termRunning = running;
+ const el = document.getElementById('term-status');
+ const btn = document.getElementById('term-send-btn');
+ const inp = document.getElementById('terminal-user-input');
+ const runBtn = document.getElementById('term-run-btn');
+ if (el) {
+ el.className = 'term-status '+ (running ? (mode === 'waiting'? 'waiting': 'running') : 'stopped');
+ el.textContent = running ? (mode === 'waiting'? '● Waiting for input': '● Running') : '● Stopped';
+      }
+ if (btn) btn.disabled = !running;
+ if (inp) inp.disabled = !running;
+ if (runBtn) runBtn.textContent = running ? '↺ Re-run': '▶ Run Terminal';
+ if (running && inp) inp.focus();
+    }
+
+ function termAddLine(text, cls = 'out') {
+ const screen = document.getElementById('terminal-screen');
+ if (!screen || text === null || text === undefined) return;
+ if (document.getElementById('terminal-empty')) {
+ screen.innerHTML = '';
+      }
+ const span = document.createElement('span');
+ span.className = 'term-line '+ cls;
+ span.textContent = String(text);
+ screen.appendChild(span);
+ screen.scrollTop = screen.scrollHeight;
+    }
+
+ function termClear() {
+ const s = document.getElementById('terminal-screen');
+ if (s) s.innerHTML = TERMINAL_EMPTY_HTML;
+    }
+
+ async function termRun() {
+ const code = cmGetValue().trim();
+ if (!code) {
+ switchTab('terminal');
+ termClear();
+ termAddLine('No code in editor. Write some code first!', 'sys');
+ return;
+      }
+
+ if (termSessionId) await termKill(true);
+ switchTab('terminal');
+ termClear();
+ termAddLine(`▶ Running ${currentLang.toUpperCase()} code…`, 'sys');
+ termSetStatus(true, 'running');
+
+ try {
+ if (codeNeedsInteractiveInput(code)) {
+ const r = await fetch(`${API}/api/lab/terminal/start`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json'},
+ body: JSON.stringify({ code, language: currentLang }),
+          });
+ const data = await r.json();
+
+ if (!data.success) {
+ termAddLine(`${data.error || 'Unable to start terminal session.'}`, 'err');
+ termSetStatus(false);
+ return;
+          }
+
+ termSessionId = data.session_id;
+ termRenderChunk(data.output, 'out');
+ termAddLine('', 'out');
+ termAddLine('ℹ Program is waiting for input. Type below and press Enter.', 'sys');
+ termSetStatus(true, 'waiting');
+ return;
+        }
+
+ const r = await fetch(`${API}/api/lab/run`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json'},
+ body: JSON.stringify({ code, language: currentLang }),
+        });
+ const data = await r.json();
+ stats.runs++;
+ document.getElementById('stat-runs').textContent = stats.runs;
+ termRenderExecution({
+ success: data.success,
+ output: data.output,
+ error: data.error,
+ time: data.time,
+ language: currentLang
+        });
+      } catch (e) {
+ termAddLine(`Connection error: ${e.message}`, 'err');
+ termSetStatus(false);
+ setStatus(false);
+      }
+    }
+
+ async function termSend() {
+ if (!termRunning || !termSessionId) return;
+ const inp = document.getElementById('terminal-user-input');
+ const line = inp ? inp.value : '';
+ if (inp) inp.value = '';
+
+ termAddLine('› '+ line, 'in');
+ termSetStatus(true, 'running');
+
+ try {
+ const r = await fetch(`${API}/api/lab/terminal/send`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json'},
+ body: JSON.stringify({ session_id: termSessionId, input: line }),
+        });
+ const data = await r.json();
+
+ if (!data.success) {
+ termAddLine(`${data.error || 'Input send failed.'}`, 'err');
+ termSetStatus(false);
+ termSessionId = null;
+ return;
+        }
+
+ termRenderChunk(data.output, 'out');
+ if (data.done) {
+ stats.runs++;
+ document.getElementById('stat-runs').textContent = stats.runs;
+ termAddLine('', 'sys');
+ termAddLine(`Process exited (${data.exit_code === 0 ? 'OK': 'error'})`, data.exit_code === 0 ? 'sys': 'err');
+ termSetStatus(false);
+ termSessionId = null;
+        } else {
+ termSetStatus(true, 'waiting');
+        }
+      } catch (e) {
+ termAddLine(`Send error: ${e.message}`, 'err');
+ termSetStatus(false);
+ termSessionId = null;
+      }
+    }
+
+ function termKey(e) {
+ if (e.key === 'Enter') {
+ e.preventDefault();
+ termSend();
+      }
+    }
+
+ async function termKill(silent = false) {
+ const sid = termSessionId;
+ termSessionId = null;
+ termSetStatus(false);
+ if (!sid) return;
+ try {
+ await fetch(`${API}/api/lab/terminal/kill`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json'},
+ body: JSON.stringify({ session_id: sid }),
+        });
+      } catch { }
+ if (!silent) {
+ termAddLine('■ Session terminated', 'sys');
+      }
+    }
+
+  </script>
+</body>
+
+</html>

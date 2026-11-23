@@ -1,0 +1,117 @@
+[
+ {
+  "id": "bitwise",
+  "name": "Bitwise",
+  "description": "Perform bitwise operations like AND, OR, XOR, shift and binary conversion in Blockzie."
+ },
+ {
+  "id": "mlforkidsWeather",
+  "name": "Weather",
+  "description": "Get weather data in Blockzie."
+ },
+ {
+  "id": "mlforkidsMQTT",
+  "name": "MQTT (beta)",
+  "description": "Get data from MQTT brokers in Blockzie.."
+ },
+ {
+  "id": "AIServicesBlocks",
+  "name": "Artificial Intelligence",
+  "description": "Artificial Intelligence"
+ },
+ {
+  "id": "tello",
+  "name": "Tello",
+  "description": "Tello with Blockzie "
+ },
+ {
+  "id": "iftttWebhooks",
+  "name": "IFTTT Webhooks",
+  "description": "Using the IFTTT webhooks in Blockzie."
+ },
+ {
+  "id": "Scratch3Speech2TextBlocks",
+  "name": "Speech to Text",
+  "description": "Make your projects talk."
+ },
+ {
+  "id": "ic2scratch",
+  "name": "ImageClassifier2Blockzie",
+  "description": "Image Classifier Blocks."
+ },
+ {
+  "id": "ml2scratch",
+  "name": "ML2Blockzie",
+  "description": "ML2Blockzie Blocks."
+ },
+ {
+  "id": "qrcode",
+  "name": "QR Code",
+  "description": "Scan QR Code.{credit_en}"
+ },
+ {
+  "id": "box2d",
+  "name": "Box2D",
+  "description": "Box2D physics Extension created by Blockzie"
+ },
+ {
+  "id": "faceDetection",
+  "name": "Face Detection",
+  "description": "Detect & recognize human face"
+ },
+ {
+  "id": "objectDetection",
+  "name": "Object Detection",
+  "description": "Object Detection"
+ },
+ {
+  "id": "posenet",
+  "name": "Human Body Detection",
+  "description": "Human Body Detection"
+ },
+ {
+  "id": "posenet2scratch",
+  "name": "Posenet",
+  "description": "PoseNet Blocks."
+ },
+ {
+  "id": "facemesh2scratch",
+  "name": "Facemesh",
+  "description": "Face Tracking"
+ },
+ {
+  "id": "tm2scratch",
+  "name": "Teachable Machine",
+  "description": "Machine Learning Model"
+ },
+ {
+  "id": "knnAlgorithm",
+  "name": "knn algorithm",
+  "description": "knn algorithm."
+ },
+ {
+  "id": "music",
+  "name": "Music",
+  "description": "Play instruments and drums."
+ },
+ {
+  "id": "pen",
+  "name": "Pen",
+  "description": "Draw with your sprites."
+ },
+ {
+  "id": "videoSensing",
+  "name": "Video Sensing",
+  "description": "Sense motion with the camera."
+ },
+ {
+  "id": "text2speech",
+  "name": "Text to Speech",
+  "description": "Make your projects talk."
+ },
+ {
+  "id": "translate",
+  "name": "Translate",
+  "description": "Translate text into many languages."
+ }
+]
