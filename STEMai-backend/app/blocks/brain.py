@@ -22,7 +22,7 @@ from app.blocks.compiler import call_text, clean_line, compile_know, parse_call,
 from app.blocks.instant import instant_program
 from app.blocks.kits import kit_for, pin_note, with_kit
 from app.blocks.llm import EFFORT, ask
-from app.blocks.prompt import exts_used, find_asset, fix_request, knowledge, parse_reply, system_prompt
+from app.blocks.prompt import EXPLAIN, exts_used, find_asset, fix_request, knowledge, parse_reply, system_prompt
 from app.blocks.quality import mistakes
 
 FAST_WORDS = 12        # a request this short is answered with thinking off
@@ -233,6 +233,26 @@ async def think(prompt: str, st: dict, editor: dict, device_exts: list, canvas: 
         return out
     out.update(setup_for(parsed, st, K))
     return out
+
+
+# ── Check my program ─────────────────────────────────────────────────────
+
+async def explain(goal: str, editor: dict, canvas: list, keys: list, emit) -> dict:
+    """The program on the canvas explained: what it does, what goes wrong, how to fix it. One call with
+    thinking off, so it takes seconds. `goal` (optional) is what the student wants it to do.
+    Returns {"empty": True} when nothing is on the canvas (no model is asked), else {"lines": [...]}."""
+    catalog = live_catalog(knowledge()["catalog"], editor)
+    now = canvas_text(canvas, catalog)
+    if not now.strip():
+        return {"empty": True}
+    goal = (goal or "").strip()
+    messages = [{"role": "system", "content": EXPLAIN},
+                {"role": "user", "content": "## My program\n\n" + now + ("\n\n## What I want it to do\n\n" + goal if goal else "")}]
+    await emit({"t": "phase", "phase": "writing"})
+    call = await ask(messages, keys, "none", emit)
+    # Markdown headings ("## Problems") become plain lines; blank lines go.
+    lines = [re.sub(r"^#{1,6}\s*", "", l).rstrip() for l in call["reply"].split("\n")]
+    return {"lines": [l for l in lines if l.strip()], "model": call["model"]}
 
 
 # ── place ────────────────────────────────────────────────────────────────

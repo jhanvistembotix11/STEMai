@@ -387,6 +387,14 @@ Base URL: `http://localhost:8123`. Full request/response shapes are in [STEMai-b
 | POST | `/blockzie/generate` | Natural language → blocks |
 | POST | `/blockzie/generate_xml` | Natural language → XML (also at `/api/blockzie/generate_xml`) |
 
+### Block builder — `/api/blocks`
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/api/blocks/think` | Plan and write a program (teachers: setup; students: steps) |
+| POST | `/api/blocks/place` | Teachers: compile and place the blocks |
+| POST | `/api/blocks/explain` | Check my program: explain the canvas program, its problems and fixes |
+
 ### Simulator & IoT
 
 | Method | Path | Purpose |

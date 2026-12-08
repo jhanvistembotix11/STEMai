@@ -5,6 +5,8 @@
                            hand) or setup (teachers: what the editor needs before placing)
   POST /api/blocks/place   teachers only: compiles for the set-up editor, repairs once, ends with
                            result (XML to place) or setup (a repaired program needs one more step)
+  POST /api/blocks/explain Check my program: reads the canvas and ends with answer (what it does,
+                           what goes wrong, how to fix it). Places nothing.
 
 Both stream one JSON event per line. A beat every 15 s keeps nginx and the Flask proxy from
 timing out while a model thinks; a build may take several minutes.
@@ -131,6 +133,27 @@ async def think(request: Request, user=Depends(get_current_user)):
         sid = _save({"uid": user["id"], "prompt": prompt, "messages": out["messages"], "reply": out["call"]["reply"],
                      "round": 0, "before": out["catalog_ops"], "effort": out["effort"], "kit": out["kit"]})
         return {"t": "setup", **done, "setup": out["setup"], "extensions": out["extensions"], "session": sid}
+
+    return _stream(work)
+
+
+@router.post("/explain")
+async def explain(request: Request, user=Depends(get_current_user)):
+    """Check my program: what the program on the canvas does, what goes wrong, how to fix it.
+    Text only, nothing is placed, so students and teachers both may use it."""
+    body = await request.json()
+    keys = _user_keys(user)
+    goal = str(body.get("goal") or "").strip()[:2000]
+    editor, canvas = body.get("editor") or {}, body.get("canvas") or []
+
+    async def work(emit):
+        out = await brain.explain(goal, editor, canvas, keys, emit)
+        if out.get("empty"):
+            return {"t": "answer", "plan": [], "message": [
+                "There is no program on the canvas to check yet. Add some blocks that start with a hat, "
+                "like when green flag clicked, or ask me to build one."]}
+        log.info("blocks explain user=%s model=%s goal=%s", user["id"], out["model"], bool(goal))
+        return {"t": "answer", "message": out["lines"], "plan": []}
 
     return _stream(work)
 

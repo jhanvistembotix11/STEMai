@@ -5,15 +5,15 @@
 
 from fastapi import APIRouter, Request
 from fastapi.responses import StreamingResponse
-import asyncio, subprocess, tempfile, os, shutil, uuid, time, json
+import asyncio, uuid, json
 from app.core.config import CHAT_MODEL, FALLBACK_MODELS #type:ignore
 from app.router_openrouter import OpenRouterClient, OpenRouterError #type:ignore
+from app.services.code_runner import run_code  # sandboxed student-code runner
 
 _client = OpenRouterClient()
 
 router = APIRouter(prefix="/api/lab", tags=["programming-lab"])
 
-EXEC_TIMEOUT = 10
 SESSIONS = {}
 
 # =============================================================
@@ -53,66 +53,6 @@ async def call_ai(prompt, code_only: bool = True):
 
     return text.strip()
 
-
-# =============================================================
-# CODE EXECUTION
-# =============================================================
-def run_code(code, lang):
-    try:
-        if lang == "python":
-            with tempfile.NamedTemporaryFile(delete=False, suffix=".py") as f:
-                f.write(code.encode())
-                path = f.name
-
-            # Use 'python' for Windows, 'python3' for Unix/Linux
-            python_cmd = "python" if os.name == "nt" else "python3"
-            r = subprocess.run(
-                [python_cmd, path],
-                capture_output=True,
-                text=True,
-                timeout=EXEC_TIMEOUT
-            )
-            return r.stdout + r.stderr
-
-        elif lang == "javascript":
-            r = subprocess.run(
-                ["node", "-e", code],
-                capture_output=True,
-                text=True,
-                timeout=EXEC_TIMEOUT
-            )
-            return r.stdout + r.stderr
-
-        elif lang in ["c", "cpp"]:
-            tmp = tempfile.mkdtemp()
-            src = os.path.join(tmp, "main.cpp")
-            exe = os.path.join(tmp, "main")
-
-            with open(src, "w") as f:
-                f.write(code)
-
-            comp = subprocess.run(
-                ["g++", src, "-o", exe],
-                capture_output=True,
-                text=True
-            )
-
-            if comp.returncode != 0:
-                return comp.stderr
-
-            run = subprocess.run(
-                [exe],
-                capture_output=True,
-                text=True,
-                timeout=EXEC_TIMEOUT
-            )
-
-            return run.stdout + run.stderr
-
-        return "Unsupported language"
-
-    except Exception as e:
-        return str(e)
 
 
 # =============================================================

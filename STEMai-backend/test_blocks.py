@@ -173,3 +173,13 @@ assert "set digital pin [2 v] out [HIGH v]" in s["program"] and s["setup"]["boar
 assert s["message"][0] == "There is no pin 87 on the AI and Robotics kit, so I used pin 2 instead.", s["message"]
 
 print("block builder ok")
+
+# ── Check my program ──
+# An empty canvas never asks the model.
+_real_ask = brain.ask
+async def _no_model(*a):
+    raise AssertionError("an empty canvas must not ask the model")
+brain.ask = _no_model
+assert asyncio.run(brain.explain("", editor, [], [], events)) == {"empty": True}
+brain.ask = _real_ask
+print("check my program ok")

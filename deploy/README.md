@@ -49,7 +49,7 @@ install, but each needs system packages before its feature works:
 ```bash
 sudo apt install -y xvfb x11-utils ffmpeg          # Blockzie control + STT
 STEMai-backend/venv/bin/playwright install chromium
-sudo apt install -y g++ nodejs                     # Programming Lab C/C++/JS
+sudo apt install -y g++ nodejs bubblewrap          # Programming Lab C/C++/JS + sandbox
 # arduino-cli for firmware compile (see its own install docs)
 ```
 
