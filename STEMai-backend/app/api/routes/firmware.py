@@ -32,6 +32,7 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import CHAT_MODEL, FALLBACK_MODELS
 from app.router_openrouter import OpenRouterClient, OpenRouterError
+from app.storage import get_device, list_devices as stored_devices, save_device
 
 logger = logging.getLogger("stembotix.firmware")
 _client = OpenRouterClient()
@@ -45,6 +46,10 @@ FIRMWARE_MODEL     = os.getenv("FIRMWARE_MODEL", CHAT_MODEL)
 COMPILE_TIMEOUT    = int(os.getenv("FIRMWARE_COMPILE_TIMEOUT", "120"))
 OTA_TIMEOUT        = int(os.getenv("FIRMWARE_OTA_TIMEOUT", "60"))
 PING_TIMEOUT       = int(os.getenv("FIRMWARE_PING_TIMEOUT", "5"))
+# ai_generate makes a second "fix the compile error" model call only if this many seconds or fewer
+# have passed: two full model calls would outlast the page's wait (and nginx's 120 s).
+FIX_ROUND_CUTOFF_S = float(os.getenv("FIRMWARE_FIX_CUTOFF_SECONDS", "40"))
+FIX_ROUND_TOTAL_S  = 100.0   # the whole request, fix-up included, ends by then (page waits 115 s)
 
 # arduino-cli path (override if installed elsewhere)
 ARDUINO_CLI        = os.getenv("ARDUINO_CLI_PATH", "arduino-cli")
@@ -52,8 +57,7 @@ ARDUINO_CLI        = os.getenv("ARDUINO_CLI_PATH", "arduino-cli")
 # Default FQBN used when board family isn't specified
 DEFAULT_FQBN       = os.getenv("FIRMWARE_DEFAULT_FQBN", "esp32:esp32:esp32")
 
-# In-memory device registry  {device_id: {"ip": ..., "fqbn": ..., ...}}
-_DEVICE_REGISTRY: dict[str, dict] = {}
+# Device registry: the `devices` table in SQLite (app/storage.py), so boards survive a restart.
 
 
 # =============================================================
@@ -143,6 +147,15 @@ RULES:
 4. When explaining or debugging, be concise and actionable.
 5. Never hallucinate library functions — only use functions that exist in the specified libraries.
 6. If the user asks for IoT telemetry, use the api_base URL to POST sensor data.
+7. When changing existing firmware, keep everything it already does working (WiFi, web OTA,
+   its web routes, telemetry) unless the user asks to remove it.
+8. Never block loop() with long delay() calls when the firmware runs a web server: use millis()
+   timing so server.handleClient() keeps running.
+9. If the firmware has `bool ledManual` (set by its /led web route), code that drives LED_PIN on
+   its own (blinking, patterns) must only do so while `!ledManual`, so the web page's ON/OFF
+   switch is not overridden. Keep the code that sets `ledManual = false` for the AUTO command
+   (web route `state=auto` and `pollCommands`): AUTO hands the LED back to the program.
+10. Never connect to WiFi in an endless loop: give up after about 20 seconds and carry on.
 """
 
 
@@ -152,6 +165,7 @@ RULES:
 
 @router.post("/ai_generate")
 async def firmware_ai_generate(request: Request):
+    started = time.monotonic()
     data = await request.json()
 
     prompt       = (data.get("prompt") or "").strip()
@@ -206,7 +220,11 @@ async def firmware_ai_generate(request: Request):
     syntax_error = None
     if ino and shutil.which(ARDUINO_CLI):
         syntax_error = await _dry_compile(ino, fqbn)
-        if syntax_error:
+        # The fix-up is a second model call. Only start it while a reply can still beat the page's
+        # timeout; otherwise return the first code with its compile error as a warning.
+        if syntax_error and time.monotonic() - started > FIX_ROUND_CUTOFF_S:
+            logger.info("firmware ai_generate: %.0fs used, skipping the fix-up round", time.monotonic() - started)
+        elif syntax_error:
             # Auto-fix one pass
             fix_messages = messages + [
                 {"role": "assistant", "content": raw_response},
@@ -218,7 +236,12 @@ async def firmware_ai_generate(request: Request):
                     ),
                 },
             ]
-            fixed_raw, fix_err = await _chat(fix_messages)
+            try:
+                left = max(5.0, FIX_ROUND_TOTAL_S - (time.monotonic() - started))
+                fixed_raw, fix_err = await asyncio.wait_for(_chat(fix_messages), left)
+            except asyncio.TimeoutError:
+                logger.info("firmware ai_generate: fix-up round ran out of time; returning the first code")
+                fixed_raw, fix_err = None, "timeout"
             if not fix_err:
                 ino = _extract_ino(fixed_raw)
                 raw_response = fixed_raw
@@ -288,7 +311,7 @@ async def push_code(request: Request):
         return JSONResponse({"error": "ino code required"}, status_code=400)
 
     # Resolve device IP from registry
-    device = _DEVICE_REGISTRY.get(device_id, {})
+    device = get_device(device_id) or {}
     ip     = device.get("ip", data.get("ip", ""))
     fqbn   = device.get("fqbn", fqbn)
 
@@ -421,14 +444,14 @@ async def register_device(request: Request):
     if not device_id:
         return JSONResponse({"error": "device_id required"}, status_code=400)
 
-    _DEVICE_REGISTRY[device_id] = {
+    save_device({
         "device_id":   device_id,
         "ip":          ip,
-        "fqbn":        fqbn,
-        "token":       token,
-        "label":       label,
+        "fqbn":        fqbn or DEFAULT_FQBN,
+        "token":       token or "",
+        "label":       label or device_id,
         "registered":  time.time(),
-    }
+    })
 
     logger.info(f"Device registered: {device_id} @ {ip}")
     return JSONResponse({"ok": True, "device_id": device_id, "ip": ip})
@@ -436,7 +459,10 @@ async def register_device(request: Request):
 
 @router.get("/devices")
 async def list_devices():
-    return JSONResponse({"devices": list(_DEVICE_REGISTRY.values())})
+    # Shape firmware.js reads: {ok, devices: {device_id: info}}. The OTA token is a password for the
+    # board, so it never leaves the server; push_code looks it up by device_id.
+    devices = {d["device_id"]: {k: v for k, v in d.items() if k != "token"} for d in stored_devices()}
+    return JSONResponse({"ok": True, "devices": devices})
 
 
 # =============================================================

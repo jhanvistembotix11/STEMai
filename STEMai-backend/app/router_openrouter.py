@@ -74,6 +74,7 @@ class OpenRouterError(RuntimeError):
             404: "The configured AI model does not exist on OpenRouter. Check CHAT_MODEL.",
             429: "The AI is rate limited right now. Please try again in a few seconds.",
             408: "The AI took too long to respond. Please try again.",
+            422: "The AI's answers came back in a shape the app could not use. Please try again.",
         }.get(self.status, "The AI service could not be reached. Please try again in a few seconds.")
 
 
@@ -209,8 +210,12 @@ class OpenRouterClient:
         started = time.monotonic()
         try:
             async with httpx.AsyncClient(timeout=timeout) as client:
-                r = await client.post(OPENROUTER_URL, headers=headers, json=payload)
-        except httpx.TimeoutException as e:
+                # httpx's timeout is per read, and OpenRouter sends keep-alive bytes while a model is
+                # slow, so on its own it never fires: one model took 127 s for one reply. Cap the whole call.
+                r = await asyncio.wait_for(client.post(OPENROUTER_URL, headers=headers, json=payload),
+                                           LLM_TIMEOUT_SECONDS)
+        except (httpx.TimeoutException, asyncio.TimeoutError) as e:
+            model_pool.record_fail(model, 408)   # benched: a slow model is the worst wait for a student
             raise OpenRouterError(408, f"timed out after {LLM_TIMEOUT_SECONDS}s", model) from e
         except httpx.HTTPError as e:
             raise OpenRouterError(0, f"network error: {e}", model) from e
@@ -242,7 +247,10 @@ class OpenRouterClient:
             )
         content = (content or "").strip()
         if not content:
-            raise OpenRouterError(502, f"empty content from {model}", model)
+            # 204 = it answered with nothing. Not a blip worth retrying: one model did this slowly,
+            # twice, and burned 80 s of a student's wait. Bench it and move on.
+            model_pool.record_fail(model, 204)
+            raise OpenRouterError(204, f"empty content from {model}", model)
         model_pool.record_ok(model, time.monotonic() - started)
         return content
 
@@ -253,8 +261,12 @@ class OpenRouterClient:
         temperature: float = 0.4,
         max_tokens: int | None = None,
         response_format: dict | None = None,
+        accept=None,
     ) -> tuple[str, str]:
         """Try each model in order within a total time budget.
+
+        `accept(content) -> bool` (optional) rejects a reply the caller cannot use, such as broken
+        JSON from a small free model: that model counts as failed and the next one is tried.
 
         Returns (content, model_used). Raises the last OpenRouterError if all fail.
         """
@@ -283,6 +295,9 @@ class OpenRouterClient:
                         max_tokens=max_tokens,
                         response_format=response_format,
                     )
+                    if accept and not accept(content):
+                        # 422 = answered, but not in a usable shape. Permanent for this model: move on.
+                        raise OpenRouterError(422, f"unusable reply from {model}", model)
                     log.info("llm ok model=%s attempt=%d", model, attempt)
                     return content, model
                 except OpenRouterError as e:
@@ -303,7 +318,8 @@ class OpenRouterClient:
                         continue
                     # Transient: one quick retry on the same model. Everything
                     # else (402/404/400) is permanent for this model — move on.
-                    if attempt == 1 and (e.status == 429 or e.status >= 500 or e.status in (0, 408)):
+                    # (Not 408: a model that just used the whole per-call limit would use it again.)
+                    if attempt == 1 and (e.status == 429 or e.status >= 500 or e.status == 0):
                         await asyncio.sleep(1.5)
                         continue
                     break

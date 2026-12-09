@@ -676,7 +676,7 @@ html, body {
 /* LED control */
 .led-btns {
  display: grid;
- grid-template-columns: 1fr 1fr;
+ grid-template-columns: 1fr 1fr 1fr;
  gap: 6px;
  padding: 0 12px 12px;
 }
@@ -1838,6 +1838,7 @@ html, body {
      <div class="led-btns">
        <button class="btn btn-ghost"id="led-on-btn"style="justify-content:center;height:32px;font-size:12px">ON</button>
        <button class="btn btn-ghost"id="led-off-btn"style="justify-content:center;height:32px;font-size:12px">OFF</button>
+       <button class="btn btn-ghost"id="led-auto-btn"title="Give the LED back to the program (blink code etc.)"style="justify-content:center;height:32px;font-size:12px">AUTO</button>
      </div>
    </div>
 
@@ -2066,6 +2067,7 @@ html, body {
  <div id="tp-footer">
    <button class="btn btn-ghost"id="led-on-telem"style="flex:1;justify-content:center;height:32px;font-size:12px">LED ON</button>
    <button class="btn btn-ghost"id="led-off-telem"style="flex:1;justify-content:center;height:32px;font-size:12px">LED OFF</button>
+   <button class="btn btn-ghost"id="led-auto-telem"title="Give the LED back to the program"style="flex:1;justify-content:center;height:32px;font-size:12px">AUTO</button>
    <button class="btn btn-ghost"id="tp-stop"style="color:var(--red);border-color:#FFF0D4">■ Stop</button>
  </div>
 </div>
@@ -2366,7 +2368,7 @@ async function requestAiChat(question){
  method:'POST',
  headers:{'Content-Type':'application/json'},
  body: JSON.stringify(payload)
-  }, 60000);
+  }, 115000);
  return normText(data) || 'Sorry, no response from backend.';
 }
 
@@ -2389,7 +2391,7 @@ async function requestAiGenerate(prompt){
  method:'POST',
  headers:{'Content-Type':'application/json'},
  body: JSON.stringify(payload)
-  }, 90000);
+  }, 115000);
  const ino = data.ino || data.code || extractCodeBlock(normText(data));
  return { ino, data, text: normText(data) };
 }
@@ -2713,7 +2715,12 @@ function buildOtaFirmware(){
  const WIFI   = cfgBoardHasWifi();
  const hasDht   = (BUILD === 'dht_telem');
  const hasTelem = (BUILD !== 'led') && WIFI;
- const apiBase  = cfgApi().replace(/\/+$/, '');
+ // Readings out and commands in both need the server: any WiFi board talks to it.
+ const hasCloud = WIFI && (FAMILY === 'esp32' || FAMILY === 'esp8266');
+ // A board needs the full address: "/api" only means something inside a browser.
+ const apiBase  = (()=>{ try { return new URL(cfgApi() || '/api', location.origin).href.replace(/\/+$/, ''); }
+                       catch(_) { return cfgApi().replace(/\/+$/, ''); } })();
+ const apiLocal = /\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(apiBase);
  const lines    = [];
 
   // Includes — board-specific
@@ -2721,12 +2728,12 @@ function buildOtaFirmware(){
  lines.push('#include <WiFi.h>');
  lines.push('#include <WebServer.h>');
  lines.push('#include <Update.h>');
- if(hasTelem) lines.push('#include <HTTPClient.h>');
+ if(hasCloud){ lines.push('#include <HTTPClient.h>'); lines.push('#include <WiFiClientSecure.h>'); }
   } else if(FAMILY === 'esp8266'){
  lines.push('#include <ESP8266WiFi.h>');
  lines.push('#include <ESP8266WebServer.h>');
  lines.push('#include <ESP8266HTTPUpdateServer.h>');
- if(hasTelem) lines.push('#include <ESP8266HTTPClient.h>');
+ if(hasCloud){ lines.push('#include <ESP8266HTTPClient.h>'); lines.push('#include <WiFiClientSecureBearSSL.h>'); }
   } else {
  lines.push('#include <Arduino.h>');
   }
@@ -2750,7 +2757,10 @@ function buildOtaFirmware(){
   }
  lines.push(`const char* DEVICE_ID = "${DEVICE}";`);
  lines.push('');
- if(hasTelem) lines.push(`String API_BASE = "${apiBase}";`);
+ if(hasCloud){
+   if(apiLocal) lines.push('// WARNING: a board cannot reach "localhost". Set API Base in the sidebar to the IP address of this PC (http://192.168.x.x:3000/api) or the live site.');
+   lines.push(`String API_BASE = "${apiBase}";`);
+ }
  lines.push(`#define LED_PIN ${LED}`);
  if(WIFI) lines.push(`#define ADC_PIN ${ADC}`);
  lines.push('');
@@ -2763,6 +2773,8 @@ function buildOtaFirmware(){
   }
  if(WIFI){
  lines.push('unsigned long lastTelem = 0;');
+ lines.push('bool ledManual = false;   // true once the LED was switched by hand (web page or dashboard); blink code checks it');
+ if(hasCloud) lines.push('unsigned long lastCmdPoll = 0;');
  if(hasDht) lines.push('float g_temp = 0, g_hum = 0;');
  lines.push('');
   }
@@ -2771,14 +2783,16 @@ function buildOtaFirmware(){
  lines.push('bool isAuthed(){');
  lines.push('return server.hasArg("token") && server.arg("token") == OTA_TOKEN;');
  lines.push('}');
+ lines.push('// Set when an upload starts: a wrong token must stop the file BEFORE it is written to flash.');
+ lines.push('bool otaAllowed = false;');
  lines.push('');
  lines.push('void sendIndex(){');
  lines.push('String p = "<!doctype html><html><head><meta name=\'viewport\'content=\'width=device-width,initial-scale=1\'>";');
- lines.push('p += "<title>OTA - "+ String(DEVICE_ID) + "</title><style>body{font-family:Arial;padding:20px;background:#F7F7F7;color:#e2e8f5}h2{color:var(--primary)}button{padding:10px 18px;background:#F97316;color:#fff;border:none;border-radius:8px;cursor:pointer}</style></head><body>";');
+ lines.push('p += "<title>OTA - "+ String(DEVICE_ID) + "</title><style>body{font-family:Arial;padding:20px;background:#F7F7F7;color:#1f2937}h2{color:#F97316}button{padding:10px 18px;background:#F97316;color:#fff;border:none;border-radius:8px;cursor:pointer}</style></head><body>";');
  lines.push('p += "<h2>&#x26A1; Web OTA — "+ String(DEVICE_ID) + "</h2>";');
  lines.push('p += "<form method=\'POST\'action=\'/update?token="+ String(OTA_TOKEN) + "\'enctype=\'multipart/form-data\'>";');
  lines.push('p += "<input type=\'file\'name=\'update\'accept=\'.bin\'required><button type=\'submit\'>Upload Firmware</button></form>";');
- lines.push('p += "<p><b>LED:</b><a href=\'/led?state=1\'style=\'color:#22c55e\'>ON</a>&middot; <a href=\'/led?state=0\'style=\'color:#ef4444\'>OFF</a></p>";');
+ lines.push('p += "<p><b>LED:</b><a href=\'/led?state=1\'style=\'color:#22c55e\'>ON</a>&middot; <a href=\'/led?state=0\'style=\'color:#ef4444\'>OFF</a> &middot; <a href=\'/led?state=auto\'style=\'color:#F97316\'>AUTO</a></p>";');
  lines.push('p += "</body></html>";');
  lines.push('server.send(200, "text/html", p);');
  lines.push('}');
@@ -2787,13 +2801,18 @@ function buildOtaFirmware(){
  lines.push('server.on("/", HTTP_GET, [](){ sendIndex(); });');
  lines.push('server.on("/led", HTTP_GET, [](){');
  lines.push(' if(!server.hasArg("state")){ server.send(400,"text/plain","missing state"); return; }');
+ lines.push(' if(server.arg("state") == "auto"){');
+ lines.push('   ledManual = false;   // hand the LED back to the program');
+ lines.push('   server.send(200,"text/plain","LED AUTO"); return;');
+ lines.push(' }');
  lines.push(' int v = server.arg("state").toInt();');
+ lines.push(' ledManual = true;   // switched from the web page: automatic LED code must leave it alone');
  lines.push(' digitalWrite(LED_PIN, v ? HIGH : LOW);');
  lines.push(' server.send(200,"text/plain", v ? "LED ON": "LED OFF");');
  lines.push('});');
  lines.push('server.on("/update", HTTP_POST,');
  lines.push('    [](){');
- lines.push(' if(!isAuthed()){ server.send(401,"text/plain","Unauthorized"); return; }');
+ lines.push(' if(!otaAllowed){ server.send(401,"text/plain","Unauthorized"); return; }');
  lines.push(' server.sendHeader("Connection","close");');
  lines.push(' server.send(200,"text/plain", Update.hasError() ? "FAIL": "OK");');
  lines.push(' delay(300); ESP.restart();');
@@ -2801,8 +2820,12 @@ function buildOtaFirmware(){
  lines.push('    [](){');
  lines.push(' HTTPUpload& upload = server.upload();');
  lines.push(' if(upload.status == UPLOAD_FILE_START){');
+ lines.push(' otaAllowed = isAuthed();');
+ lines.push(' if(!otaAllowed){ Serial.println("OTA refused: wrong token"); return; }');
  lines.push(' Serial.printf("OTA start: %s\\n", upload.filename.c_str());');
  lines.push(' if(!Update.begin(UPDATE_SIZE_UNKNOWN)){ Update.printError(Serial); }');
+ lines.push('      } else if(!otaAllowed){');
+ lines.push(' return;   // refused at the start: ignore the rest of the file');
  lines.push('      } else if(upload.status == UPLOAD_FILE_WRITE){');
  lines.push(' if(Update.write(upload.buf, upload.currentSize) != upload.currentSize) Update.printError(Serial);');
  lines.push('      } else if(upload.status == UPLOAD_FILE_END){');
@@ -2819,7 +2842,12 @@ function buildOtaFirmware(){
  lines.push('void setupWebOta(){');
  lines.push('httpUpdater.setup(&server, "/update", "admin", OTA_TOKEN);');
  lines.push('server.on("/led", HTTP_GET, [](){');
+ lines.push(' if(server.arg("state") == "auto"){');
+ lines.push('   ledManual = false;   // hand the LED back to the program');
+ lines.push('   server.send(200,"text/plain","LED AUTO"); return;');
+ lines.push(' }');
  lines.push(' int v = server.arg("state").toInt();');
+ lines.push(' ledManual = true;   // switched from the web page: automatic LED code must leave it alone');
  lines.push(' digitalWrite(LED_PIN, v ? HIGH : LOW);');
  lines.push(' server.send(200,"text/plain", v ? "LED ON": "LED OFF");');
  lines.push('});');
@@ -2829,20 +2857,58 @@ function buildOtaFirmware(){
  lines.push('');
   }
 
+ if(hasCloud){
+  // One place that opens a connection to the server: https (the live site) needs a secure client.
+ lines.push('// Opens a request to the server. setInsecure(): the connection is encrypted, but the');
+ lines.push('// certificate is not checked (a board has no certificate list). Fine for class readings.');
+ lines.push('bool httpBegin(HTTPClient& http, const String& url){');
+ lines.push('  if(url.startsWith("https://")){');
+ lines.push(FAMILY === 'esp32' ? '    static WiFiClientSecure secure;' : '    static BearSSL::WiFiClientSecure secure;');
+ lines.push('    secure.setInsecure();');
+ lines.push('    return http.begin(secure, url);');
+ lines.push('  }');
+ lines.push('  static WiFiClient plain;');
+ lines.push('  return http.begin(plain, url);');
+ lines.push('}');
+ lines.push('');
+  // Commands from the page (LED ON/OFF) wait on the server; the board asks for them. The server
+  // cannot call the board: it is on a home or school WiFi the internet cannot reach.
+ lines.push('// Asks the server for a waiting command (LED ON/OFF from Firmware Studio) and runs it.');
+ lines.push('void pollCommands(){');
+ lines.push('  if(WiFi.status() != WL_CONNECTED) return;');
+ lines.push('  HTTPClient http;');
+ lines.push('  if(!httpBegin(http, API_BASE + "/iot/device/" + String(DEVICE_ID) + "/command/next")) return;');
+ lines.push('  int code = http.GET();');
+ lines.push('  if(code == 200){');
+ lines.push('    String body = http.getString();');
+ lines.push('    body.replace(" ", "");');
+ lines.push('    if(body.indexOf("\\"action\\":\\"led\\"") >= 0){');
+ lines.push('      if(body.indexOf("\\"state\\":\\"auto\\"") >= 0){');
+ lines.push('        ledManual = false;   // AUTO: the program drives the LED again');
+ lines.push('        Serial.println("Command: LED AUTO");');
+ lines.push('      } else {');
+ lines.push('        bool on = body.indexOf("\\"state\\":1") >= 0;');
+ lines.push('        ledManual = true;    // ON/OFF: the program leaves the LED alone until AUTO');
+ lines.push('        digitalWrite(LED_PIN, on ? HIGH : LOW);');
+ lines.push('        Serial.println(on ? "Command: LED ON" : "Command: LED OFF");');
+ lines.push('      }');
+ lines.push('    }');
+ lines.push('  }');
+ lines.push('  http.end();');
+ lines.push('}');
+ lines.push('');
+  }
+
  if(hasTelem){
  lines.push('void sendTelemetry(float t, float h, int adc, int rssi){');
  lines.push('if(WiFi.status() != WL_CONNECTED) return;');
- if(FAMILY==='esp32'){
  lines.push('HTTPClient http;');
- lines.push('http.begin(API_BASE + "/iot/device/"+ String(DEVICE_ID) + "/telemetry");');
-    } else {
- lines.push('WiFiClient wc; HTTPClient http;');
- lines.push('http.begin(wc, API_BASE + "/iot/device/"+ String(DEVICE_ID) + "/telemetry");');
-    }
+ lines.push('if(!httpBegin(http, API_BASE + "/iot/device/" + String(DEVICE_ID) + "/telemetry")) return;');
  lines.push('http.addHeader("Content-Type","application/json");');
  lines.push('String body = "{\\"device_id\\":\\""+ String(DEVICE_ID) + "\\",\\"data\\":{";');
  lines.push('body += "\\"rssi\\":"+ String(rssi) + ",\\"adc\\":"+ String(adc);');
- if(hasDht) lines.push('body += ",\\"temp\\":"+ String(t,1) + ",\\"hum\\":"+ String(h,1);');
+ // A failed DHT read is NaN, and "temp":nan is not JSON: the server would refuse the whole message.
+ if(hasDht) lines.push('if(!isnan(t) && !isnan(h)) body += ",\\"temp\\":"+ String(t,1) + ",\\"hum\\":"+ String(h,1);');
  lines.push('body += "}}";');
  lines.push('int code = http.POST(body);');
  lines.push('Serial.printf("Telemetry ->%d\\n", code);');
@@ -2861,11 +2927,16 @@ function buildOtaFirmware(){
  lines.push('WiFi.mode(WIFI_STA);');
  lines.push('WiFi.begin(WIFI_SSID, WIFI_PASS);');
  lines.push('Serial.print("Connecting to WiFi");');
- lines.push('while(WiFi.status() != WL_CONNECTED){ delay(400); Serial.print("."); }');
- lines.push('Serial.println("\\nWiFi connected!");');
- lines.push('Serial.print("IP address: "); Serial.println(WiFi.localIP());');
- lines.push('');
- lines.push('setupWebOta();');
+ // Give up after 20 s: a wrong password used to hang the board here forever.
+ lines.push('unsigned long wifiStart = millis();');
+ lines.push('while(WiFi.status() != WL_CONNECTED && millis() - wifiStart < 20000){ delay(400); Serial.print("."); }');
+ lines.push('if(WiFi.status() == WL_CONNECTED){');
+ lines.push(' Serial.println("\\nWiFi connected!");');
+ lines.push(' Serial.print("IP address: "); Serial.println(WiFi.localIP());');
+ lines.push(' setupWebOta();');
+ lines.push('} else {');
+ lines.push(' Serial.println("\\nWiFi failed: check WIFI_SSID and WIFI_PASS. Running without WiFi.");');
+ lines.push('}');
   } else {
  lines.push('// No WiFi on this board — add your WiFi/networking code here if needed');
   }
@@ -2885,6 +2956,12 @@ function buildOtaFirmware(){
     } else {
  lines.push(' sendTelemetry(0, 0, adc, rssi);');
     }
+ lines.push('}');
+  }
+ if(hasCloud){
+ lines.push('if(millis() - lastCmdPoll >= 3000){   // LED ON/OFF sent from Firmware Studio');
+ lines.push(' lastCmdPoll = millis();');
+ lines.push(' pollCommands();');
  lines.push('}');
   }
  if(!WIFI) lines.push('// Add your main loop code here');
@@ -3231,11 +3308,20 @@ function startTelem(){
  const tick = async ()=>{
  try{
  const r=await fetch(`${cfgApi()}/iot/device/${encodeURIComponent(cfgDevice())}/telemetry`,{signal:AbortSignal.timeout(3000)});
- const d=await r.json();
-      $('dev-status').className='dev-status online'; $('dev-status-label').textContent='Connected';
-      $('main-status-dot').classList.add('online');
+ const d=await r.json().catch(()=>({}));
       $('tp-raw').textContent=JSON.stringify(d,null,2);
- const td=d.data||d;
+      // "Connected" only while readings keep arriving: the server says how old the latest one is.
+ if(!r.ok || !d.ok){
+        $('dev-status').className='dev-status offline'; $('dev-status-label').textContent='Waiting for board';
+        $('main-status-dot').classList.remove('online');
+        $('tp-cards').innerHTML = `<div class="tcard"><div class="tc-label">No readings yet</div><div class="tc-value" style="font-size:12px;line-height:1.4">${esc(d.error || d.detail || ('Server answered ' + r.status))}</div></div>`;
+ return;
+      }
+ const online = !!d.online;
+      $('dev-status').className='dev-status '+(online?'online':'offline');
+      $('dev-status-label').textContent = online ? 'Connected' : `Offline (last reading ${d.age_s}s ago)`;
+      $('main-status-dot').classList.toggle('online', online);
+ const td=d.data||{};
  const cards=[
         {k:'temp', label:'Temperature', unit:'°C', cls:'c-green', icon:''},
         {k:'hum', label:'Humidity', unit:'%', cls:'c-blue', icon:''},
@@ -3283,8 +3369,10 @@ async function ledControl(state){
  headers:{'Content-Type':'application/json'},
  body:JSON.stringify({state})
     }, 10000);
- toast(state ? 'LED ON': 'LED OFF');
- log((state ? 'LED ON': 'LED OFF') + (normText(d) ? '— '+ normText(d) : ''), 'ok');
+ // The board picks the command up on its next check (every 3 s), so this is "sent", not "done".
+ const label = state === 'auto' ? 'LED AUTO' : (state ? 'LED ON' : 'LED OFF');
+ toast(label + ' sent');
+ log(`${label}: ${d.message || 'sent'}`, d.board_online ? 'ok' : 'warn');
   }catch(e){
  log('LED control failed: '+ e.message, 'err');
  toast(''+ e.message);
@@ -3295,6 +3383,8 @@ $('led-on-btn').addEventListener('click',()=>ledControl(1));
 $('led-off-btn').addEventListener('click',()=>ledControl(0));
 $('led-on-telem').addEventListener('click',()=>ledControl(1));
 $('led-off-telem').addEventListener('click',()=>ledControl(0));
+$('led-auto-btn').addEventListener('click',()=>ledControl('auto'));
+$('led-auto-telem').addEventListener('click',()=>ledControl('auto'));
 
 // ═══════════════════════════════════════════
 // SERIAL MONITOR
@@ -3478,6 +3568,19 @@ if($('cfg-api')){
  if(savedApi){ API=savedApi; $('cfg-api').value=API; }
   $('cfg-api').addEventListener('input',()=>{ syncApiFromInput(true); toast('API: '+API, 1200); });
 }
+
+// Remember the board settings in this browser (WiFi name/password, token, pins, device id), so a
+// refresh or a server restart does not reset them. Stored only in this browser's localStorage.
+const FW_SAVED = ['cfg-board','cfg-device','cfg-ssid','cfg-pass','cfg-token','cfg-build','cfg-led','cfg-dht','cfg-adc'];
+FW_SAVED.forEach(id=>{
+ const el = $(id); if(!el) return;
+ const v = localStorage.getItem('fw_'+id);
+ if(v !== null){ if(el.type === 'checkbox') el.checked = v === '1'; else el.value = v; }
+ const save = ()=>localStorage.setItem('fw_'+id, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value);
+ el.addEventListener('input', save);
+ el.addEventListener('change', save);
+});
+if($('cfg-device')){ $('sb-device').textContent = cfgDevice(); $('main-device-label').textContent = cfgDevice(); }
 
 // Init board state
 onBoardChange();

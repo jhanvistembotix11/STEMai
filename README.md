@@ -86,7 +86,7 @@ The editor in `ide.html` is custom-built — a plain `<textarea>` with a line-nu
 
 An interactive drag-and-drop breadboard where an AI planner can build circuits for you.
 
-- Ask for a circuit in plain English ("build a temperature sensor circuit") and `ai_planner.py` constructs a constrained prompt listing only the components and pins that actually exist
+- Ask for a circuit in plain English ("build a temperature sensor circuit") and `esp32_simulator.py` constructs a constrained prompt listing only the components and pins that actually exist
 - The model returns structured JSON with X/Y component coordinates and edge connections (`from pin 4 → to DHT data`), which the frontend draws automatically
 - **Supported components**: `esp32`, `led_red`, `led_green`, `led_blue`, `resistor`, `buzzer`, `servo`, `motor`, `button`, `potentiometer`, `ldr`, `ultrasonic`, `dht11`
 - Pin validation is enforced per part — the planner can only wire to pins the component really has
@@ -288,8 +288,7 @@ STEMbotix-AI-new/
 │   │   │   ├── auth.py               # token issue/verify
 │   │   │   ├── config.py, context.py, security.py, utils.py
 │   │   ├── models/user.py            # User ORM — student/teacher roles
-│   │   ├── services/firmware_service.py
-│   │   ├── ai_planner.py             # circuit layout planner + component whitelist
+│   │   ├── services/firmware_service.py    #circuit layout planner + component whitelist
 │   │   ├── stemx_text_to_xml.py      # pseudo-code → Blockzie XML (regex engine)
 │   │   ├── stemx_text_to_xml_ai_make.py
 │   │   ├── stemx_engine_async.py     # Playwright driver
@@ -447,7 +446,6 @@ Before going live:
 
 **Firmware compile fails with "command not found"** — `arduino-cli` isn't installed or isn't on PATH on the server.
 
-**Registered devices vanish after a restart** — the device registry is in-memory / a JSON file via `firmware_service.py`, so it doesn't survive a container restart. Known limitation.
 
 ---
 

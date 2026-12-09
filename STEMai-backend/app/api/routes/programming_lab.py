@@ -5,16 +5,16 @@
 
 from fastapi import APIRouter, Request
 from fastapi.responses import StreamingResponse
-import asyncio, uuid, json
+import asyncio, json
 from app.core.config import CHAT_MODEL, FALLBACK_MODELS #type:ignore
 from app.router_openrouter import OpenRouterClient, OpenRouterError #type:ignore
-from app.services.code_runner import run_code  # sandboxed student-code runner
+# Sandboxed student-code runner: one-shot runs and interactive terminal sessions.
+from app.services.code_runner import run_code, send_input, start_session, stop_session
 
 _client = OpenRouterClient()
 
 router = APIRouter(prefix="/api/lab", tags=["programming-lab"])
 
-SESSIONS = {}
 
 # =============================================================
 # AI CALL
@@ -77,41 +77,32 @@ async def run(req: Request):
 
 
 # =============================================================
-# TERMINAL (SIMULATED BUT COMPATIBLE)
+# TERMINAL — a running program the student can type into
+# (input(), scanf, cin). See start_session in code_runner.py.
 # =============================================================
 @router.post("/terminal/start")
 async def terminal_start(req: Request):
     data = await req.json()
-
-    sid = str(uuid.uuid4())
-    output = await asyncio.to_thread(
-        run_code,
-        data.get("code", ""),
-        data.get("language", "python")
-    )
-
-    SESSIONS[sid] = True
-
-    return {
-        "success": True,
-        "session_id": sid,
-        "output": output
-    }
+    r = await start_session(data.get("code", ""), data.get("language", "python"))
+    if "error" in r:
+        return {"success": False, "error": r["error"]}
+    # session_id is None when the program already finished (or did not compile).
+    return {"success": True, **r}
 
 
 @router.post("/terminal/send")
 async def terminal_send(req: Request):
-    # Dummy interactive response (frontend compatible)
-    return {
-        "success": True,
-        "output": "Input received (simulated)",
-        "done": True,
-        "exit_code": 0
-    }
+    data = await req.json()
+    r = await send_input(data.get("session_id", ""), str(data.get("input", "")))
+    if r is None:
+        return {"success": False, "error": "This program has already finished or timed out. Press Run again."}
+    return {"success": True, **r}
 
 
 @router.post("/terminal/kill")
 async def terminal_kill(req: Request):
+    data = await req.json()
+    await stop_session(data.get("session_id", ""))
     return {"success": True}
 
 

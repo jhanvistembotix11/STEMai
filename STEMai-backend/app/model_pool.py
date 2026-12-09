@@ -53,8 +53,9 @@ _EWMA_ALPHA = 0.3
 # harnesses" and reject us however we ask, so bench them like a dead slug.
 # A timeout is the worst case for a student watching a spinner — it burns the
 # whole request budget — so it is benched hard too.
+# 204 is our own code for a model that answered with empty content.
 _COOLDOWN = {429: 60.0, 402: 900.0, 403: 3600.0, 404: 3600.0, 400: 600.0,
-             408: 300.0, 0: 120.0}
+             408: 300.0, 0: 120.0, 204: 600.0}
 
 # Free, but not chat: music, speech, guardrail and embedding endpoints. Modality
 # metadata catches most; these catch the ones that ship it wrong. Keyword list

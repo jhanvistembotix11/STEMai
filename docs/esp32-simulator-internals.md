@@ -42,7 +42,7 @@ reads, serial output) happens client-side in JavaScript.
                      Flask frontend proxy (port 3000)
                                     ▼
                      FastAPI backend (port 8123)
-                       → simulator.py + ai_planner.py
+                       → esp32_simulator.py
                        → OpenRouter LLM  → validated project JSON
 ```
 
@@ -53,9 +53,7 @@ reads, serial output) happens client-side in JavaScript.
 | `STEMai-frontend/templates/Esp32 simulator.html` | The **entire** ESP32 simulator — UI, SVG components, interpreter, AI client. One inline `<script>` from ~line 1074. |
 | `STEMai-frontend/static/auth_interceptor.js` | Only external JS the page loads (auth token injection). |
 | `STEMai-frontend/app.py` | Serves the page at `/esp32-simulator`; proxies `/api/*` → backend. |
-| `STEMai-backend/app/api/routes/simulator.py` | The router that **actually** answers `POST /api/sim_ai`. |
-| `STEMai-backend/app/ai_planner.py` | Builds the LLM system prompt + validates/repairs the returned project JSON. |
-| `STEMai-backend/app/api/routes/esp32_simulator.py` | A *second*, largely-shadowed simulator router (see §7). |
+| `STEMai-backend/app/api/routes/esp32_simulator.py` | Answers `POST /api/sim_ai` (and `/api/sim`): the LLM prompt, the component/pin catalogue, and the validation + wiring repair of the returned project (see §8). |
 
 ---
 
@@ -153,9 +151,7 @@ function parseAndRun(code) {
   const fnBody = jsCode + '... return { setup, loop };';
   const fn     = new Function(...Object.keys(simAPI), fnBody);
   const result = fn(...Object.values(simAPI)); // inject API as locals
-  result.setup();                              // run once
-  loopFn = result.loop;                        // then loop on a timer
-  runLoop();
+  runProgram(result, simRunId);                // async: await setup(), then await loop() forever
 }
 ```
 
@@ -167,7 +163,8 @@ sketch those names just resolve to the injected implementations.
 
 A sequence of regex rewrites (starts ~line 3262), roughly:
 
-- Strip `#include` / `#define` / `#pragma`.
+- Strip `#include` / `#pragma`. `#define NAME value` becomes `const NAME = value`; macros with
+  arguments and bare flags are dropped. `const int x` becomes `const x`; `static`/`volatile` go.
 - Map constants: `HIGH→1`, `LOW→0`, `INPUT/OUTPUT/INPUT_PULLUP→` string tokens,
   `PI→Math.PI`, etc.
 - Turn typed declarations into `let`: `int x = …` → `let x = …` (handles `unsigned long`,
@@ -176,6 +173,8 @@ A sequence of regex rewrites (starts ~line 3262), roughly:
   `int/float/bool` returning functions (including `setup`/`loop`).
 - Rewrite C casts: `(int)x` → `Math.trunc(x)`, `(float)x` → `Number(x)`.
 - Unwrap the `F()` flash-string macro in `Serial.print`.
+- Last, make delays real: every sketch function becomes `async function`, and `await` goes in
+  front of every `delay(` and every call to one of the sketch's own functions (they may delay).
 
 It's deliberately a *best-effort* translator for the beginner subset — not a real C++
 parser. Pointers, classes, and libraries are out of scope (the AI planner is told to only
@@ -183,10 +182,15 @@ emit this subset — see §8).
 
 ### 5.3 The loop timer
 
-`runLoop()` runs `loopFn()` on `setInterval(…, 100)` — **~10 iterations/second**, not real
-speed. It counts consecutive errors and aborts after `MAX_LOOP_ERRORS` (10) so a broken
-sketch can't hang the tab. `delay()` in the API is cooperative (it doesn't truly block the
-JS thread; see the API notes).
+`runLoop(runId)` is an async loop: `await loopFn()`, then wait out the rest of
+`LOOP_MIN_MS` (100 ms), so a loop with no `delay()` runs ~10 times a second and a loop that
+delays runs at its own pace. It counts consecutive errors and aborts after `MAX_LOOP_ERRORS` (10).
+
+`delay(ms)` returns a promise that resolves after `ms` real milliseconds; `await` pauses only
+the sketch, never the page, so `while (true) { delay(1000); }` no longer freezes the tab (a
+`while (true) {}` with no delay still does). Stop bumps `simRunId`; a delay from the old run
+then rejects with `SIM_STOPPED`, which ends that run quietly. `millis()`/`micros()` and the
+Serial Monitor clock use real time since Run (`simStartMs`).
 
 ### 5.4 `buildSimAPI()` — the simulated standard library
 
@@ -251,47 +255,35 @@ places, wires, and simulates it.
 
 ## 8. Backend: who answers `/api/sim_ai`
 
-Registration order in `STEMai-backend/app/app.py`:
+`STEMai-backend/app/api/routes/esp32_simulator.py`, registered in `app/app.py` without a prefix
+(its routes spell out `/api/sim_ai` and the alias `/api/sim`).
 
-```py
-app.include_router(simulator.router, prefix="/api")   # line ~150  → /api/sim_ai
-...
-app.include_router(esp32_simulator.router)            # line ~157  → /api/sim_ai (+ /api/sim)
-```
+> History: an older pair, `simulator.py` + `ai_planner.py`, also declared `POST /api/sim_ai` and,
+> being registered first, answered instead (FastAPI: first registered wins). Its catalogue named
+> the resistor's pins `a`/`b` while the page uses `p1`/`p2`, so every resistor wire the AI drew
+> came back "Invalid pin". It was unregistered and removed in December 2026.
 
-Both routers declare `POST /api/sim_ai`. In FastAPI the **first-registered wins**, so the
-live handler is **`simulator.py`**, and `esp32_simulator.py`'s same-path route is
-**shadowed** (only its `/api/sim` alias is uniquely reachable).
+`sim_ai` with `mode: "agent_build"`:
 
-### The active path — `simulator.py` + `ai_planner.py`
+1. `SYSTEM_PROMPT`: return **only** JSON, using the component types and pin ids of
+   `COMPONENT_CATALOGUE` (the same ids as the page's `COMPONENT_DEFS`), only the board's GPIOs
+   (GPIO 2 is not on it), and the same pins in the code as in the wiring.
+2. `_chat_json()` calls `chat_with_fallback(..., accept=<parses as JSON>)`: a model that
+   answers with broken JSON counts as failed and the next model is tried.
+3. `_validate_and_repair()`:
+   - drops unknown component types, fills default positions, inserts an `esp32` if missing;
+   - maps pin names models invent onto real ids (`_pin_alias`: resistor `a`/`b` → `p1`/`p2`,
+     `GPIO19` → `19`, `GND` → `GND1`, motor `+`/`-` → `pos`/`neg`, …), then drops connections
+     whose pins are still not real;
+   - `_complete_leds()`: finishes half-wired LEDs (anode → resistor → GPIO, cathode → `GND1`),
+     using the GPIO the sketch's `pinMode(..., OUTPUT)` drives. If that pin is not on the board
+     it guesses nothing and leaves it for Check Wiring.
+4. Returns `{ project }`, or `{ error }` with a non-2xx status.
 
-`simulator.py::sim_ai` (an `/sim_ai` route mounted under `/api`):
-
-1. `build_agentic_prompt()` — a strict system prompt telling the LLM to return **only**
-   JSON, listing the **allowed component types**, **allowed ESP32 pins**, per-part pin
-   names, a preferred pin mapping, and the **simulator-safe code subset**
-   (`pinMode, digitalWrite, digitalRead, analogRead, delay, Serial.*, servoWrite,
-   tone, noTone, getDistance, dhtReadTemp, dhtReadHumidity` — *no external libraries*).
-   This is why generated code runs under the browser interpreter (§5.2).
-2. `OpenRouterClient.chat(...)` calls the LLM (model `MODEL_TEXT`, low temperature).
-3. `_extract_first_json_object()` + `json.loads()` parse the reply.
-4. `validate_project_json()` **sanitizes and repairs** the plan:
-   - drops components with unknown types; clamps `x/y` to `[20, 2000]`;
-   - guarantees **exactly one `esp32`** (inserts one if missing, removes extras);
-   - validates every connection — known types, legal pin names per part, non-negative
-     `index` within range — and **de-duplicates** (treats `A↔B` and `B↔A` as the same);
-   - fills sensible default `steps` if the model omitted them.
-5. Returns `{ ok, reply, project }`.
+`mode: "chat"` answers free-form questions as `{ reply }`.
 
 The response contract the frontend relies on is `data.project` with
 `{ title, description, components[], connections[], code, steps[], hardware_suggestion }`.
-
-### The shadowed path — `esp32_simulator.py`
-
-A more elaborate second implementation with its own `COMPONENT_CATALOGUE`,
-`SYSTEM_PROMPT`, `_validate_and_repair()`, a `chat` mode for free-form Q&A, and a
-context-var-based API key. Because of the registration order above, its `/api/sim_ai` is
-not reached; its `/api/sim` alias is.
 
 ---
 
@@ -308,20 +300,18 @@ not reached; its `/api/sim` alias is.
 
 ## 10. Notable quirks & gotchas
 
-1. **Route shadowing (§8).** Two backends define `/api/sim_ai`; only `simulator.py` runs.
-   Editing `esp32_simulator.py` expecting it to affect the ESP32 page will have no effect
-   unless you also change the include order in `app.py`.
-2. **Pin-name divergence between the two backends.** `ai_planner.py` (active) uses
-   `resistor → {a, b}`, `motor → {p1, p2}`, `potentiometer → {vcc, sig, gnd}`, whereas
-   `esp32_simulator.py` uses `resistor → {p1, p2}`, `motor → {pos, neg}`,
-   `potentiometer → {vcc, out, gnd}`. The **frontend `COMPONENT_DEFS` pin ids must match
-   the active (`ai_planner`) names**, or AI connections get dropped by validation.
-3. **Vercel prefix note.** `simulator.py` mounts the route as `/sim_ai` under an `/api`
-   prefix (comment explains Vercel strips `/api/` before forwarding to the VPS). Keep this
-   in mind if routes ever 404 only in production.
-4. **Not real-time / not a real MCU.** The loop runs at ~10 Hz, `delay()` is cooperative,
-   timing-sensitive code (precise PWM, interrupts, `micros()` loops) won't behave like
-   hardware. The interpreter is a beginner-subset transpiler, not a C++ engine.
+1. **One backend, one page: keep the pin ids in step.** `COMPONENT_CATALOGUE` in
+   `esp32_simulator.py` and `COMPONENT_DEFS` in the page must use the same pin ids, or AI
+   connections are dropped as invalid. Check both when adding a part.
+2. **Check which handler runs before debugging one.** Two routers once both answered
+   `/api/sim_ai` (§8). `[r.endpoint.__module__ for r in app.routes if r.path == "/api/sim_ai"]`
+   lists them.
+3. **Free models are unreliable.** Any of them may return broken JSON, nothing, or time out; the
+   pool skips and benches them, but a request can still fail when every model is busy. Retry.
+4. **Not a real MCU.** `delay()` really waits, but timing is the browser's (milliseconds, not
+   microseconds); precise PWM, interrupts and `micros()` loops won't behave like hardware, and a
+   `while (true) {}` with no delay freezes the tab. The interpreter is a beginner-subset
+   transpiler, not a C++ engine.
 5. **`Esp32 simulator.html` is one ~178 KB file.** UI, styles, SVG, interpreter, and AI
    client all live inline — there is no build step, so edits are immediate but the file is
    large to navigate. Function landmarks: interpreter ~3219–3520, sim API ~3356,

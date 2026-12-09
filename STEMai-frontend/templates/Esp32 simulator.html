@@ -1029,6 +1029,11 @@ let simInterval = null;
 let loopFn = null;
 let setupDone = false;
 let simulationTick = 0;
+// Real time since Run (millis(), the Serial Monitor clock) and the current run's number: Stop bumps
+// it, so a delay() still waiting from the stopped run ends that run instead of carrying on.
+let simStartMs = 0;
+let simRunId = 0;
+const SIM_STOPPED = new Error('simulation stopped');
 let nextId = 1;
 
 // ESP32 pin state
@@ -3083,6 +3088,8 @@ function _startSimulation(code) {
  isSimRunning = true;
  setupDone = false;
  simulationTick = 0;
+ simStartMs = performance.now();
+ simRunId++;
 
  document.getElementById('sim-status').classList.add('running');
  document.getElementById('sim-status-text').textContent = 'Running';
@@ -3105,6 +3112,7 @@ function _startSimulation(code) {
 
 function stopSimulation() {
  isSimRunning = false;
+ simRunId++;   // a delay() still waiting now ends its run
  if (simInterval) { clearInterval(simInterval); simInterval = null; }
  loopFn = null;
  setupDone = false;
@@ -3174,29 +3182,37 @@ function parseAndRun(code) {
  const result = fn(...Object.values(simAPI));
 
  serialLog('Code compiled successfully.', 'info');
+ runProgram(result, simRunId);
+  } catch(e) {
+ executionError(e);
+  }
+}
 
- if (typeof result.setup === 'function') {
- result.setup();
+// setup() once, then loop() over and over. Both are async: delay() really waits (see buildSimAPI).
+async function runProgram(result, runId) {
+ try {
+ await result.setup();
+ if (runId !== simRunId) return;
  setupDone = true;
  serialLog('setup() executed', 'info');
-    }
-
- if (typeof result.loop === 'function') {
  loopFn = result.loop;
- runLoop();
-    }
+ await runLoop(runId);
   } catch(e) {
+ if (e !== SIM_STOPPED) executionError(e);
+  }
+}
+
+function executionError(e) {
  serialLog('Execution error: '+ e.message, 'err');
-    // Friendlier hints
+  // Friendlier hints
  if (e.message.includes('setup()')) {
  serialLog('Tip: Your code must have a void setup() function.', 'warn');
-    } else if (e.message.includes('loop()')) {
+  } else if (e.message.includes('loop()')) {
  serialLog('Tip: Your code must have a void loop() function.', 'warn');
-    } else if (e.message.includes('is not defined')) {
+  } else if (e.message.includes('is not defined')) {
  serialLog('Tip: Check variable names and function calls.', 'warn');
-    }
- stopSimulation();
   }
+ stopSimulation();
 }
 
 function preprocessArduino(code) {
@@ -3204,8 +3220,18 @@ function preprocessArduino(code) {
 
   // Remove C++ preprocessor directives
  js = js.replace(/#include\s*[<"][^>"]+[>"]/g, '');
- js = js.replace(/#define\s+\S+(?:\s+[^\n]*)?\n/g, '\n');
+  // #define NAME value → a constant (deleting it left NAME undefined). Macros with arguments and
+  // bare flags (#define DEBUG) have no JS meaning and are dropped.
+ js = js.replace(/^[ \t]*#define[ \t]+\w+\([^\n]*$/gm, '');
+ js = js.replace(/^[ \t]*#define[ \t]+([A-Za-z_]\w*)[ \t]+([^\n]*?)[ \t]*$/gm, 'const $1 = $2');
+ js = js.replace(/^[ \t]*#define[^\n]*$/gm, '');
  js = js.replace(/#pragma\s+[^\n]*/g, '');
+
+  // Qualifiers JS has no use for, and Arduino's other name for bool.
+ js = js.replace(/\b(?:static|volatile)\s+/g, '');
+ js = js.replace(/\bboolean\b/g, 'bool');
+  // const int x = 5 → const x = 5 (the type rules below would make it "const let x").
+ js = js.replace(/\bconst\s+(?:unsigned\s+)?(?:long\s+long|long|int|float|double|byte|bool|char|short|String|uint8_t|uint16_t|uint32_t|int8_t|int16_t|int32_t)\s+([A-Za-z_]\w*)/g, 'const $1');
 
   // Must come BEFORE INPUT replacement to preserve INPUT_PULLUP
  js = js.replace(/\bINPUT_PULLUP\b/g, '"INPUT_PULLUP"');
@@ -3257,30 +3283,33 @@ function preprocessArduino(code) {
 
   // String concatenation with + operator is valid in JS, no change needed
 
+  // Real delays: delay() returns a promise that resolves after the time passes, so it has to be
+  // awaited, which needs async functions, and every call to one of the sketch's own functions has
+  // to be awaited too (it may delay inside). `await` pauses only this program, never the page.
+ const own = [...js.matchAll(/\bfunction\s+([A-Za-z_]\w*)\s*\(/g)].map(m =>m[1]);
+ own.forEach(name =>{
+ js = js.replace(new RegExp('(?<![\\w.])(?<!function\\s+)' + name + '\\s*\\(', 'g'), 'await ' + name + '(');
+  });
+ js = js.replace(/\bfunction\s+([A-Za-z_]\w*)\s*\(/g, 'async function $1(');
+ js = js.replace(/(?<![\w.])delay\s*\(/g, 'await delay(');
+
  return js;
 }
 
-let pendingDelayMs = 0;
-let loopRunning = false;
-const MAX_LOOP_TIME = 50; // ms per tick
 let _loopErrorCount = 0;
 const MAX_LOOP_ERRORS = 10;
+const LOOP_MIN_MS = 100;   // a loop() that never delays still runs at most ~10 times a second
 
-function runLoop() {
- if (!isSimRunning || !loopFn) return;
+async function runLoop(runId) {
   _loopErrorCount = 0;
-
- simInterval = setInterval(() =>{
- if (!isSimRunning || !loopFn) {
- clearInterval(simInterval);
- simInterval = null;
- return;
-    }
+ while (isSimRunning && loopFn && runId === simRunId) {
  simulationTick++;
+ const started = performance.now();
  try {
- loopFn();
+ await loopFn();
       _loopErrorCount = 0; // reset on success
     } catch(e) {
+ if (e === SIM_STOPPED) return;
       _loopErrorCount++;
  if (_loopErrorCount <= 3) {
  serialLog('Loop error: '+ e.message, 'err');
@@ -3288,9 +3317,12 @@ function runLoop() {
  if (_loopErrorCount >= MAX_LOOP_ERRORS) {
  serialLog(`Too many loop errors (${MAX_LOOP_ERRORS}). Simulation stopped.`, 'err');
  stopSimulation();
+ return;
       }
     }
-  }, 100); // ~10 iterations/second simulation speed
+    // Give the page a turn (and keep a delay-free loop from flooding the Serial Monitor).
+ await new Promise(r =>setTimeout(r, Math.max(0, LOOP_MIN_MS - (performance.now() - started))));
+  }
 }
 
 function buildSimAPI() {
@@ -3346,12 +3378,15 @@ function buildSimAPI() {
       }
     },
  delay: (ms) =>{
-      // In simulation mode delay is a no-op (loop runs at fixed tick rate)
-      // For user visibility, we still track it
+      // Really waits (the translator puts `await` in front). If Run is stopped meanwhile, this
+      // run's number has changed and the program ends here instead of carrying on.
+ const runId = simRunId;
+ return new Promise((resolve, reject) =>setTimeout(() =>
+ (isSimRunning && runId === simRunId) ? resolve() : reject(SIM_STOPPED), Math.max(0, Number(ms) || 0)));
     },
  delayMicroseconds: (us) =>{},
- millis: () =>simulationTick * 100,
- micros: () =>simulationTick * 100000,
+ millis: () =>Math.floor(performance.now() - simStartMs),
+ micros: () =>Math.floor((performance.now() - simStartMs) * 1000),
  map: (val, inMin, inMax, outMin, outMax) =>{
  if (inMax === inMin) return outMin;
  return (val - inMin) * (outMax - outMin) / (inMax - inMin) + outMin;
@@ -3664,7 +3699,7 @@ function serialLog(msg, type = 'out') {
 
  const ts = document.createElement('span');
  ts.className = 'serial-ts';
- ts.textContent = `[${(simulationTick*0.1).toFixed(1)}s]`;
+ ts.textContent = `[${(simStartMs ? (performance.now() - simStartMs) / 1000 : 0).toFixed(1)}s]`;
 
  const text = document.createElement('span');
  text.className = type === 'warn'? 'serial-warn': type === 'err'? 'serial-err': type === 'info'? 'serial-info': '';
@@ -3948,7 +3983,7 @@ async function _agentFetch(prompt) {
  method:  'POST',
  headers: { 'Content-Type': 'application/json'},
  body: JSON.stringify({ mode: 'agent_build', prompt }),
- signal: AbortSignal.timeout(50000)
+ signal: AbortSignal.timeout(110000)
     });
   } catch (netErr) {
  throw new Error('Cannot reach server. Is Flask running? '+ netErr.message);
@@ -3956,7 +3991,7 @@ async function _agentFetch(prompt) {
 
  const data = await res.json().catch(() =>null);
  if (!res.ok || !data?.project) {
- throw new Error((data?.reply) || ('Server error '+ res.status + '. Try a simpler prompt.'));
+ throw new Error(data?.error || data?.reply || ('Server error '+ res.status + '. Try a simpler prompt.'));
   }
 
  serialLog('AI planned: "'+ (data.project.title || prompt) + '"', 'info');
@@ -4120,7 +4155,7 @@ function _agentGuide(project, wiringOk) {
  h += '<button class="btn btn-success"onclick="runSimulation()"style="font-size:12px;padding:4px 12px">▶ Run</button>';
  h += '<button class="btn btn-ghost"onclick="checkWiringManually()"style="font-size:12px;padding:4px 12px">Verify</button>';
  h += '<button class="btn btn-ghost"onclick="switchTab(\'code\')"style="font-size:12px;padding:4px 12px">Code</button>';
- h += '<button class="btn btn-ghost"onclick="hideAgenticGuide()"style="font-size:12px;padding:4px 9px;opacity:.55"></button>';
+ h += '<button class="btn btn-ghost" onclick="hideAgenticGuide()" aria-label="Close" title="Close" style="font-size:12px;padding:4px 9px;opacity:.55">✕ Close</button>';
  h += '</div>';
 
  box.innerHTML = h;

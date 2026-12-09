@@ -104,6 +104,8 @@ async def _chat_json(
             messages=messages,
             temperature=temperature,
             max_tokens=max_tokens,
+            # Small free models sometimes write broken JSON: skip to the next model, not fail.
+            accept=lambda text: _parse_json_response(text) is not None,
         )
         return _parse_json_response(raw), None
     except OpenRouterError as e:
@@ -181,6 +183,9 @@ RULES:
 3. LEDs MUST connect: anode → resistor.p1, resistor.p2 → esp32 GPIO, cathode → esp32.GND1.
 4. All sensor VCC → esp32.3V3, all sensor GND → esp32.GND1 or esp32.GND2.
 5. Code must be a complete, compilable Arduino sketch. Use \\n for newlines inside the JSON string.
+   Use only GPIO numbers from the esp32 pin list above (GPIO 2 is NOT on this board), and the
+   same pin numbers in the code as in "connections". Pin ids are exactly as listed: a resistor's
+   pins are "p1" and "p2".
 6. Keep x/y positions sensible: esp32 at ~(300,100), components spread around it.
 7. Return ONLY the JSON object. No markdown, no explanation outside the JSON.
 """
@@ -230,6 +235,10 @@ def _validate_and_repair(project: dict, prompt: str) -> dict:
     for conn in project.get("connections", []):
         f = conn.get("from", {})
         t = conn.get("to", {})
+        # Models often name pins their own way (resistor "a"/"b", "GPIO19", "GND"): map them first.
+        for end in (f, t):
+            if isinstance(end, dict) and end.get("pin") is not None:
+                end["pin"] = _pin_alias(end.get("type"), end["pin"])
         if (f.get("type") in present_types and t.get("type") in present_types
                 and f.get("pin") and t.get("pin")):
             # Validate pin IDs
@@ -242,8 +251,101 @@ def _validate_and_repair(project: dict, prompt: str) -> dict:
             else:
                 logger.warning(f"Simulator: dropping connection with invalid pin: {f} → {t}")
     project["connections"] = valid_conns
+    _complete_leds(project)
 
     return project
+
+
+# ── Repair helpers ──────────────────────────────────────────────────────
+
+_TWO_PIN = {"resistor", "button", "ldr"}          # pins p1, p2 (the motor's are pos, neg)
+
+
+def _pin_alias(ctype: str, pin) -> str:
+    """The catalogue's name for a pin a model named its own way, else the pin unchanged."""
+    p = str(pin).strip()
+    low = p.lower()
+    if ctype in _TWO_PIN:
+        return {"a": "p1", "b": "p2", "1": "p1", "2": "p2", "in": "p1", "out": "p2"}.get(low, p)
+    if ctype == "esp32":
+        if low in ("gnd", "ground"):
+            return "GND1"
+        if low in ("3.3v", "3v3", "vcc", "3.3"):
+            return "3V3"
+        m = re.fullmatch(r"(?:gpio|io|d|pin)\s*(\d+)", low)
+        return m.group(1) if m else p
+    if ctype and ctype.startswith("led_"):
+        return {"+": "anode", "-": "cathode", "a": "anode", "k": "cathode", "c": "cathode"}.get(low, p)
+    if ctype in ("buzzer", "motor"):
+        return {"+": "pos", "-": "neg", "gnd": "neg", "p1": "pos", "p2": "neg", "a": "pos", "b": "neg"}.get(low, p)
+    if ctype == "potentiometer":
+        return {"sig": "out", "signal": "out", "wiper": "out"}.get(low, p)
+    return p
+
+
+def _output_pins(code: str) -> list[str]:
+    """The GPIO numbers the sketch sets as OUTPUT, in order: pinMode(13, OUTPUT), or a name that
+    #define / int / const int gives a number."""
+    names = dict(re.findall(r"#define\s+(\w+)\s+(\d+)\b", code))
+    names.update(dict(re.findall(r"\b(?:const\s+)?(?:int|byte|uint8_t)\s+(\w+)\s*=\s*(\d+)\s*;", code)))
+    pins = []
+    for arg in re.findall(r"pinMode\s*\(\s*(\w+)\s*,\s*OUTPUT\s*\)", code):
+        n = arg if arg.isdigit() else names.get(arg)
+        if n and n not in pins:
+            pins.append(n)
+    return pins
+
+
+def _complete_leds(project: dict) -> None:
+    """Finishes LED circuits a model left half-wired: anode → resistor → GPIO, cathode → GND.
+
+    The GPIO is the one the sketch drives, so the wiring matches the code. Nothing is guessed:
+    if the code's pin is not on the board, the LED is left for the student's Check Wiring."""
+    conns, comps = project["connections"], project["components"]
+    gpio_ok = set(COMPONENT_CATALOGUE["esp32"]["pins"]) - {"3V3", "EN", "VP", "VN", "TX", "RX", "GND1", "GND2"}
+    free_pins = [p for p in _output_pins(project.get("code") or "") if p in gpio_ok]
+
+    def ends(ctype, idx, pin):
+        """The other ends of every wire on this pin."""
+        out = []
+        for c in conns:
+            for a, b in ((c["from"], c["to"]), (c["to"], c["from"])):
+                if a["type"] == ctype and a.get("index", 0) == idx and a["pin"] == pin:
+                    out.append(b)
+        return out
+
+    def wire(a, b):
+        conns.append({"from": a, "to": b})
+
+    for ctype in ("led_red", "led_green", "led_blue"):
+        leds = [c for c in comps if c["type"] == ctype]
+        for idx in range(len(leds)):
+            led = {"type": ctype, "pin": "anode", "index": idx}
+            # Pins this LED's anode already reaches (directly or through a resistor).
+            reached, open_res = [], None
+            for peer in ends(ctype, idx, "anode"):
+                if peer["type"] == "esp32":
+                    reached.append(peer["pin"])
+                elif peer["type"] == "resistor":
+                    other = "p2" if peer["pin"] == "p1" else "p1"
+                    far = [e for e in ends("resistor", peer.get("index", 0), other) if e["type"] == "esp32"]
+                    if far:
+                        reached.append(far[0]["pin"])
+                    else:
+                        open_res = {"type": "resistor", "pin": other, "index": peer.get("index", 0)}
+            for p in reached:
+                if p in free_pins:
+                    free_pins.remove(p)
+            if not reached and free_pins:
+                gpio = {"type": "esp32", "pin": free_pins.pop(0), "index": 0}
+                if open_res:
+                    wire(open_res, gpio)
+                elif not ends(ctype, idx, "anode"):
+                    wire(led, gpio)
+                logger.info("Simulator: completed %s[%d] anode → GPIO %s", ctype, idx, gpio["pin"])
+            if not ends(ctype, idx, "cathode"):
+                wire({"type": ctype, "pin": "cathode", "index": idx}, {"type": "esp32", "pin": "GND1", "index": 0})
+                logger.info("Simulator: completed %s[%d] cathode → GND1", ctype, idx)
 
 
 # =============================================================

@@ -161,7 +161,6 @@ from app.api.routes import (
     blockzie,
     chat,
     voice,
-    simulator,
     iot,
     firmware,
     agents,
@@ -177,7 +176,9 @@ app.include_router(blockzie.router)
 app.include_router(auth.router)
 app.include_router(chat.router, prefix="/api")
 app.include_router(voice.router, prefix="/api")
-app.include_router(simulator.router, prefix="/api")
+# simulator.router is NOT registered: it also answered POST /api/sim_ai and, being registered first,
+# hid esp32_simulator's handler — with resistor pins named a/b where the page uses p1/p2, so every
+# resistor wire the AI drew came out invalid. esp32_simulator (below) is the one that matches the page.
 app.include_router(iot.router, prefix="/api")
 app.include_router(firmware.router, prefix="/api")
 app.include_router(agents.router, prefix="/api")

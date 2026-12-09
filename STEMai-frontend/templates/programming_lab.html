@@ -3508,13 +3508,22 @@ int main() {
  return;
           }
 
- termSessionId = data.session_id;
  termRenderChunk(data.output, 'out');
+ // Finished already (no input needed, or it did not compile): nothing to type into.
+ if (data.done) {
+   stats.runs++;
+   document.getElementById('stat-runs').textContent = stats.runs;
+   termAddLine('', 'sys');
+   termAddLine(`Process exited (${data.exit_code === 0 ? 'OK' : 'error'})`, data.exit_code === 0 ? 'sys' : 'err');
+   termSetStatus(false);
+   return;
+ }
+ termSessionId = data.session_id;
  termAddLine('', 'out');
  termAddLine('ℹ Program is waiting for input. Type below and press Enter.', 'sys');
  termSetStatus(true, 'waiting');
  return;
-        }
+   }
 
  const r = await fetch(`${API}/api/lab/run`, {
  method: 'POST',

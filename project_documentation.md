@@ -68,9 +68,9 @@ Provides an interactive environment for Python, JavaScript, C, and C++ coding.
 - **Text-to-Block Translation (`stemx_text_to_xml.py`)**: A massive regex-based parsing engine. It takes natural language or pseudo-code (e.g., `"set pin 2 mode output -> set digital pin 2 out HIGH"`) and statically translates it into robust XML element trees (`<xml><block type="...">...`) that the Blockzie frontend can render.
 - **AI Block Generation (`stemx_text_to_xml_ai_make.py`)**: For complex prompts, the system uses an LLM to generate the intermediate pseudo-code sequence, which is then fed into the XML translation engine, essentially allowing children and teachers to say "Make an LED blink" and have the resulting block-code visually populate on screen.
 
-### C. Circuit Simulator AI Planner (`simulator.py` & `ai_planner.py`)
+### C. Circuit Simulator AI Planner (`esp32_simulator.py`)
 Handles dynamic hardware component generation.
-- **`ai_planner.py`**: A specialized AI orchestrator mapping out virtual breadboard layouts. When a user asks an AI to "build a temperature sensor circuit," this planner constructs an LLM prompt containing explicitly allowed hardware components (e.g., `esp32`, `led_red`, `dht11`) and safe digital pins.
+- **`esp32_simulator.py`**: Answers `POST /api/sim_ai`. It builds an LLM prompt listing only the components and pins the simulator has (e.g., `esp32`, `led_red`, `dht11`), then validates the returned project and repairs its wiring (pin-name fixes, finishing half-wired LEDs on the pin the code uses).mapping out virtual breadboard layouts. When a user asks an AI to "build a temperature sensor circuit," this planner constructs an LLM prompt containing explicitly allowed hardware components (e.g., `esp32`, `led_red`, `dht11`) and safe digital pins.
 - The LLM then returns structured JSON dictating X/Y coordinates for the components and mapping edge connections (e.g., `from pin 4 -> to DHT data`), which the frontend simulator uses to autonomously draw the circuit.
 
 ### D. Firmware & IoT Services (`firmware.py`, `iot.py`)
